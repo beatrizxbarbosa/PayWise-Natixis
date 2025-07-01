@@ -1,0 +1,6 @@
+@PayWise.Server_HostAddress = http://localhost:5237
+
+GET {{PayWise.Server_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
