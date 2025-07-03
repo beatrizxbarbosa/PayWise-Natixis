@@ -1,4 +1,4 @@
-CREATE DATABASE PayWise
+--CREATE DATABASE PayWise
 
 DROP TABLE IF EXISTS UserBank
 DROP TABLE IF EXISTS Transactions
@@ -13,9 +13,9 @@ DROP TABLE IF EXISTS Bank
 
 CREATE TABLE Bank (
 	bankId int IDENTITY(1,1) PRIMARY KEY,
-	bankName varchar(50) NOT NULL,
+	bankName varchar(150) NOT NULL,
 	bankLocation varchar(150),
-	phone int
+	phone varchar(100)
 )
 
 CREATE TABLE UserStatus (
@@ -34,7 +34,7 @@ CREATE TABLE Users (
 	userId int IDENTITY(1,1) PRIMARY KEY,
 	userName varchar(50) NOT NULL,
 	email varchar(150) UNIQUE,
-	phone int UNIQUE,
+	phone varchar(100) UNIQUE,
 	passwordHash varchar(150) NOT NULL,
 	statusId int Foreign Key (statusId) references UserStatus(statusId),
 	roleId int Foreign Key (roleId) references UserRole(roleId)
@@ -52,6 +52,7 @@ CREATE TABLE Notifications (
 	notificationDate date NOT NULL,
 	notificationStatus bit NOT NULL,
 	notificationTypeId int Foreign Key (notificationTypeId) references NotificationType(notificationTypeId),
+	userId int Foreign Key (userId) references Users(userId)
 )
 
 CREATE TABLE Wallet (
