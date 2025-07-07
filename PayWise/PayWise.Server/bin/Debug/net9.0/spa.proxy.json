@@ -1,0 +1,10 @@
+{
+"SpaProxyServer": {
+"ServerUrl": "https://localhost:61311",
+"RedirectUrl": "",
+"LaunchCommand": "npm start",
+"WorkingDirectory": "C:\\Users\\User\\Desktop\\paywise\\repository\\PayWise\\PayWise.Server\\..\\paywise.client",
+"MaxTimeoutInSeconds": "120",
+"KeepRunning": "false"
+}
+}
