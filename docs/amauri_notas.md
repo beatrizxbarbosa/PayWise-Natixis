@@ -51,7 +51,7 @@ Houve algumas mudanças nas configurações nos seguintes arquivos:
 1 - proxy.conf.js (front)
 2 - appsettings (back)
 
-O app recupera os dados da Table Bank apenas no https://localhost/WeatherForecast
+O app recupera os dados da Table Bank apenas no https://localhost:61311/weatherforecast
 
 É preciso construir uma rota e configurar o arquivo no proxy.conf.js para puxar
 as informações para outras páginas. Nao sei como fazer isso agora.

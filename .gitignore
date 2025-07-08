@@ -1,0 +1,64 @@
+# Build results
+bin
+obj
+
+
+# Compiled output
+/dist
+/tmp
+/out-tsc
+/bazel-out
+
+#Node
+node_modules
+npm-debug.log
+yarn-error.log
+
+# IDEs and editors
+.idea/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# Rider / VS Code / Resharper
+*.sln.iml
+*.user
+*.suo
+
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/*
+
+
+# Auto-generated config files
+*.GeneratedMSBuildEditorConfig.editorconfig
+*.nuget.dgspec.json
+*.nuget.cache
+*.assets.cache
+*.AssemblyInfo.cs
+*.AssemblyInfoInputs.cache
+*.csproj.nuget.g.*
+
+# Other common .NET
+project.lock.json
+project.fragment.lock.json
+
+# Miscellaneous
+.angular
+.angular/cache
+.sass-cache/
+connect.lock
+coverage
+libpeerconnection.log
+testem.log
+typings
+
+# System files
+.DS_Store
+Thumbs.db
