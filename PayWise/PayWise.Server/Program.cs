@@ -1,6 +1,9 @@
 
 using Microsoft.EntityFrameworkCore;
 using PayWise.Server.Models;
+using PayWise.Server.Repositories;
+using PayWise.Server.Controllers;
+using PayWise.Server.Services;
 
 namespace PayWise.Server
 {
@@ -16,12 +19,37 @@ namespace PayWise.Server
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
 
+            //Registra o repositorio e serviço BANK
+            builder.Services.AddScoped<IBankRepository, BankRepository>(); //MODIFIQUEI AQUI
+            builder.Services.AddScoped<IBankService, BankService>();
+
             // Configurar o DbContext
             var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
             builder.Services.AddDbContext<PayWiseContext>(options =>
                 options.UseSqlServer(connectionString));
 
+
+            //SWAGGER CONFIG!!
+            builder.Services.AddEndpointsApiExplorer();
+            builder.Services.AddSwaggerGen();
+
+
             var app = builder.Build();
+
+            //Swagger Visual
+            // Configure the HTTP request pipeline.
+            // 👇 ADICIONE ESTE BLOCO DE CÓDIGO
+            if (app.Environment.IsDevelopment())
+            {
+                app.UseSwagger();
+                app.UseSwaggerUI();
+            }
+            app.UseSwagger();
+            app.UseSwaggerUI();
+            app.UseHttpsRedirection();
+            app.UseAuthorization();
+            app.MapControllers();
+
             // =================== INÍCIO DO CÓDIGO DE TESTE ===================
             await TestarConexaoAsync(app);
 
