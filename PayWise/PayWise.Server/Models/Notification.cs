@@ -13,11 +13,9 @@ public partial class Notification
 
     public bool NotificationStatus { get; set; }
 
-    public int? NotificationTypeId { get; set; }
+    public NotificationType NotificationTypeId { get; set; }
 
     public int? UserId { get; set; }
-
-    public virtual NotificationType? NotificationType { get; set; }
 
     public virtual User? User { get; set; }
 }

@@ -17,11 +17,9 @@ public partial class User
 
     public int? StatusId { get; set; }
 
-    public int? RoleId { get; set; }
-
     public virtual ICollection<Notification> Notifications { get; set; } = new List<Notification>();
 
-    public virtual UserRole? Role { get; set; }
+    public UserRole UserRoleId { get; set; }
 
     public virtual UserStatus? Status { get; set; }
 

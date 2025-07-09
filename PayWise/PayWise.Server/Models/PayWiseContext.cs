@@ -19,19 +19,19 @@ public partial class PayWiseContext : DbContext
 
     public virtual DbSet<Notification> Notifications { get; set; }
 
-    public virtual DbSet<NotificationType> NotificationTypes { get; set; }
+    //public virtual DbSet<NotificationType> NotificationTypes { get; set; }
 
     public virtual DbSet<Transaction> Transactions { get; set; }
 
-    public virtual DbSet<TransactionType> TransactionTypes { get; set; }
+    //public virtual DbSet<TransactionType> TransactionTypes { get; set; }
 
     public virtual DbSet<User> Users { get; set; }
 
     public virtual DbSet<UserBank> UserBanks { get; set; }
 
-    public virtual DbSet<UserRole> UserRoles { get; set; }
+    //public virtual DbSet<UserRole> UserRoles { get; set; }
 
-    public virtual DbSet<UserStatus> UserStatuses { get; set; }
+    //ublic virtual DbSet<UserStatus> UserStatus { get; set; }
 
     public virtual DbSet<Wallet> Wallets { get; set; }
 
@@ -76,16 +76,16 @@ public partial class PayWiseContext : DbContext
             entity.Property(e => e.NotificationTypeId).HasColumnName("notificationTypeId");
             entity.Property(e => e.UserId).HasColumnName("userId");
 
-            entity.HasOne(d => d.NotificationType).WithMany(p => p.Notifications)
+            /* entity.HasOne(d => d.NotificationType).WithMany(p => p.Notifications)
                 .HasForeignKey(d => d.NotificationTypeId)
-                .HasConstraintName("FK__Notificat__notif__59FA5E80");
+                .HasConstraintName("FK__Notificat__notif__59FA5E80"); */
 
             entity.HasOne(d => d.User).WithMany(p => p.Notifications)
                 .HasForeignKey(d => d.UserId)
                 .HasConstraintName("FK__Notificat__userI__5AEE82B9");
         });
 
-        modelBuilder.Entity<NotificationType>(entity =>
+        /* modelBuilder.Entity<NotificationType>(entity =>
         {
             entity.HasKey(e => e.NotificationTypeId).HasName("PK__Notifica__9E58499E1BAF2D39");
 
@@ -96,7 +96,7 @@ public partial class PayWiseContext : DbContext
                 .HasMaxLength(30)
                 .IsUnicode(false)
                 .HasColumnName("notificationType");
-        });
+        }); */
 
         modelBuilder.Entity<Transaction>(entity =>
         {
@@ -111,16 +111,16 @@ public partial class PayWiseContext : DbContext
             entity.Property(e => e.TransactionTypeId).HasColumnName("transactionTypeId");
             entity.Property(e => e.WalletId).HasColumnName("walletId");
 
-            entity.HasOne(d => d.TransactionType).WithMany(p => p.Transactions)
+            /* entity.HasOne(d => d.TransactionType).WithMany(p => p.Transactions)
                 .HasForeignKey(d => d.TransactionTypeId)
-                .HasConstraintName("FK__Transacti__trans__6477ECF3");
+                .HasConstraintName("FK__Transacti__trans__6477ECF3"); */
 
             entity.HasOne(d => d.Wallet).WithMany(p => p.Transactions)
                 .HasForeignKey(d => d.WalletId)
                 .HasConstraintName("FK__Transacti__walle__6383C8BA");
         });
 
-        modelBuilder.Entity<TransactionType>(entity =>
+        /* modelBuilder.Entity<TransactionType>(entity =>
         {
             entity.HasKey(e => e.TransactionTypeId).HasName("PK__Transact__483B179A17D61626");
 
@@ -131,7 +131,7 @@ public partial class PayWiseContext : DbContext
                 .HasMaxLength(30)
                 .IsUnicode(false)
                 .HasColumnName("transactionType");
-        });
+        }); */
 
         modelBuilder.Entity<User>(entity =>
         {
@@ -154,20 +154,20 @@ public partial class PayWiseContext : DbContext
                 .HasMaxLength(100)
                 .IsUnicode(false)
                 .HasColumnName("phone");
-            entity.Property(e => e.RoleId).HasColumnName("roleId");
-            entity.Property(e => e.StatusId).HasColumnName("statusId");
+            //entity.Property(e => e.RoleId).HasColumnName("roleId");
+            //entity.Property(e => e.StatusId).HasColumnName("statusId");
             entity.Property(e => e.UserName)
                 .HasMaxLength(50)
                 .IsUnicode(false)
                 .HasColumnName("userName");
 
-            entity.HasOne(d => d.Role).WithMany(p => p.Users)
+            /* entity.HasOne(d => d.Role).WithMany(p => p.Users)
                 .HasForeignKey(d => d.RoleId)
-                .HasConstraintName("FK__Users__roleId__5441852A");
+                .HasConstraintName("FK__Users__roleId__5441852A"); */
 
-            entity.HasOne(d => d.Status).WithMany(p => p.Users)
+            /* entity.HasOne(d => d.Status).WithMany(p => p.Users)
                 .HasForeignKey(d => d.StatusId)
-                .HasConstraintName("FK__Users__statusId__534D60F1");
+                .HasConstraintName("FK__Users__statusId__534D60F1"); */
         });
 
         modelBuilder.Entity<UserBank>(entity =>
@@ -192,7 +192,7 @@ public partial class PayWiseContext : DbContext
                 .HasConstraintName("FK__UserBank__userId__6754599E");
         });
 
-        modelBuilder.Entity<UserRole>(entity =>
+        /* modelBuilder.Entity<UserRole>(entity =>
         {
             entity.HasKey(e => e.RoleId).HasName("PK__UserRole__CD98462AEB341977");
 
@@ -203,9 +203,9 @@ public partial class PayWiseContext : DbContext
                 .HasMaxLength(30)
                 .IsUnicode(false)
                 .HasColumnName("roleType");
-        });
+        }); */
 
-        modelBuilder.Entity<UserStatus>(entity =>
+        /* modelBuilder.Entity<UserStatus>(entity =>
         {
             entity.HasKey(e => e.StatusId).HasName("PK__UserStat__36257A18FF5F2CCD");
 
@@ -216,7 +216,7 @@ public partial class PayWiseContext : DbContext
                 .HasMaxLength(30)
                 .IsUnicode(false)
                 .HasColumnName("statusType");
-        });
+        }); */
 
         modelBuilder.Entity<Wallet>(entity =>
         {
