@@ -25,6 +25,7 @@ yarn-error.log
 
 # Rider / VS Code / Resharper
 *.sln.iml
+*.sln
 *.user
 *.suo
 
@@ -62,3 +63,4 @@ typings
 # System files
 .DS_Store
 Thumbs.db
+
