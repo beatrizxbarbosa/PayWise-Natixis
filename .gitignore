@@ -40,3 +40,22 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# ASP.NET Core
+PayWise/PayWise.Server/obj/**/*
+PayWise/PayWise.Server/obj/*
+PayWise/PayWise.Server/bin/
+PayWise/PayWise.Server/bin/*
+PayWise/PayWise.Server/bin/**/*
+
+# VSCode
+PayWise/.vs
+PayWise/.vs/*
+PayWise/.vs/**/*
+
+# Frontend
+PayWise/paywise.client/.angular
+PayWise/paywise.client/node_modules
+PayWise/paywise.client/obj
+PayWise/paywise.client/obj/*
+PayWise/paywise.client/obj/**/*
