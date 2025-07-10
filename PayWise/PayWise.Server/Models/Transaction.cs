@@ -15,7 +15,7 @@ public partial class Transaction
 
     public int? WalletId { get; set; }
 
-    public TransactionType TransactionTypeId { get; set; }
+    public TransactionType TransactionType { get; set; }
 
     public virtual Wallet? Wallet { get; set; }
 }

@@ -13,7 +13,7 @@ public partial class Notification
 
     public bool NotificationStatus { get; set; }
 
-    public NotificationType NotificationTypeId { get; set; }
+    public NotificationType NotificationType { get; set; }
 
     public int? UserId { get; set; }
 

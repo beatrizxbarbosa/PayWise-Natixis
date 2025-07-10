@@ -73,7 +73,7 @@ public partial class PayWiseContext : DbContext
                 .IsUnicode(false)
                 .HasColumnName("notificationMessage");
             entity.Property(e => e.NotificationStatus).HasColumnName("notificationStatus");
-            entity.Property(e => e.NotificationTypeId).HasColumnName("notificationTypeId");
+            entity.Property(e => e.NotificationType).HasColumnName("notificationTypeId");
             entity.Property(e => e.UserId).HasColumnName("userId");
 
             /* entity.HasOne(d => d.NotificationType).WithMany(p => p.Notifications)
@@ -108,7 +108,7 @@ public partial class PayWiseContext : DbContext
                 .HasColumnName("amount");
             entity.Property(e => e.PaymentDate).HasColumnName("paymentDate");
             entity.Property(e => e.TransactionDate).HasColumnName("transactionDate");
-            entity.Property(e => e.TransactionTypeId).HasColumnName("transactionTypeId");
+            entity.Property(e => e.TransactionType).HasColumnName("transactionTypeId");
             entity.Property(e => e.WalletId).HasColumnName("walletId");
 
             /* entity.HasOne(d => d.TransactionType).WithMany(p => p.Transactions)
@@ -160,6 +160,14 @@ public partial class PayWiseContext : DbContext
                 .HasMaxLength(50)
                 .IsUnicode(false)
                 .HasColumnName("userName");
+
+            entity.Property(e => e.UserRole)
+                .HasConversion<int>()
+                .HasColumnName("userRole");
+
+            entity.Property(e => e.UserStatus)
+                .HasConversion<int>()
+                .HasColumnName("userStatus");
 
             /* entity.HasOne(d => d.Role).WithMany(p => p.Users)
                 .HasForeignKey(d => d.RoleId)

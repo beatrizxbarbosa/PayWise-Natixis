@@ -1,6 +1,9 @@
 
+using JwtAuthDotNet9.Services;
 using Microsoft.EntityFrameworkCore;
 using PayWise.Server.Models;
+using PayWise.Server.Services;
+using Scalar.AspNetCore;
 
 namespace PayWise.Server
 {
@@ -21,6 +24,8 @@ namespace PayWise.Server
             builder.Services.AddDbContext<PayWiseContext>(options =>
                 options.UseSqlServer(connectionString));
 
+            builder.Services.AddScoped<IAuthService, AuthService>();
+
             var app = builder.Build();
             // =================== INÍCIO DO CÓDIGO DE TESTE ===================
             await TestarConexaoAsync(app);
@@ -34,6 +39,7 @@ namespace PayWise.Server
             if (app.Environment.IsDevelopment())
             {
                 app.MapOpenApi();
+                app.MapScalarApiReference();
             }
             app.UseHttpsRedirection();
             app.UseAuthorization();

@@ -5,8 +5,6 @@ DELETE FROM Wallet
 DELETE FROM Notifications
 DELETE FROM NotificationType
 DELETE FROM Users
-DELETE FROM UserRole
-DELETE FROM UserStatus
 DELETE FROM Bank
 
 -- BANK
@@ -32,39 +30,28 @@ insert into Bank (bankName, bankLocation, phone) values ('JPMORGAN CHASE', '2ND 
 insert into Bank (bankName, bankLocation, phone) values ('WELLS FARGO BANK', 'MAC N9301-041', '+351 956481065');
 insert into Bank (bankName, bankLocation, phone) values ('CHEMICAL BANK', '333 E MAIN ST', '+351 901610021');
 
---UserStatus
-
-insert into UserStatus (statusType) values ('Active');
-insert into UserStatus (statusType) values ('Blocked');
-insert into UserStatus (statusType) values ('Disabled');
-
---UserRole
-
-insert into UserRole (roleType) values ('Admin');
-insert into UserRole (roleType) values ('User');
-
 --Users
 
-insert into Users (userName, email, phone, passwordHash, statusId, roleId) values ('Bunni Dobbings', 'bdobbings0@canalblog.com', '+351 913155962', '$2a$04$SEU15w7m2F4vvrLLYZ7KhOAi7wDOfy0NFHNDVqFEqIcDXn0WLDorW', 3, 2);
-insert into Users (userName, email, phone, passwordHash, statusId, roleId) values ('Rickie Deschelle', 'rdeschelle1@amazon.com', '+351 933520904', '$2a$04$COfYY6mt7ku.LTAhXcytWOBhYOryJjp7RhY/E8eWxhP/hBJdy/CWu', 2, 1);
-insert into Users (userName, email, phone, passwordHash, statusId, roleId) values ('Mead Freckelton', 'mfreckelton2@prweb.com', '+351 956833519', '$2a$04$j16UF.Qb6gqc/HKCppy5qOLrMPbn8x1jJZO/bZ/qQArbcYTdfyuM.', 1, 1);
-insert into Users (userName, email, phone, passwordHash, statusId, roleId) values ('Sioux Stickens', 'sstickens3@addtoany.com', '+351 959692675', '$2a$04$gvSOnmo0Y8cMuyvOW93A7e5zuu10evmw4qZXY9ccK9ne9nRoIm5Vi', 2, 2);
-insert into Users (userName, email, phone, passwordHash, statusId, roleId) values ('Jeannette Manston', 'jmanston4@bbb.org', '+351 921509127', '$2a$04$Xp.KnDXacQpRDIfML.mBGueT9jxjEIsJraxOpHojZOzU6kxBq..s6', 1, 1);
-insert into Users (userName, email, phone, passwordHash, statusId, roleId) values ('Dorian Trunchion', 'dtrunchion5@google.cn', '+351 962292155', '$2a$04$QvhnPgSoGGcq.3BMfc0MyOwhdYXukpaAnELIIuxeH.IGuC0WT9PkO', 3, 1);
-insert into Users (userName, email, phone, passwordHash, statusId, roleId) values ('Dave Franklin', 'dfranklin6@usgs.gov', '+351 952012193', '$2a$04$8dLV6hgZHLNMOqmFMu9aK.Aet9f3gPCekpjLnxf0Q1ZSyzkkQEeTC', 3, 1);
-insert into Users (userName, email, phone, passwordHash, statusId, roleId) values ('Rob Seymer', 'rseymer7@google.com.au', '+351 962048925', '$2a$04$AEQ4qE5waQjXKJbzMjpekeMNDd5S8YnnHU9rYFV2Bq9DL5Mc7yjVe', 2, 2);
-insert into Users (userName, email, phone, passwordHash, statusId, roleId) values ('Electra Macy', 'emacy8@yellowpages.com', '+351 994500589', '$2a$04$mw2CXGrPP2ggwRzMhMltV.ToJTHDbYbcPWLKAA5hufzgUhgXdxFjK', 2, 2);
-insert into Users (userName, email, phone, passwordHash, statusId, roleId) values ('Nate Crookes', 'ncrookes9@upenn.edu', '+351 924370763', '$2a$04$EuN/dmpynqM24m/omXaGIerDR9QaXbwyPiKmzNKxrVZahAFob/EaS', 2, 2);
-insert into Users (userName, email, phone, passwordHash, statusId, roleId) values ('Zorina Timothy', 'ztimothya@chicagotribune.com', '+351 936925534', '$2a$04$3Wg4dZ72GeCdCGTOzoRx..fQW7S3CDvEBsV3LHo9PzlzafBYcLRrC', 2, 2);
-insert into Users (userName, email, phone, passwordHash, statusId, roleId) values ('Frederigo Radmer', 'fradmerb@barnesandnoble.com', '+351 964719568', '$2a$04$c18FuOSyDYElcs3FDaICxeKfeTeBxfUZb.m/dM3qGd8tksRZLgtNK', 3, 2);
-insert into Users (userName, email, phone, passwordHash, statusId, roleId) values ('Adan Whitnall', 'awhitnallc@tamu.edu', '+351 973635034', '$2a$04$rVGauYtVLS8HNaW6pwhpZuY.cO7Al/pADGb82QZp8g6/Dt9eeQLTO', 2, 1);
-insert into Users (userName, email, phone, passwordHash, statusId, roleId) values ('Tad Dulany', 'tdulanyd@reddit.com', '+351 924769130', '$2a$04$alBp6j1p84HADkVD42F4qe9z8miwDnFuTcllsyJidXmNJqsz.Y6IO', 1, 2);
-insert into Users (userName, email, phone, passwordHash, statusId, roleId) values ('Addy Gainforth', 'againforthe@ask.com', '+351 943162774', '$2a$04$rZ0gKZhxt23StlNogRejdufAGXZJHACK4Gz3xFxMlasaA9DyGJEZ6', 2, 1);
-insert into Users (userName, email, phone, passwordHash, statusId, roleId) values ('Amerigo Bottrell', 'abottrellf@ihg.com', '+351 946348149', '$2a$04$U/YR0ugs16imL/ym877By.sgHybecz7I1te9dW2Uo0cO30keGwiDm', 1, 2);
-insert into Users (userName, email, phone, passwordHash, statusId, roleId) values ('Joya Duckers', 'jduckersg@free.fr', '+351 963071521', '$2a$04$Hbh6UelLDW5UM0BMjsiXMuNjq3y9BWyGiGh1WqtSMULgllVbfwAWC', 3, 2);
-insert into Users (userName, email, phone, passwordHash, statusId, roleId) values ('Efren Renahan', 'erenahanh@state.tx.us', '+351 952318857', '$2a$04$eXVxnmD8wC9ucKp/5.bPOO0n40V/W2zc4GBAyrxcTG.tXzTzmLxqC', 3, 1);
-insert into Users (userName, email, phone, passwordHash, statusId, roleId) values ('Wynny Boij', 'wboiji@youtube.com', '+351 967179805', '$2a$04$rJ1pbXitVhTzX3IaW5rGtOk6qSPuRVgJQGgJg.Hk7laH5UWwirdxC', 2, 1);
-insert into Users (userName, email, phone, passwordHash, statusId, roleId) values ('Elisha Niles', 'enilesj@geocities.com', '+351 922551940', '$2a$04$XF1EE8TaY03MdCNFMW9SLexGzPHxdpN.5xcRfzxQ8ez8chQOhJCw6', 2, 2);
+insert into Users (userName, email, phone, passwordHash, userRole, userStatus) values ('Bunni Dobbings', 'bdobbings0@canalblog.com', '+351 913155962', '$2a$04$SEU15w7m2F4vvrLLYZ7KhOAi7wDOfy0NFHNDVqFEqIcDXn0WLDorW', 0, 1);
+insert into Users (userName, email, phone, passwordHash, userRole, userStatus) values ('Rickie Deschelle', 'rdeschelle1@amazon.com', '+351 933520904', '$2a$04$COfYY6mt7ku.LTAhXcytWOBhYOryJjp7RhY/E8eWxhP/hBJdy/CWu', 1, 0);
+insert into Users (userName, email, phone, passwordHash, userRole, userStatus) values ('Mead Freckelton', 'mfreckelton2@prweb.com', '+351 956833519', '$2a$04$j16UF.Qb6gqc/HKCppy5qOLrMPbn8x1jJZO/bZ/qQArbcYTdfyuM.', 0, 0);
+insert into Users (userName, email, phone, passwordHash, userRole, userStatus) values ('Sioux Stickens', 'sstickens3@addtoany.com', '+351 959692675', '$2a$04$gvSOnmo0Y8cMuyvOW93A7e5zuu10evmw4qZXY9ccK9ne9nRoIm5Vi', 1, 1);
+insert into Users (userName, email, phone, passwordHash, userRole, userStatus) values ('Jeannette Manston', 'jmanston4@bbb.org', '+351 921509127', '$2a$04$Xp.KnDXacQpRDIfML.mBGueT9jxjEIsJraxOpHojZOzU6kxBq..s6', 0, 0);
+insert into Users (userName, email, phone, passwordHash, userRole, userStatus) values ('Dorian Trunchion', 'dtrunchion5@google.cn', '+351 962292155', '$2a$04$QvhnPgSoGGcq.3BMfc0MyOwhdYXukpaAnELIIuxeH.IGuC0WT9PkO', 1, 1);
+insert into Users (userName, email, phone, passwordHash, userRole, userStatus) values ('Dave Franklin', 'dfranklin6@usgs.gov', '+351 952012193', '$2a$04$8dLV6hgZHLNMOqmFMu9aK.Aet9f3gPCekpjLnxf0Q1ZSyzkkQEeTC', 1, 1);
+insert into Users (userName, email, phone, passwordHash, userRole, userStatus) values ('Rob Seymer', 'rseymer7@google.com.au', '+351 962048925', '$2a$04$AEQ4qE5waQjXKJbzMjpekeMNDd5S8YnnHU9rYFV2Bq9DL5Mc7yjVe', 0, 0);
+insert into Users (userName, email, phone, passwordHash, userRole, userStatus) values ('Electra Macy', 'emacy8@yellowpages.com', '+351 994500589', '$2a$04$mw2CXGrPP2ggwRzMhMltV.ToJTHDbYbcPWLKAA5hufzgUhgXdxFjK', 0, 1);
+insert into Users (userName, email, phone, passwordHash, userRole, userStatus) values ('Nate Crookes', 'ncrookes9@upenn.edu', '+351 924370763', '$2a$04$EuN/dmpynqM24m/omXaGIerDR9QaXbwyPiKmzNKxrVZahAFob/EaS', 1, 2);
+insert into Users (userName, email, phone, passwordHash, userRole, userStatus) values ('Zorina Timothy', 'ztimothya@chicagotribune.com', '+351 936925534', '$2a$04$3Wg4dZ72GeCdCGTOzoRx..fQW7S3CDvEBsV3LHo9PzlzafBYcLRrC', 0, 0);
+insert into Users (userName, email, phone, passwordHash, userRole, userStatus) values ('Frederigo Radmer', 'fradmerb@barnesandnoble.com', '+351 964719568', '$2a$04$c18FuOSyDYElcs3FDaICxeKfeTeBxfUZb.m/dM3qGd8tksRZLgtNK', 1, 1);
+insert into Users (userName, email, phone, passwordHash, userRole, userStatus) values ('Adan Whitnall', 'awhitnallc@tamu.edu', '+351 973635034', '$2a$04$rVGauYtVLS8HNaW6pwhpZuY.cO7Al/pADGb82QZp8g6/Dt9eeQLTO', 1, 1);
+insert into Users (userName, email, phone, passwordHash, userRole, userStatus) values ('Tad Dulany', 'tdulanyd@reddit.com', '+351 924769130', '$2a$04$alBp6j1p84HADkVD42F4qe9z8miwDnFuTcllsyJidXmNJqsz.Y6IO', 1, 0);
+insert into Users (userName, email, phone, passwordHash, userRole, userStatus) values ('Addy Gainforth', 'againforthe@ask.com', '+351 943162774', '$2a$04$rZ0gKZhxt23StlNogRejdufAGXZJHACK4Gz3xFxMlasaA9DyGJEZ6', 1, 1);
+insert into Users (userName, email, phone, passwordHash, userRole, userStatus) values ('Amerigo Bottrell', 'abottrellf@ihg.com', '+351 946348149', '$2a$04$U/YR0ugs16imL/ym877By.sgHybecz7I1te9dW2Uo0cO30keGwiDm', 1, 0);
+insert into Users (userName, email, phone, passwordHash, userRole, userStatus) values ('Joya Duckers', 'jduckersg@free.fr', '+351 963071521', '$2a$04$Hbh6UelLDW5UM0BMjsiXMuNjq3y9BWyGiGh1WqtSMULgllVbfwAWC', 0, 2);
+insert into Users (userName, email, phone, passwordHash, userRole, userStatus) values ('Efren Renahan', 'erenahanh@state.tx.us', '+351 952318857', '$2a$04$eXVxnmD8wC9ucKp/5.bPOO0n40V/W2zc4GBAyrxcTG.tXzTzmLxqC', 0, 1);
+insert into Users (userName, email, phone, passwordHash, userRole, userStatus) values ('Wynny Boij', 'wboiji@youtube.com', '+351 967179805', '$2a$04$rJ1pbXitVhTzX3IaW5rGtOk6qSPuRVgJQGgJg.Hk7laH5UWwirdxC', 0, 1);
+insert into Users (userName, email, phone, passwordHash, userRole, userStatus) values ('Elisha Niles', 'enilesj@geocities.com', '+351 922551940', '$2a$04$XF1EE8TaY03MdCNFMW9SLexGzPHxdpN.5xcRfzxQ8ez8chQOhJCw6', 1, 2);
 
 --NotificationType
 
