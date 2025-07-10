@@ -22,7 +22,7 @@ namespace PayWise.Server.Controllers
         {
             var user = await authService.RegisterAsync(request);
             if (user is null)
-                return BadRequest("Email already exists"); 
+                return BadRequest("Email already exists");
 
             return Ok(user);
         }
@@ -36,6 +36,13 @@ namespace PayWise.Server.Controllers
                 return BadRequest("Invalid email or password");
 
             return Ok(token);
+        }
+        
+        [Authorize]
+        [HttpGet]
+        public IActionResult AuthenticatedOnlyEndpoint()
+        {
+            return Ok("You are authenticated!");
         }
 
     }
