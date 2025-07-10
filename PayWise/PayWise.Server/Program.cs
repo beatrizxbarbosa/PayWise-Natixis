@@ -19,14 +19,15 @@ namespace PayWise.Server
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
 
-            //REGISTRO DE REPOSITORIES E SERVICES
+            //REGISTRO DE REPOSITORES E SERVIÇOS
             builder.Services.AddScoped<IBankRepository, BankRepository>();
             builder.Services.AddScoped<IBankService, BankService>();
             builder.Services.AddScoped<INotificationRepository, NotificationRepository>();
             builder.Services.AddScoped<INotificationService, NotificationService>();
             builder.Services.AddScoped<ITransactionRepository, TransactionRepository>();
             builder.Services.AddScoped<ITransactionService, TransactionService>();
-            
+            builder.Services.AddScoped<IWalletRepository, WalletRepository>();
+            builder.Services.AddScoped<IWalletService, WalletService>();
             // Configurar o DbContext
             var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
             builder.Services.AddDbContext<PayWiseContext>(options =>

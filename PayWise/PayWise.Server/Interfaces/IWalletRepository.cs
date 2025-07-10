@@ -1,0 +1,15 @@
+// Em /Interfaces/IWalletRepository.cs
+using PayWise.Server.Models;
+
+namespace PayWise.Server.Repositories;
+
+public interface IWalletRepository
+{
+    Task<IEnumerable<Wallet>> GetAllAsync();
+    Task<Wallet?> GetByIdAsync(int id);
+    Task AddAsync(Wallet wallet);
+    void Update(Wallet wallet);
+    void Delete(Wallet wallet);
+    Task<bool> ExistsAsync(int id);
+    Task<bool> SaveChangesAsync();
+}
