@@ -19,9 +19,13 @@ namespace PayWise.Server
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
 
-            //Registra o repositorio e serviço BANK
-            builder.Services.AddScoped<IBankRepository, BankRepository>(); //MODIFIQUEI AQUI
+            //REGISTRO DE REPOSITORIES E SERVICES
+            builder.Services.AddScoped<IBankRepository, BankRepository>();
             builder.Services.AddScoped<IBankService, BankService>();
+            builder.Services.AddScoped<INotificationRepository, NotificationRepository>();
+            builder.Services.AddScoped<INotificationService, NotificationService>();
+
+
 
             // Configurar o DbContext
             var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
@@ -52,7 +56,6 @@ namespace PayWise.Server
 
             // =================== INÍCIO DO CÓDIGO DE TESTE ===================
             await TestarConexaoAsync(app);
-
             // ==================== FIM DO CÓDIGO DE TESTE =====================
 
             app.UseDefaultFiles();
