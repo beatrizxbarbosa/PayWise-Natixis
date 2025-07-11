@@ -25,7 +25,7 @@ public class TransactionService : ITransactionService
             PaymentDate = t.PaymentDate,
             Amount = t.Amount,
             WalletId = t.WalletId,
-            TransactionTypeName = t.TransactionType?.TransactionType1 // Usar o ?. para evitar null reference
+            TransactionType = t.TransactionType
         });
     }
 
@@ -42,7 +42,7 @@ public class TransactionService : ITransactionService
             PaymentDate = transaction.PaymentDate,
             Amount = transaction.Amount,
             WalletId = transaction.WalletId,
-            TransactionTypeName = transaction.TransactionType?.TransactionType1
+            TransactionType = transaction.TransactionType
         };
     }
 
@@ -55,7 +55,7 @@ public class TransactionService : ITransactionService
             PaymentDate = createDto.PaymentDate,
             Amount = createDto.Amount,
             WalletId = createDto.WalletId,
-            TransactionTypeId = createDto.TransactionTypeId
+            TransactionType = createDto.TransactionType
         };
 
         await _transactionRepository.AddAsync(transaction);

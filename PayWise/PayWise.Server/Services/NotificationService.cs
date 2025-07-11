@@ -36,7 +36,7 @@ namespace PayWise.Server.Services
             {
                 NotificationMessage = notificationDto.NotificationMessage,
                 UserId = notificationDto.UserId,
-                NotificationTypeId = notificationDto.NotificationTypeId,
+                NotificationType = notificationDto.NotificationType,
                 // Lógica de Negócio: Definir valores padrão ao criar
                 NotificationDate = DateOnly.FromDateTime(DateTime.UtcNow),
                 NotificationStatus = false // false = não lida

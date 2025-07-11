@@ -1,3 +1,5 @@
+using PayWise.Server.Models;
+
 namespace PayWise.Server.Dtos.Transaction;
 
 public class TransactionDto
@@ -7,5 +9,5 @@ public class TransactionDto
     public DateOnly PaymentDate { get; set; }
     public decimal Amount { get; set; }
     public int? WalletId { get; set; }
-    public string? TransactionTypeName { get; set; } // Incluindo o nome para clareza
+    public TransactionType TransactionType { get; set; }
 }

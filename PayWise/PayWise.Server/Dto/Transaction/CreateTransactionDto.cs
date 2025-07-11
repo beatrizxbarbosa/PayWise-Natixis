@@ -1,5 +1,6 @@
 // Em /Dtos/Transaction/CreateTransactionDto.cs
 using System.ComponentModel.DataAnnotations;
+using PayWise.Server.Models;
 
 namespace PayWise.Server.Dtos.Transaction;
 
@@ -19,5 +20,5 @@ public class CreateTransactionDto
     public int? WalletId { get; set; }
 
     [Required]
-    public int? TransactionTypeId { get; set; }
+    public TransactionType TransactionType { get; set; }
 }

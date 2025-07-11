@@ -2,13 +2,9 @@
 
 DROP TABLE IF EXISTS UserBank
 DROP TABLE IF EXISTS Transactions
-DROP TABLE IF EXISTS TransactionType
 DROP TABLE IF EXISTS Wallet
 DROP TABLE IF EXISTS Notifications
-DROP TABLE IF EXISTS NotificationType
 DROP TABLE IF EXISTS Users
-DROP TABLE IF EXISTS UserRole
-DROP TABLE IF EXISTS UserStatus
 DROP TABLE IF EXISTS Bank
 
 CREATE TABLE Bank (
@@ -16,12 +12,6 @@ CREATE TABLE Bank (
 	bankName varchar(150) NOT NULL,
 	bankLocation varchar(150),
 	phone varchar(100)
-)
-
-CREATE TABLE UserStatus (
-	statusId int IDENTITY(1,1) PRIMARY KEY,
-	statusType varchar(30),
-	constraint ck_statusType check (statusType IN ('Active', 'Blocked', 'Disabled'))
 )
 
 CREATE TABLE Users (
@@ -36,18 +26,13 @@ CREATE TABLE Users (
         CONSTRAINT CK_Users_UserStatus CHECK (userStatus IN (0, 1, 2))
 )
 
-CREATE TABLE NotificationType (
-	notificationTypeId int IDENTITY(1,1) PRIMARY KEY,
-	notificationType varchar(30) NOT NULL,
-	constraint ck_notificationType check (notificationType IN ('Fraud','Transaction','LowBalance', 'ExtremeBalance'))
-)
-
 CREATE TABLE Notifications (
 	notificationId int IDENTITY(1,1) PRIMARY KEY,
 	notificationMessage varchar(30) NOT NULL,
 	notificationDate date NOT NULL,
 	notificationStatus bit NOT NULL,
-	notificationTypeId int Foreign Key (notificationTypeId) references NotificationType(notificationTypeId),
+	notificationType int NOT NULL
+        CONSTRAINT CK_Notifications_NotificationType CHECK (notificationType IN (0, 1, 2, 3)),
 	userId int Foreign Key (userId) references Users(userId)
 )
 
@@ -57,19 +42,14 @@ CREATE TABLE Wallet (
 	userId int Foreign Key (userId) references Users(userId)
 )
 
-CREATE TABLE TransactionType (
-	transactionTypeId int IDENTITY(1,1) PRIMARY KEY,
-	transactionType varchar(30),
-	constraint ck_transactionType check (transactionType IN ('Deposit', 'Withdrawal', 'Transfer', 'Payment', 'Refund'))
-)
-
 CREATE TABLE Transactions (
 	transactionId int IDENTITY(1,1) PRIMARY KEY,
 	transactionDate date NOT NULL,
 	paymentDate date NOT NULL,
 	amount decimal(10,2) NOT NULL,
+	transactionType int NOT NULL
+        CONSTRAINT CK_Transactions_TransactionType CHECK (transactionType IN (0, 1, 2, 3, 4)),
 	walletId int Foreign Key (walletId) references Wallet(walletId),
-	transactionTypeId int Foreign Key (transactionTypeId) references TransactionType(transactionTypeId)
 )
 
 CREATE TABLE UserBank (
@@ -77,5 +57,5 @@ CREATE TABLE UserBank (
 	bankId int Foreign Key (bankId) references Bank(bankId),
 	creationDate date,
 	isMainAccount bit,
-	constraint pk_UserBank PRIMARY KEY (userId, bankId)
+	CONSTRAINT pk_UserBank PRIMARY KEY (userId, bankId)
 )
