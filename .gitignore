@@ -1,16 +1,10 @@
-# Build results
-bin
-obj
-
-
 # Compiled output
 /dist
 /tmp
 /out-tsc
 /bazel-out
 
-#Node
-node_modules
+/node_modules
 npm-debug.log
 yarn-error.log
 
@@ -29,6 +23,17 @@ yarn-error.log
 *.user
 *.suo
 
+# Miscellaneous
+/.angular/cache
+.sass-cache/
+/connect.lock
+/coverage
+/libpeerconnection.log
+testem.log
+/typings
+
+
+# Visual Studio Code
 .vscode/*
 !.vscode/settings.json
 !.vscode/tasks.json
@@ -36,31 +41,25 @@ yarn-error.log
 !.vscode/extensions.json
 .history/*
 
-
-# Auto-generated config files
-*.GeneratedMSBuildEditorConfig.editorconfig
-*.nuget.dgspec.json
-*.nuget.cache
-*.assets.cache
-*.AssemblyInfo.cs
-*.AssemblyInfoInputs.cache
-*.csproj.nuget.g.*
-
-# Other common .NET
-project.lock.json
-project.fragment.lock.json
-
-# Miscellaneous
-.angular
-.angular/cache
-.sass-cache/
-connect.lock
-coverage
-libpeerconnection.log
-testem.log
-typings
-
 # System files
 .DS_Store
 Thumbs.db
 
+# ASP.NET Core
+PayWise/PayWise.Server/obj/**/*
+PayWise/PayWise.Server/obj/*
+PayWise/PayWise.Server/bin/
+PayWise/PayWise.Server/bin/*
+PayWise/PayWise.Server/bin/**/*
+
+# VSCode
+PayWise/.vs
+PayWise/.vs/*
+PayWise/.vs/**/*
+
+# Frontend
+PayWise/paywise.client/.angular
+PayWise/paywise.client/node_modules
+PayWise/paywise.client/obj
+PayWise/paywise.client/obj/*
+PayWise/paywise.client/obj/**/*

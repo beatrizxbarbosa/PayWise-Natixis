@@ -6,6 +6,9 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using PayWise.Server.Models;
+using PayWise.Server.Repositories;
+using PayWise.Server.Services;
+using PayWise.Server.Dtos.Transaction;
 
 namespace PayWise.Server.Controllers
 {
@@ -13,95 +16,23 @@ namespace PayWise.Server.Controllers
     [ApiController]
     public class TransactionController : ControllerBase
     {
-        private readonly PayWiseContext _context;
+        // 1. O controller agora depende da INTERFACE do serviço
+        private readonly ITransactionService _transactionService;
 
-        public TransactionController(PayWiseContext context)
+        // 2. O construtor agora PEDE uma instância de algo que implemente ITransactionService
+        public TransactionController(ITransactionService transactionService)
         {
-            _context = context;
+            _transactionService = transactionService; // <-- O sistema entrega o TransactionService
         }
 
-        // GET: api/Transaction
+        // 3. Os métodos usam o _transactionService para executar a lógica
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<Transaction>>> GetTransactions()
+        public async Task<ActionResult<IEnumerable<TransactionDto>>> GetTransactions()
         {
-            return await _context.Transactions.ToListAsync();
-        }
-
-        // GET: api/Transaction/5
-        [HttpGet("{id}")]
-        public async Task<ActionResult<Transaction>> GetTransaction(int id)
-        {
-            var transaction = await _context.Transactions.FindAsync(id);
-
-            if (transaction == null)
-            {
-                return NotFound();
-            }
-
-            return transaction;
-        }
-
-        // PUT: api/Transaction/5
-        // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
-        [HttpPut("{id}")]
-        public async Task<IActionResult> PutTransaction(int id, Transaction transaction)
-        {
-            if (id != transaction.TransactionId)
-            {
-                return BadRequest();
-            }
-
-            _context.Entry(transaction).State = EntityState.Modified;
-
-            try
-            {
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!TransactionExists(id))
-                {
-                    return NotFound();
-                }
-                else
-                {
-                    throw;
-                }
-            }
-
-            return NoContent();
-        }
-
-        // POST: api/Transaction
-        // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
-        [HttpPost]
-        public async Task<ActionResult<Transaction>> PostTransaction(Transaction transaction)
-        {
-            _context.Transactions.Add(transaction);
-            await _context.SaveChangesAsync();
-
-            return CreatedAtAction("GetTransaction", new { id = transaction.TransactionId }, transaction);
-        }
-
-        // DELETE: api/Transaction/5
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteTransaction(int id)
-        {
-            var transaction = await _context.Transactions.FindAsync(id);
-            if (transaction == null)
-            {
-                return NotFound();
-            }
-
-            _context.Transactions.Remove(transaction);
-            await _context.SaveChangesAsync();
-
-            return NoContent();
-        }
-
-        private bool TransactionExists(int id)
-        {
-            return _context.Transactions.Any(e => e.TransactionId == id);
+            // Se o construtor não for alterado, a variável _transactionService NUNCA será inicializada.
+            // Esta linha daria um erro de "NullReferenceException" porque _transactionService seria null.
+            var transactions = await _transactionService.GetAllTransactionsAsync();
+            return Ok(transactions);
         }
     }
 }
