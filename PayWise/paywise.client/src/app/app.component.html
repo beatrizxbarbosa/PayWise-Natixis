@@ -1,24 +1,38 @@
-﻿<h1 id="tableLabel">Weather forecast</h1>
+﻿<h1>Esse é um teste de conexao com a DB do banco (APENAS)</h1>
+<div class="container">
+  <h1>Lista de Bancos - Daqui pra baixo tem que aparecer coisas</h1>
+  <div *ngIf="isLoading" class="loading">
+    <p>A carregar...</p>
+  </div>
 
-<p>This component demonstrates fetching data from the server.</p>
+  <div *ngIf="error" class="error">
+    <p>{{ error }}</p>
+  </div>
 
-<p *ngIf="!forecasts"><em>Loading... Please refresh once the ASP.NET backend has started. See <a href="https://aka.ms/jspsintegrationangular">https://aka.ms/jspsintegrationangular</a> for more details.</em></p>
-
-<table *ngIf="forecasts">
-    <thead>
+  <div *ngIf="!isLoading && !error">
+    <p>Aqui uma table</p>
+    <table class="bank-table">
+      <thead>
         <tr>
-            <th>Date</th>
-            <th>Temp. (C)</th>
-            <th>Temp. (F)</th>
-            <th>Summary</th>
+          <th>ID</th>
+          <th>Nome do Banco</th>
+          <th>Localização</th>
+          <th>Telefone</th>
         </tr>
-    </thead>
-    <tbody>
-        <tr *ngFor="let forecast of forecasts">
-            <td>{{ forecast.date }}</td>
-            <td>{{ forecast.temperatureC }}</td>
-            <td>{{ forecast.temperatureF }}</td>
-            <td>{{ forecast.summary }}</td>
+      </thead>
+      <tbody>
+        <tr *ngFor="let bank of banks">
+          <td>{{ bank.bankId }}</td>
+          <td>{{ bank.bankName }}</td>
+          <td>{{ bank.bankLocation }}</td>
+          <td>{{ bank.phone }}</td>
         </tr>
-    </tbody>
-</table>
+      </tbody>
+    </table>
+
+    <div *ngIf="banks.length === 0" class="no-data">
+      <p>Aqui um erro</p>
+      <p>Nenhum banco encontrado.</p>
+    </div>
+  </div>
+</div>
