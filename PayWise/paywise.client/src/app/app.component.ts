@@ -1,37 +1,45 @@
-import { HttpClient } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
-
-interface WeatherForecast {
-  date: string;
-  temperatureC: number;
-  temperatureF: number;
-  summary: string;
-}
+import { CommonModule } from '@angular/common';
+import { Bank } from './interfaces/bank.model';
+import { BankService } from './services/bank.service';
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
-  standalone: false,
-  styleUrl: './app.component.css'
+  styleUrls: ['./app.component.css'],
+  standalone: true,
+  imports: [CommonModule]
 })
 export class AppComponent implements OnInit {
-  public forecasts: WeatherForecast[] = [];
 
-  constructor(private http: HttpClient) {}
+  public banks: Bank[] = [];
+  public isLoading = true;
+  public error: string | null = null;
 
-  ngOnInit() {
-    this.getForecasts();
+  // Remova o 'private http: HttpClient' se não o for usar mais aqui
+  constructor(private bankService: BankService) {}
+
+  ngOnInit(): void {
+    // Chame apenas o método que interessa
+    this.loadBanks();
   }
 
-  getForecasts() {
-    this.http.get<WeatherForecast[]>('/weatherforecast').subscribe(
-      (result) => {
-        this.forecasts = result;
+  loadBanks(): void {
+    this.isLoading = true;
+    this.error = null;
+
+    this.bankService.getBanks().subscribe({
+      next: (data) => {
+        this.banks = data;
+        this.isLoading = false;
       },
-      (error) => {
-        console.error(error);
+      error: (err) => {
+        // O objeto 'err' tem toda a informação que precisamos!
+        console.error('Ocorreu um erro:', err); 
+        this.error = 'Não foi possível carregar os dados.';
+        this.isLoading = false;
       }
-    );
+    });
   }
 
   title = 'paywise.client';
