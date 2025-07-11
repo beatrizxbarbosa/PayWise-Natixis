@@ -1,4 +1,4 @@
-namespace PayWise.Server.Dto;
+namespace PayWise.Server.Dtos.User;
 
 public class UserDto
 {

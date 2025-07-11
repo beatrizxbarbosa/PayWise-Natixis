@@ -1,6 +1,5 @@
 
 using System.Text;
-using JwtAuthDotNet9.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -9,6 +8,7 @@ using Scalar.AspNetCore;
 using PayWise.Server.Repositories;
 using PayWise.Server.Controllers;
 using PayWise.Server.Services;
+using PayWise.Server.Interfaces;
 
 namespace PayWise.Server
 {

@@ -1,8 +1,8 @@
-using PayWise.Server.Dto;
+using PayWise.Server.Dtos.User;
 using PayWise.Server.Models;
 
 
-namespace PayWise.Server.Services
+namespace PayWise.Server.Interfaces
 {
     public interface IAuthService
     {
