@@ -7,23 +7,19 @@ public partial class User
 {
     public int UserId { get; set; }
 
-    public string UserName { get; set; } = null!;
+    public string UserName { get; set; } = string.Empty;
 
-    public string? Email { get; set; }
+    public string Email { get; set; } = string.Empty;
 
     public string? Phone { get; set; }
 
-    public string PasswordHash { get; set; } = null!;
-
-    public int? StatusId { get; set; }
-
-    public int? RoleId { get; set; }
+    public string PasswordHash { get; set; } = string.Empty;
 
     public virtual ICollection<Notification> Notifications { get; set; } = new List<Notification>();
 
-    public virtual UserRole? Role { get; set; }
+    public UserRole UserRole { get; set; }
 
-    public virtual UserStatus? Status { get; set; }
+    public UserStatus UserStatus { get; set; }
 
     public virtual ICollection<UserBank> UserBanks { get; set; } = new List<UserBank>();
 

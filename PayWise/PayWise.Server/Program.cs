@@ -1,6 +1,11 @@
 
+using System.Text;
+using JwtAuthDotNet9.Services;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 using PayWise.Server.Models;
+using Scalar.AspNetCore;
 using PayWise.Server.Repositories;
 using PayWise.Server.Controllers;
 using PayWise.Server.Services;
@@ -33,11 +38,27 @@ namespace PayWise.Server
             builder.Services.AddDbContext<PayWiseContext>(options =>
                 options.UseSqlServer(connectionString));
 
+            builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+                .AddJwtBearer(options =>
+                {
+                    options.TokenValidationParameters = new TokenValidationParameters
+                    {
+                        ValidateIssuer = true,
+                        ValidIssuer = builder.Configuration["AppSettings:Issuer"],
+                        ValidateAudience = true,
+                        ValidAudience = builder.Configuration["AppSettings:Audience"],
+                        ValidateLifetime = true,
+                        IssuerSigningKey = new SymmetricSecurityKey(
+                            Encoding.UTF8.GetBytes(builder.Configuration["AppSettings:Token"]!)),
+                        ValidateIssuerSigningKey = true
+                    };
+                });
+
+            builder.Services.AddScoped<IAuthService, AuthService>();
 
             //SWAGGER CONFIG!!
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
-
 
             var app = builder.Build();
 
@@ -66,6 +87,7 @@ namespace PayWise.Server
             if (app.Environment.IsDevelopment())
             {
                 app.MapOpenApi();
+                app.MapScalarApiReference();
             }
             app.UseHttpsRedirection();
             app.UseAuthorization();

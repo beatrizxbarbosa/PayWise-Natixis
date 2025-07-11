@@ -24,20 +24,16 @@ CREATE TABLE UserStatus (
 	constraint ck_statusType check (statusType IN ('Active', 'Blocked', 'Disabled'))
 )
 
-CREATE TABLE UserRole (
-	roleId int IDENTITY(1,1) PRIMARY KEY,
-	roleType varchar(30),
-	constraint ck_roleType check (roleType IN ('Admin', 'User'))
-)
-
 CREATE TABLE Users (
 	userId int IDENTITY(1,1) PRIMARY KEY,
 	userName varchar(50) NOT NULL,
-	email varchar(150) UNIQUE,
+	email varchar(150) UNIQUE NOT NULL,
 	phone varchar(100) UNIQUE,
 	passwordHash varchar(150) NOT NULL,
-	statusId int Foreign Key (statusId) references UserStatus(statusId),
-	roleId int Foreign Key (roleId) references UserRole(roleId)
+	userRole INT NOT NULL DEFAULT 0 
+        CONSTRAINT CK_Users_UserRole CHECK (userRole IN (0, 1)),
+    userStatus INT NOT NULL DEFAULT 0
+        CONSTRAINT CK_Users_UserStatus CHECK (userStatus IN (0, 1, 2))
 )
 
 CREATE TABLE NotificationType (
