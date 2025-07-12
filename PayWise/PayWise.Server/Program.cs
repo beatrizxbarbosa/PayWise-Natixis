@@ -1,6 +1,5 @@
 
 using System.Text;
-using JwtAuthDotNet9.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -9,6 +8,7 @@ using Scalar.AspNetCore;
 using PayWise.Server.Repositories;
 using PayWise.Server.Controllers;
 using PayWise.Server.Services;
+using PayWise.Server.Interfaces;
 
 namespace PayWise.Server
 {
@@ -33,6 +33,10 @@ namespace PayWise.Server
             builder.Services.AddScoped<ITransactionService, TransactionService>();
             builder.Services.AddScoped<IWalletRepository, WalletRepository>();
             builder.Services.AddScoped<IWalletService, WalletService>();
+            builder.Services.AddScoped<IUserRepository, UserRepository>();
+            builder.Services.AddScoped<IUserService, UserService>();
+            builder.Services.AddHttpContextAccessor();
+
             // Configurar o DbContext
             var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
             builder.Services.AddDbContext<PayWiseContext>(options =>
