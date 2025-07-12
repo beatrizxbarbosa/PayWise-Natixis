@@ -47,12 +47,12 @@ public class UserService : IUserService
         return await _userRepository.SaveChangesAsync();
     }
 
-    public async Task<bool> DeactivateUserAsync()
+    public async Task<bool> SetUserStatusAsync(UserStatusUpdateDto dto)
     {
         var user = await _userRepository.GetByIdAsync(GetCurrentUserId());
         if (user == null) return false;
 
-        user.UserStatus = UserStatus.Disabled;
+        user.UserStatus = dto.UserStatus;
 
         _userRepository.Update(user);
         return await _userRepository.SaveChangesAsync();

@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PayWise.Server.Dtos.User;
 using PayWise.Server.Interfaces;
+using PayWise.Server.Models;
 using PayWise.Server.Services;
 
 [ApiController]
@@ -21,7 +22,7 @@ public class UserController : ControllerBase
     public async Task<ActionResult<UserProfileDto>> GetUserProfile()
     {
         var profile = await _userService.GetUserProfileAsync();
-        if (profile == null) return NotFound();
+        if (profile == null) return BadRequest(new { message = "User profile not found" });
         return Ok(profile);
     }
 
@@ -29,14 +30,15 @@ public class UserController : ControllerBase
     public async Task<IActionResult> UpdateUserProfile([FromBody] UpdateUserDto dto)
     {
         var success = await _userService.UpdateUserProfileAsync(dto);
-        return success ? Ok(new { message = "Profile updated" }) : BadRequest(new { message = "Update failed" });
+        return success ? Ok(new { message = "User profile updated" }) : BadRequest(new { message = "Update user failed" });
 
     }
 
-    [HttpPost("deactivate")]
-    public async Task<IActionResult> DeactivateUser()
+    [HttpPost("status")]
+    public async Task<IActionResult> SetUserStatus([FromBody] UserStatusUpdateDto dto)
     {
-        var success = await _userService.DeactivateUserAsync();
-        return success ? NoContent() : NotFound();
+        var success = await _userService.SetUserStatusAsync(dto);
+        return success ? Ok(new { message = $"User set to {dto.UserStatus}" }) : BadRequest(new { message = "Failed to update user status" });
     }
+
 }

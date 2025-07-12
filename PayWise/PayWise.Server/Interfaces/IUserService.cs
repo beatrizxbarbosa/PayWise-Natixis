@@ -1,4 +1,5 @@
 using PayWise.Server.Dtos.User;
+using PayWise.Server.Models;
 using System.Threading.Tasks;
 
 namespace PayWise.Server.Interfaces
@@ -7,6 +8,6 @@ namespace PayWise.Server.Interfaces
     {
         Task<UserProfileDto?> GetUserProfileAsync();
         Task<bool> UpdateUserProfileAsync(UpdateUserDto updateDto);
-        Task<bool> DeactivateUserAsync();
+        Task<bool> SetUserStatusAsync(UserStatusUpdateDto status);
     }
 }

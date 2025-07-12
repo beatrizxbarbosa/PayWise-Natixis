@@ -38,12 +38,19 @@ namespace PayWise.Server.Controllers
 
             return Ok(token);
         }
-        
+
         [Authorize]
         [HttpGet]
         public IActionResult AuthenticatedOnlyEndpoint()
         {
             return Ok("You are authenticated!");
+        }
+        
+        [Authorize(Roles = "Admin")]
+        [HttpGet("admin-only")]
+        public IActionResult AdminOnlyEndpoint()
+        {
+            return Ok("You are and admin!");
         }
 
     }
