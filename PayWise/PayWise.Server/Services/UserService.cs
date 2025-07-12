@@ -2,6 +2,7 @@ using PayWise.Server.Dtos.User;
 using PayWise.Server.Models;
 using PayWise.Server.Interfaces;
 using System.Security.Claims;
+using Microsoft.AspNetCore.Identity;
 
 public class UserService : IUserService
 {
@@ -53,6 +54,24 @@ public class UserService : IUserService
         if (user == null) return false;
 
         user.UserStatus = dto.UserStatus;
+
+        _userRepository.Update(user);
+        return await _userRepository.SaveChangesAsync();
+    }
+
+    public async Task<bool> ChangePasswordAsync(ChangePasswordDto dto)
+    {
+        var userId = GetCurrentUserId();
+        var user = await _userRepository.GetByIdAsync(userId);
+        if (user == null) return false;
+
+        var passwordHasher = new PasswordHasher<User>();
+
+        var verifyResult = passwordHasher.VerifyHashedPassword(user, user.PasswordHash, dto.CurrentPassword);
+        if (verifyResult == PasswordVerificationResult.Failed)
+            return false;
+
+        user.PasswordHash = passwordHasher.HashPassword(user, dto.NewPassword);
 
         _userRepository.Update(user);
         return await _userRepository.SaveChangesAsync();

@@ -41,4 +41,13 @@ public class UserController : ControllerBase
         return success ? Ok(new { message = $"User set to {dto.UserStatus}" }) : BadRequest(new { message = "Failed to update user status" });
     }
 
+    [HttpPost("change-password")]
+    public async Task<IActionResult> ChangePassword([FromBody] ChangePasswordDto dto)
+    {
+        var success = await _userService.ChangePasswordAsync(dto);
+        return success
+            ? Ok(new { message = "Password changed successfully" })
+            : BadRequest(new { message = "Invalid current password or change failed" });
+    }
+
 }

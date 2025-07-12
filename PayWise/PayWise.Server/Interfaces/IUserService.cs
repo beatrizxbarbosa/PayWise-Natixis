@@ -9,5 +9,6 @@ namespace PayWise.Server.Interfaces
         Task<UserProfileDto?> GetUserProfileAsync();
         Task<bool> UpdateUserProfileAsync(UpdateUserDto updateDto);
         Task<bool> SetUserStatusAsync(UserStatusUpdateDto status);
+        Task<bool> ChangePasswordAsync(ChangePasswordDto changePassword);
     }
 }
