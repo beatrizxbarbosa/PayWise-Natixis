@@ -21,6 +21,18 @@ namespace PayWise.Server
             // Add services to the container.
             builder.Services.AddControllers();
 
+            // Add CORS policy
+            builder.Services.AddCors(options =>
+            {
+                options.AddPolicy("AllowAngularApp",
+                    policy =>
+                    {
+                        policy.WithOrigins("https://localhost:61311") // Porta do Angular
+                              .AllowAnyHeader()
+                              .AllowAnyMethod();
+                    });
+            }); 
+
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
 
@@ -90,6 +102,7 @@ namespace PayWise.Server
                 app.MapScalarApiReference();
             }
             app.UseHttpsRedirection();
+            app.UseCors("AllowAngularApp");
             app.UseAuthorization();
             app.MapControllers();
             app.MapFallbackToFile("/index.html");

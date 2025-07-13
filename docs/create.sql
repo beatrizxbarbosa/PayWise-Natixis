@@ -25,16 +25,20 @@ CREATE TABLE UserStatus (
 )
 
 CREATE TABLE Users (
-	userId int IDENTITY(1,1) PRIMARY KEY,
-	userName varchar(50) NOT NULL,
-	email varchar(150) UNIQUE NOT NULL,
-	phone varchar(100) UNIQUE,
-	passwordHash varchar(150) NOT NULL,
-	userRole INT NOT NULL DEFAULT 0 
+    userId int IDENTITY(1,1) PRIMARY KEY,
+    userName varchar(50) NOT NULL,
+    email varchar(150) UNIQUE NOT NULL,
+    phone varchar(100) NULL, 
+    passwordHash varchar(150) NOT NULL,
+    userRole INT NOT NULL DEFAULT 0 
         CONSTRAINT CK_Users_UserRole CHECK (userRole IN (0, 1)),
     userStatus INT NOT NULL DEFAULT 0
         CONSTRAINT CK_Users_UserStatus CHECK (userStatus IN (0, 1, 2))
-)
+);
+
+CREATE UNIQUE INDEX IX_Users_Phone_NotNull
+ON Users (phone)
+WHERE phone IS NOT NULL;
 
 CREATE TABLE NotificationType (
 	notificationTypeId int IDENTITY(1,1) PRIMARY KEY,
