@@ -18,12 +18,14 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { Router, RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-register',
   standalone: true,
   imports: [
     CommonModule,
+    RouterModule,
     ReactiveFormsModule,
     MatFormFieldModule,
     MatInputModule,
@@ -39,7 +41,11 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 export class RegisterComponent {
   registerForm: FormGroup;
 
-  constructor(private fb: FormBuilder, private http: HttpClient) {
+  constructor(
+    private fb: FormBuilder,
+    private http: HttpClient,
+    private router: Router
+  ) {
     this.registerForm = this.fb.group({
       firstName: [
         '',
@@ -133,7 +139,7 @@ export class RegisterComponent {
     if (score <= 1) return 'weak';
     if (score === 2) return 'moderate';
     return 'strong';
-  }  
+  }
 
   ageRangeValidator(minAge: number, maxAge: number): ValidatorFn {
     return (control: AbstractControl): ValidationErrors | null => {
@@ -163,8 +169,11 @@ export class RegisterComponent {
       return;
     }
     const dto: UserRegisterDTO = this.registerForm.value;
-    this.http.post('https://localhost:61311/api/auth/register', dto).subscribe({
-      next: () => alert('User Registered!'),
+    this.http.post('https://localhost:61311/api/Auth/register', dto).subscribe({
+      next: () => {
+        alert('User Registered!');
+        this.router.navigate(['/login']);
+      },
       error: (err) => alert('Error Registering: ' + err.message),
     });
   }

@@ -1,0 +1,220 @@
+@use "@angular/material" as mat;
+
+.page-background {
+  background: linear-gradient(180deg, #314f79, #9e9eda);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  width: 100vw;
+  box-sizing: border-box;
+}
+
+.login-card {
+  background-color: white;
+  border-radius: 0.9375rem;
+  padding: 0.8rem;
+  box-shadow: 0 0.625rem 1.5625rem rgba(0, 0, 0, 0.2);
+  width: 90%;
+  max-width: 28rem;
+  text-align: center;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0.5rem auto;
+}
+
+.logo-container {
+  margin-bottom: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.logo {
+  max-width: 19rem;
+  height: auto;
+  margin-bottom: 0.5rem;
+}
+
+.company-name {
+  color: #314f79;
+  font-size: 1.2rem;
+  margin: 0;
+  font-weight: 600;
+}
+
+.login-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.register-form-compact {
+  @include mat.form-field-density(-3);
+
+  .mat-form-field-label,
+  .mat-input-element {
+    font-size: 0.75rem;
+  }
+  .mat-error {
+    font-size: 0.65rem;
+    margin-top: 0.05rem;
+  }
+  .mat-form-field.mat-focused .mat-form-field-label {
+    color: #314f79 !important;
+  }
+  .mat-form-field.mat-focused .mat-form-field-outline-thick {
+    color: #314f79 !important;
+  }
+}
+
+.login-button {
+  width: 100%;
+  padding: 0.4rem 0;
+  border-radius: 1.875rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background-color: #314f79;
+  color: white;
+  position: relative;
+  overflow: hidden;
+  transition: color 0.4s ease-in-out;
+  margin-top: 2.5rem;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #1e293b;
+    transform: translateX(-100%);
+    transition: transform 0.4s ease-in-out;
+    z-index: 0;
+  }
+
+  &:hover {
+    color: white;
+    &::before {
+      transform: translateX(0);
+    }
+  }
+
+  .mat-button-wrapper {
+    position: relative;
+    z-index: 1;
+  }
+
+  &:disabled {
+    background-color: #cbd5e1;
+    color: #9e9eda;
+    cursor: not-allowed;
+    &::before {
+      transform: translateX(-100%);
+    }
+  }
+}
+
+.login-link {
+  color: #1e293b;
+  font-size: 0.7rem;
+  margin-top: 0.4rem;
+
+  a {
+    color: #314f79;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+    pointer-events: auto;
+    display: inline-block;
+    position: relative;
+    z-index: 3;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+@media (max-width: 37.5rem) {
+  .login-card {
+    padding: 0.6rem;
+    margin: 0.4rem auto;
+    max-width: 25rem;
+  }
+
+  @media (max-width: 37.5rem) {
+    .logo {
+      max-width: 6rem;
+    }
+  }
+
+  .company-name {
+    font-size: 1.1rem;
+  }
+
+  .login-form {
+    gap: 0.3rem;
+  }
+
+  .login-form-compact {
+    @include mat.form-field-density(-4);
+    .mat-form-field-label,
+    .mat-input-element,
+    .mat-error {
+      font-size: 0.7rem;
+    }
+  }
+
+  .login-button {
+    padding: 0.35rem 0;
+    font-size: 0.7rem;
+  }
+
+  .login-link {
+    font-size: 0.65rem;
+    margin-top: 0.3rem;
+  }
+}
+
+@media (max-height: 40rem) {
+  .login-card {
+    padding: 0.4rem;
+    margin: 0.2rem auto;
+    max-width: 26rem;
+  }
+  .logo {
+    max-width: 3rem;
+    margin-bottom: 0.1rem;
+  }
+  .company-name {
+    font-size: 1.1rem;
+  }
+  .login-form {
+    gap: 0.25rem;
+  }
+  .login-form-compact {
+    @include mat.form-field-density(-4);
+    .mat-input-element,
+    .mat-error {
+      font-size: 0.65rem;
+    }
+  }
+  .login-button {
+    padding: 0.3rem 0;
+    font-size: 0.7rem;
+  }
+  .login-link {
+    margin-top: 0.2rem;
+    font-size: 0.65rem;
+  }
+}
