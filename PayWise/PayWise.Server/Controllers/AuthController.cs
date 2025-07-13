@@ -2,13 +2,6 @@ using PayWise.Server.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PayWise.Server.Dtos.User;
-using Microsoft.AspNetCore.Identity;
-using System.Security.Claims;
-using Microsoft.IdentityModel.Tokens;
-using System.Text;
-using System.IdentityModel.Tokens.Jwt;
-using PayWise.Server.Services;
-using System.Threading.Tasks;
 using PayWise.Server.Interfaces;
 
 
@@ -30,13 +23,13 @@ namespace PayWise.Server.Controllers
 
 
         [HttpPost("login")]
-        public async Task<ActionResult<string>> Login(UserDto request)
+        public async Task<ActionResult<object>> Login(UserDto request)
         {
             var token = await authService.LoginAsync(request);
             if (token is null)
                 return BadRequest("Invalid email or password");
 
-            return Ok(token);
+            return Ok(new { token });
         }
 
         [Authorize]
@@ -53,5 +46,4 @@ namespace PayWise.Server.Controllers
             return Ok("You are an admin!");
         }
     }
-    
- }
+}
