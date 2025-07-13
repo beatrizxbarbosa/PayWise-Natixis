@@ -1,7 +1,7 @@
 using PayWise.Server.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using PayWise.Server.Dto;
+using PayWise.Server.Dtos.User;
 using Microsoft.AspNetCore.Identity;
 using System.Security.Claims;
 using Microsoft.IdentityModel.Tokens;
@@ -9,6 +9,7 @@ using System.Text;
 using System.IdentityModel.Tokens.Jwt;
 using PayWise.Server.Services;
 using System.Threading.Tasks;
+using PayWise.Server.Interfaces;
 
 
 namespace PayWise.Server.Controllers
@@ -37,7 +38,7 @@ namespace PayWise.Server.Controllers
 
             return Ok(token);
         }
-        
+
         [Authorize]
         [HttpGet]
         public IActionResult AuthenticatedOnlyEndpoint()
@@ -45,6 +46,12 @@ namespace PayWise.Server.Controllers
             return Ok("You are authenticated!");
         }
 
+        [Authorize(Roles = "Admin")]
+        [HttpGet("admin-only")]
+        public IActionResult AdminOnlyEndpoint()
+        {
+            return Ok("You are an admin!");
+        }
     }
     
  }

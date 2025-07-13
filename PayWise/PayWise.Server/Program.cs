@@ -1,6 +1,5 @@
 
 using System.Text;
-using JwtAuthDotNet9.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -9,6 +8,7 @@ using Scalar.AspNetCore;
 using PayWise.Server.Repositories;
 using PayWise.Server.Controllers;
 using PayWise.Server.Services;
+using PayWise.Server.Interfaces;
 
 namespace PayWise.Server
 {
@@ -20,6 +20,18 @@ namespace PayWise.Server
 
             // Add services to the container.
             builder.Services.AddControllers();
+
+            // Add CORS policy
+            builder.Services.AddCors(options =>
+            {
+                options.AddPolicy("AllowAngularApp",
+                    policy =>
+                    {
+                        policy.WithOrigins("https://localhost:61311") // Porta do Angular
+                              .AllowAnyHeader()
+                              .AllowAnyMethod();
+                    });
+            }); 
 
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
@@ -33,6 +45,10 @@ namespace PayWise.Server
             builder.Services.AddScoped<ITransactionService, TransactionService>();
             builder.Services.AddScoped<IWalletRepository, WalletRepository>();
             builder.Services.AddScoped<IWalletService, WalletService>();
+            builder.Services.AddScoped<IUserRepository, UserRepository>();
+            builder.Services.AddScoped<IUserService, UserService>();
+            builder.Services.AddHttpContextAccessor();
+
             // Configurar o DbContext
             var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
             builder.Services.AddDbContext<PayWiseContext>(options =>
@@ -90,6 +106,7 @@ namespace PayWise.Server
                 app.MapScalarApiReference();
             }
             app.UseHttpsRedirection();
+            app.UseCors("AllowAngularApp");
             app.UseAuthorization();
             app.MapControllers();
             app.MapFallbackToFile("/index.html");

@@ -1,15 +1,15 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
-using PayWise.Server.Dto;
+using PayWise.Server.Dtos.User;
+using PayWise.Server.Interfaces;
 using PayWise.Server.Models;
-using PayWise.Server.Services;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
 
-namespace JwtAuthDotNet9.Services
+namespace PayWise.Server.Services
 {
     public class AuthService(PayWiseContext context, IConfiguration configuration) : IAuthService
     {
