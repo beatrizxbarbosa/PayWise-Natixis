@@ -1,0 +1,27 @@
+.language-switcher {
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    display: flex;
+    gap: 0.5rem;
+  
+    button {
+      background: rgba(255, 255, 255, 0.9);
+      border: none;
+      border-radius: 1.5rem;
+      padding: 0.4rem 0.8rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #314f79;
+      cursor: pointer;
+      box-shadow: 0 0 0.3rem rgba(0, 0, 0, 0.1);
+      transition: background 0.3s, transform 0.2s;
+  
+      &:hover {
+        background: #314f79;
+        color: #fff;
+        transform: translateY(-2px);
+      }
+    }
+  }
+  

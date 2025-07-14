@@ -1,0 +1,38 @@
+{
+  "REGISTER": {
+    "FIRST_NAME": "Prénom",
+    "FIRST_NAME_REQUIRED": "Le prénom est obligatoire",
+    "FIRST_NAME_LETTERS_ONLY": "Le prénom ne peut contenir que des lettres, des espaces ou des traits d'union",
+    "LAST_NAME": "Nom",
+    "LAST_NAME_REQUIRED": "Le nom de famille est obligatoire",
+    "LAST_NAME_LETTERS_ONLY": "Le nom de famille ne peut contenir que des lettres, des espaces ou des traits d'union",
+    "USERNAME": "Nom d'utilisateur",
+    "USERNAME_REQUIRED": "Le nom d'utilisateur est obligatoire",
+    "DATE_OF_BIRTH": "Date de naissance",
+    "DATE_OF_BIRTH_REQUIRED": "La date de naissance est obligatoire",
+    "DATE_OF_BIRTH_TOO_YOUNG": "Vous devez avoir au moins 18 ans",
+    "DATE_OF_BIRTH_TOO_OLD": "L'âge doit être inférieur à 130 ans",
+    "EMAIL": "Email",
+    "EMAIL_REQUIRED": "L'e-mail est obligatoire",
+    "EMAIL_INVALID": "L'e-mail n'est pas valide",
+    "PASSWORD": "Password",
+    "PASSWORD_REQUIRED": "Password est obligatoire",
+    "PASSWORD_TOOLTIP": "Le mot de passe doit comporter au moins 8 caractères, 1 lettre, 1 chiffre et au moins 2 caractères spéciaux.",
+    "SUBMIT": "S'inscrire",
+    "ALREADY_HAVE_ACCOUNT": "Vous avez déjà un compte ?",
+    "LOGIN": "Se connecter",
+    "PASSWORD_WEAK": "Faible",
+    "PASSWORD_MODERATE": "Modéré",
+    "PASSWORD_STRONG": "Fort"
+  },
+  "LOGIN": {
+    "EMAIL": "Email",
+    "EMAIL_REQUIRED": "L'adresse électronique est obligatoire",
+    "EMAIL_INVALID": "L'adresse électronique n'est pas valide",
+    "PASSWORD": "Password",
+    "PASSWORD_REQUIRED": "Le password est obligatoire",     
+    "LOGIN_BUTTON": "Se connecter",
+    "NO_ACCOUNT": "Vous n'avez pas de compte ?",
+    "REGISTER": "S'inscrire"
+  }
+}

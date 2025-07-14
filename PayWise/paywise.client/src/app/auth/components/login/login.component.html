@@ -1,7 +1,7 @@
 <div class="page-background">
   <div class="login-card">
     <div class="logo-container">
-      <img src="assets/LogoPayWise.png" alt="Company Logo" class="logo" />
+      <img src="assets/img/LogoPayWise.png" alt="Company Logo" class="logo" />
     </div>
 
     <form
@@ -13,15 +13,16 @@
         <mat-label>Email</mat-label>
         <input matInput formControlName="email" type="email" required />
         <mat-error *ngIf="loginForm.get('email')?.hasError('required')">
-          E-mail is required
+            {{ 'LOGIN.EMAIL_REQUIRED' | translate }}
         </mat-error>
         <mat-error *ngIf="loginForm.get('email')?.hasError('email')">
-          E-mail is not valid
+            {{ 'LOGIN.EMAIL_INVALID' | translate }}
         </mat-error>
       </mat-form-field>
 
       <mat-form-field appearance="outline" class="full-width">
-        <mat-label>Password</mat-label>
+        <mat-label>{{ 'LOGIN.PASSWORD' | translate }}
+        </mat-label>
         <input
           matInput
           [type]="hidePassword ? 'password' : 'text'"
@@ -41,7 +42,7 @@
           }}</mat-icon>
         </button>
         <mat-error *ngIf="loginForm.get('password')?.hasError('required')">
-          Password is required
+            {{ 'LOGIN.PASSWORD_REQUIRED' | translate }}
         </mat-error>
       </mat-form-field>
 
@@ -51,13 +52,14 @@
         type="submit"
         class="login-button"
       >
-        Login
-      </button>
+      {{ 'LOGIN.LOGIN_BUTTON' | translate }}
+    </button>
     </form>
 
     <p class="login-link">
-      Don't have an account?
-      <a routerLink="/register"> Register</a>
+        {{ 'LOGIN.NO_ACCOUNT' | translate }}
+        <a routerLink="/register"> {{ 'LOGIN.REGISTER' | translate }}</a>
     </p>
   </div>
 </div>
+<app-language-switcher></app-language-switcher>

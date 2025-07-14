@@ -13,6 +13,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { Router, RouterModule } from '@angular/router';
 import { AuthService } from '../../services/auth-service';
 import { LoginRequestDto } from '../dto/login-request.dto';
+import { LanguageSwitcherComponent } from '../../../shared/language-switcher/language-switcher.component';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-login',
@@ -25,6 +27,8 @@ import { LoginRequestDto } from '../dto/login-request.dto';
     MatInputModule,
     MatButtonModule,
     MatIconModule,
+    TranslateModule,
+    LanguageSwitcherComponent,  
   ],
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.scss'],
