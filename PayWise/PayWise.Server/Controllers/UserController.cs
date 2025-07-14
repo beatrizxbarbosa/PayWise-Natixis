@@ -49,5 +49,4 @@ public class UserController : ControllerBase
             ? Ok(new { message = "Password changed successfully" })
             : BadRequest(new { message = "Invalid current password or change failed" });
     }
-
 }
