@@ -1,0 +1,65 @@
+<div class="page-background">
+  <div class="login-card">
+    <div class="logo-container">
+      <img src="assets/img/LogoPayWise.png" alt="Company Logo" class="logo" />
+    </div>
+
+    <form
+      [formGroup]="loginForm"
+      (ngSubmit)="onSubmit()"
+      class="login-form login-form-compact"
+    >
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Email</mat-label>
+        <input matInput formControlName="email" type="email" required />
+        <mat-error *ngIf="loginForm.get('email')?.hasError('required')">
+            {{ 'LOGIN.EMAIL_REQUIRED' | translate }}
+        </mat-error>
+        <mat-error *ngIf="loginForm.get('email')?.hasError('email')">
+            {{ 'LOGIN.EMAIL_INVALID' | translate }}
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{ 'LOGIN.PASSWORD' | translate }}
+        </mat-label>
+        <input
+          matInput
+          [type]="hidePassword ? 'password' : 'text'"
+          formControlName="password"
+          required
+        />
+        <button
+          mat-icon-button
+          matSuffix
+          (click)="togglePasswordVisibility()"
+          [attr.aria-label]="'Hide password'"
+          [attr.aria-pressed]="hidePassword"
+          type="button"
+        >
+          <mat-icon>{{
+            hidePassword ? "visibility_off" : "visibility"
+          }}</mat-icon>
+        </button>
+        <mat-error *ngIf="loginForm.get('password')?.hasError('required')">
+            {{ 'LOGIN.PASSWORD_REQUIRED' | translate }}
+        </mat-error>
+      </mat-form-field>
+
+      <button
+        mat-raised-button
+        color="primary"
+        type="submit"
+        class="login-button"
+      >
+      {{ 'LOGIN.LOGIN_BUTTON' | translate }}
+    </button>
+    </form>
+
+    <p class="login-link">
+        {{ 'LOGIN.NO_ACCOUNT' | translate }}
+        <a routerLink="/register"> {{ 'LOGIN.REGISTER' | translate }}</a>
+    </p>
+  </div>
+</div>
+<app-language-switcher></app-language-switcher>

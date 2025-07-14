@@ -1,0 +1,39 @@
+{
+  "REGISTER": {
+    "FIRST_NAME": "First Name",
+    "FIRST_NAME_REQUIRED": "First Name is required",
+    "FIRST_NAME_LETTERS_ONLY": "First Name can only contain letters, spaces, or hyphens",
+    "LAST_NAME": "Last Name",
+    "LAST_NAME_REQUIRED": "Last Name is required",
+    "LAST_NAME_LETTERS_ONLY": "Last Name can only contain letters, spaces, or hyphens",
+    "USERNAME": "Username",
+    "USERNAME_REQUIRED": "Username is required",
+    "DATE_OF_BIRTH": "Date of Birth",
+    "DATE_OF_BIRTH_REQUIRED": "Date of Birth is required",
+    "DATE_OF_BIRTH_TOO_YOUNG": "You must be at least 18 years old",
+    "DATE_OF_BIRTH_TOO_OLD": "Age must be less than 130 years",
+    "EMAIL": "Email",
+    "EMAIL_REQUIRED": "E-mail is required",
+    "EMAIL_INVALID": "E-mail is not valid",
+    "PASSWORD": "Password",
+    "PASSWORD_REQUIRED": "Password is required",
+    "PASSWORD_TOOLTIP": "Password must be at least 8 characters, contain 1 letter, 1 number and at least 2 special characters",
+    "SUBMIT": "Register",
+    "ALREADY_HAVE_ACCOUNT": "Already have an account?",
+    "LOGIN": "Log in",
+    "PASSWORD_WEAK": "Weak",
+    "PASSWORD_MODERATE": "Moderate",
+    "PASSWORD_STRONG": "Strong"
+  },
+    "LOGIN": {
+      "EMAIL": "Email",
+      "EMAIL_REQUIRED": "Email is required",
+      "EMAIL_INVALID": "Email is not valid",
+      "PASSWORD": "Password",
+      "PASSWORD_REQUIRED": "Password is required",
+      "LOGIN_BUTTON": "Login",
+      "NO_ACCOUNT": "Don't have an account?",
+      "REGISTER": "Register"
+    }
+}
+  
