@@ -108,7 +108,10 @@ public partial class PayWiseContext : DbContext
                 .HasColumnName("amount");
             entity.Property(e => e.PaymentDate).HasColumnName("paymentDate");
             entity.Property(e => e.TransactionDate).HasColumnName("transactionDate");
-            entity.Property(e => e.TransactionType).HasColumnName("transactionTypeId");
+            //entity.Property(e => e.TransactionType).HasColumnName("transactionTypeId");
+            entity.Property(e => e.TransactionType)
+                .HasConversion<int>() // Adicionar isso é uma boa prática para Enums
+                .HasColumnName("transactionType");
             entity.Property(e => e.WalletId).HasColumnName("walletId");
 
             /* entity.HasOne(d => d.TransactionType).WithMany(p => p.Transactions)

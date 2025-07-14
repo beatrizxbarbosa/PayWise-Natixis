@@ -16,8 +16,7 @@ public class TransactionRepository : ITransactionRepository
     public async Task<IEnumerable<Transaction>> GetAllAsync()
     {
         // Usar Include para carregar os dados relacionados
-        return await _context.Transactions
-                             .Include(t => t.TransactionType) 
+        return await _context.Transactions 
                              .ToListAsync();
     }
 
@@ -25,7 +24,7 @@ public class TransactionRepository : ITransactionRepository
     {
         // Usar Include para carregar os dados relacionados
         return await _context.Transactions
-                             .Include(t => t.TransactionType)
+                             //.Include(t => t.TransactionType)
                              .FirstOrDefaultAsync(t => t.TransactionId == id);
     }
     
