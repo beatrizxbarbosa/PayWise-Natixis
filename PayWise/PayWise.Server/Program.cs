@@ -3,6 +3,7 @@ using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi.Models;
 using PayWise.Server.Models;
 using Scalar.AspNetCore;
 using PayWise.Server.Repositories;
@@ -31,7 +32,7 @@ namespace PayWise.Server
                               .AllowAnyHeader()
                               .AllowAnyMethod();
                     });
-            }); 
+            });
 
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
@@ -49,7 +50,8 @@ namespace PayWise.Server
             builder.Services.AddScoped<IUserRepository, UserRepository>();
             builder.Services.AddScoped<IUserService, UserService>();
             builder.Services.AddHttpContextAccessor();
-
+            builder.Services.AddScoped<IUserBankRepository, UserBankRepository>();
+            builder.Services.AddScoped<IUserBankService, UserBankService>();
             // Configurar o DbContext
             var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
             builder.Services.AddDbContext<PayWiseContext>(options =>
@@ -75,8 +77,37 @@ namespace PayWise.Server
 
             //SWAGGER CONFIG!!
             builder.Services.AddEndpointsApiExplorer();
-            builder.Services.AddSwaggerGen();
+            //builder.Services.AddSwaggerGen();
+            builder.Services.AddSwaggerGen(options =>
+        {
+            // 1. Definir o esquema de segurança que a API usa (Bearer Token)
+            options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+            {
+                In = ParameterLocation.Header,
+                Description = "Por favor, insira 'Bearer ' seguido do seu token no campo abaixo.",
+                Name = "Authorization",
+                Type = SecuritySchemeType.ApiKey,
+                Scheme = "Bearer"
+            });
 
+            // 2. Adicionar o requisito de segurança que aplica o esquema definido acima a todos os endpoints
+            options.AddSecurityRequirement(new OpenApiSecurityRequirement
+            {
+                {
+                    new OpenApiSecurityScheme
+                    {
+                        Reference = new OpenApiReference
+                        {
+                            Type = ReferenceType.SecurityScheme,
+                            Id = "Bearer"
+                        }
+                    },
+                    new string[] {}
+                }
+            });
+        });
+
+            //END SWAGGER
             var app = builder.Build();
 
             //Swagger Visual

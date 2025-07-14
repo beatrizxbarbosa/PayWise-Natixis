@@ -7,7 +7,7 @@ public interface ITransactionService
 {
     Task<IEnumerable<TransactionDto>> GetAllTransactionsAsync();
     Task<TransactionDto?> GetTransactionByIdAsync(int id);
-    Task<TransactionDto> CreateTransactionAsync(CreateTransactionDto createDto);
+    Task<TransactionDto?> CreateTransactionAsync(CreateTransactionDto createDto);
     Task<bool> UpdateTransactionAsync(int id, UpdateTransactionDto updateDto);
     Task<bool> DeleteTransactionAsync(int id);
 }

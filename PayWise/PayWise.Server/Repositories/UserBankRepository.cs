@@ -17,32 +17,33 @@ public class UserBankRepository : IUserBankRepository
         _context = context;
     }
 
-    public async Task<bool> ExistsUserBankAsync(int userId, int bankId)
+    public async Task<IEnumerable<Bank>> GetBankAccountsByUserIdAsync(int userId)
     {
-        return await _context.UserBanks.AnyAsync(ub => ub.UserId == userId && ub.BankId == bankId);
+        return await _context.UserBanks
+            .Where(ub => ub.UserId == userId)
+            .Include(ub => ub.Bank)
+            .Select(ub => ub.Bank)
+            .ToListAsync();
     }
 
-    public async Task<UserBank?> GetUserBankAsync(int userId, int bankId)
+    public async Task<UserBank?> GetLinkAsync(int userId, int bankId)
     {
-        return await _context.UserBanks.FirstOrDefaultAsync(ub => ub.UserId == userId && ub.BankId == bankId);
+        return await _context.UserBanks
+            .FirstOrDefaultAsync(ub => ub.UserId == userId && ub.BankId == bankId);
     }
 
-    public async Task<IEnumerable<UserBank>> GetUserBanksByUserIdAsync(int userId)
+    public async Task<UserBank?> GetMainBankAccountAsync(int userId)
     {
-        return await _context.UserBanks.Where(ub => ub.UserId == userId).ToListAsync();
+        return await _context.UserBanks
+            .FirstOrDefaultAsync(ub => ub.UserId == userId && ub.IsMainAccount == true);
     }
 
-    public async Task AddAsync(UserBank userBank)
+    public async Task AddLinkAsync(UserBank userBank)
     {
         await _context.UserBanks.AddAsync(userBank);
     }
 
-    public void Update(UserBank userBank)
-    {
-        _context.UserBanks.Update(userBank);
-    }
-
-    public void Delete(UserBank userBank)
+    public void Unlink(UserBank userBank)
     {
         _context.UserBanks.Remove(userBank);
     }
@@ -50,5 +51,11 @@ public class UserBankRepository : IUserBankRepository
     public async Task<bool> SaveChangesAsync()
     {
         return await _context.SaveChangesAsync() > 0;
+    }
+
+    public async Task<bool> ExistsUserBankAsync(int userId, int bankId)
+    {
+        return await _context.UserBanks
+            .AnyAsync(ub => ub.UserId == userId && ub.BankId == bankId);
     }
 }

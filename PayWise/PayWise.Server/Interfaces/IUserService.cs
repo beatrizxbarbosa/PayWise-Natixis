@@ -2,7 +2,7 @@ using PayWise.Server.Dtos.User;
 using PayWise.Server.Models;
 using System.Threading.Tasks;
 
-namespace PayWise.Server.Interfaces
+namespace PayWise.Server.Services
 {
     public interface IUserService
     {

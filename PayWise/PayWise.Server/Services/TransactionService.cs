@@ -55,7 +55,7 @@ public class TransactionService : ITransactionService
         public InsufficientFundsException(string message) : base(message) { }
     }
 
-    public async Task<TransactionDto> CreateTransactionAsync(CreateTransactionDto createDto)
+    public async Task<TransactionDto?> CreateTransactionAsync(CreateTransactionDto createDto)
     {
         // Pré-requisito: Você precisa injetar o repositório da carteira no seu serviço.
         // Ex: private readonly IWalletRepository _walletRepository;
