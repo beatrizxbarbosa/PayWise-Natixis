@@ -1,14 +1,10 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using PayWise.Server.Models;
-using PayWise.Server.Repositories;
-using PayWise.Server.Services;
 using PayWise.Server.Dtos.Transaction;
+using PayWise.Server.Services;
+using PayWise.Server.Repositories;
 
 namespace PayWise.Server.Controllers
 {
@@ -16,23 +12,77 @@ namespace PayWise.Server.Controllers
     [ApiController]
     public class TransactionController : ControllerBase
     {
-        // 1. O controller agora depende da INTERFACE do serviço
         private readonly ITransactionService _transactionService;
 
-        // 2. O construtor agora PEDE uma instância de algo que implemente ITransactionService
         public TransactionController(ITransactionService transactionService)
         {
-            _transactionService = transactionService; // <-- O sistema entrega o TransactionService
+            _transactionService = transactionService;
         }
 
-        // 3. Os métodos usam o _transactionService para executar a lógica
+        // GET: api/Transaction
         [HttpGet]
         public async Task<ActionResult<IEnumerable<TransactionDto>>> GetTransactions()
         {
-            // Se o construtor não for alterado, a variável _transactionService NUNCA será inicializada.
-            // Esta linha daria um erro de "NullReferenceException" porque _transactionService seria null.
             var transactions = await _transactionService.GetAllTransactionsAsync();
             return Ok(transactions);
+        }
+
+        // GET: api/Transaction/5
+        [HttpGet("{id}")]
+        public async Task<ActionResult<TransactionDto>> GetTransaction(int id)
+        {
+            var transaction = await _transactionService.GetTransactionByIdAsync(id);
+            if (transaction == null)
+            {
+                return NotFound();
+            }
+            return Ok(transaction);
+        }
+
+        // POST: api/Transaction
+        [HttpPost]
+        public async Task<ActionResult<TransactionDto>> PostTransaction(CreateTransactionDto createDto)
+        {
+            try
+            {
+                var newTransaction = await _transactionService.CreateTransactionAsync(createDto);
+
+                if (newTransaction == null)
+                {
+                    return NotFound("Wallet not found.");
+                }
+
+                return CreatedAtAction(nameof(GetTransaction), new { id = newTransaction.TransactionId }, newTransaction);
+            }
+            catch (InvalidOperationException ex)
+            {
+                // Retorna um erro 400 com a mensagem da exceção
+                return BadRequest(ex.Message);
+            }
+        }
+
+        // PUT: api/Transaction/5
+        [HttpPut("{id}")]
+        public async Task<IActionResult> PutTransaction(int id, UpdateTransactionDto updateDto)
+        {
+            var result = await _transactionService.UpdateTransactionAsync(id, updateDto);
+            if (!result)
+            {
+                return NotFound(); // Retorna 404 se a transação não for encontrada
+            }
+            return NoContent(); // Retorna 204 No Content em caso de sucesso
+        }
+
+        // DELETE: api/Transaction/5
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteTransaction(int id)
+        {
+            var result = await _transactionService.DeleteTransactionAsync(id);
+            if (!result)
+            {
+                return NotFound(); // Retorna 404 se a transação não for encontrada
+            }
+            return NoContent(); // Retorna 204 No Content em caso de sucesso
         }
     }
 }
