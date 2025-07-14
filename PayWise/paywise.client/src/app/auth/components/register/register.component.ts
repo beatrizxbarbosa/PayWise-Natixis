@@ -19,6 +19,9 @@ import { MatNativeDateModule } from '@angular/material/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { Router, RouterModule } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
+import { TranslateService } from '@ngx-translate/core';
+import { LanguageSwitcherComponent } from '../../../shared/language-switcher/language-switcher.component';
 
 @Component({
   selector: 'app-register',
@@ -28,12 +31,14 @@ import { Router, RouterModule } from '@angular/router';
     RouterModule,
     ReactiveFormsModule,
     MatFormFieldModule,
+    TranslateModule,
     MatInputModule,
     MatButtonModule,
     MatDatepickerModule,
     MatNativeDateModule,
     MatIconModule,
     MatTooltipModule,
+    LanguageSwitcherComponent,  
   ],
   templateUrl: './register.component.html',
   styleUrls: ['./register.component.scss'],
@@ -44,7 +49,8 @@ export class RegisterComponent {
   constructor(
     private fb: FormBuilder,
     private http: HttpClient,
-    private router: Router
+    private router: Router,
+    private translate: TranslateService
   ) {
     this.registerForm = this.fb.group({
       firstName: [
@@ -128,9 +134,11 @@ export class RegisterComponent {
 
   getPasswordStrengthLabel(): string {
     const score = this.getPasswordStrength();
-    if (score <= 1) return 'Weak';
-    if (score === 2) return 'Moderate';
-    if (score >= 3) return 'Strong';
+  
+    if (score <= 1) return this.translate.instant('REGISTER.PASSWORD_WEAK');
+    if (score === 2) return this.translate.instant('REGISTER.PASSWORD_MODERATE');
+    if (score >= 3) return this.translate.instant('REGISTER.PASSWORD_STRONG');
+  
     return '';
   }
 
@@ -177,4 +185,9 @@ export class RegisterComponent {
       error: (err) => alert('Error Registering: ' + err.message),
     });
   }
+
+  switchLanguage(lang: string) {
+    this.translate.use(lang);
+  }
+  
 }
