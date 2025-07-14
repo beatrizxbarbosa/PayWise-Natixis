@@ -38,6 +38,7 @@ namespace PayWise.Server
 
             //REGISTRO DE REPOSITORES E SERVIÇOS
             builder.Services.AddScoped<IBankRepository, BankRepository>();
+            builder.Services.AddScoped<IUserBankRepository, UserBankRepository>();
             builder.Services.AddScoped<IBankService, BankService>();
             builder.Services.AddScoped<INotificationRepository, NotificationRepository>();
             builder.Services.AddScoped<INotificationService, NotificationService>();
