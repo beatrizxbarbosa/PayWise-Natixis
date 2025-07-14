@@ -1,5 +1,6 @@
 // Em /Controllers/WalletController.cs
 
+using System.Security.Claims;
 using Microsoft.AspNetCore.Mvc;
 using PayWise.Server.Dtos.Wallet;
 using PayWise.Server.Services;
@@ -57,7 +58,7 @@ public class WalletController : ControllerBase
         // Retorna um status 201 Created com a localização do novo recurso e o objeto criado
         return CreatedAtAction(nameof(GetWallet), new { id = newWallet.WalletId }, newWallet);
     }
-    
+
     // PUT: api/Wallet/5
     [HttpPut("{id}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
@@ -91,5 +92,83 @@ public class WalletController : ControllerBase
         }
 
         return NoContent();
+    }
+    
+    /// Obtém os detalhes da carteira do usuário autenticado.
+    /// <returns>Os detalhes da carteira (ID e saldo).</returns>
+    [HttpGet("my-wallet")]
+    public async Task<ActionResult<WalletDto>> GetMyWallet()
+    {
+        // Extrai o UserId do token JWT do usuário autenticado
+        var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier);
+        if (userIdClaim == null || !int.TryParse(userIdClaim.Value, out int userId))
+        {
+            // Isso não deve acontecer com um token válido e bem formado, mas é uma salvaguarda.
+            return Unauthorized("ID do usuário não encontrado no token de autenticação.");
+        }
+
+        var wallet = await _walletService.GetWallet(userId);
+        if (wallet == null)
+        {
+            return NotFound($"Carteira não encontrada para o usuário com ID {userId}.");
+        }
+
+        return Ok(wallet);
+    }
+
+    /// Adiciona fundos à carteira do usuário autenticado a partir de uma conta bancária vinculada.
+    /// <param name="fundsDto">Dados do depósito, incluindo valor e ID do banco.</param>
+    /// <returns>Os detalhes atualizados da carteira.</returns>
+    [HttpPost("add-funds")]
+    public async Task<ActionResult<WalletDto>> AddFundsToMyWallet([FromBody] AddFundsDto fundsDto)
+    {
+        // Extrai o UserId do token JWT do usuário autenticado
+        var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier);
+        if (userIdClaim == null || !int.TryParse(userIdClaim.Value, out int userId))
+        {
+            return Unauthorized("ID do usuário não encontrado no token de autenticação.");
+        }
+
+        try
+        {
+            var updatedWallet = await _walletService.AddFundsToWallet(userId, fundsDto);
+            return Ok(updatedWallet);
+        }
+        catch (ArgumentException ex)
+        {
+            return BadRequest(ex.Message); // Erros de validação ou regras de negócio
+        }
+        catch (InvalidOperationException ex)
+        {
+            return StatusCode(500, ex.Message); // Erros inesperados, como carteira não encontrada
+        }
+    }
+
+    /// Saca fundos da carteira do usuário autenticado para uma conta bancária vinculada.
+    /// <param name="withdrawDto">Dados do saque, incluindo valor e ID do banco de destino.</param>
+    /// <returns>Os detalhes atualizados da carteira.</returns>
+    [HttpPost("withdraw-funds")]
+    public async Task<ActionResult<WalletDto>> WithdrawFundsFromMyWallet([FromBody] WithdrawDto withdrawDto)
+    {
+        // Extrai o UserId do token JWT do usuário autenticado
+        var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier);
+        if (userIdClaim == null || !int.TryParse(userIdClaim.Value, out int userId))
+        {
+            return Unauthorized("ID do usuário não encontrado no token de autenticação.");
+        }
+
+        try
+        {
+            var updatedWallet = await _walletService.WithdrawFundsFromWallet(userId, withdrawDto);
+            return Ok(updatedWallet);
+        }
+        catch (ArgumentException ex)
+        {
+            return BadRequest(ex.Message); // Erros de validação, saldo insuficiente, ou regras de negócio
+        }
+        catch (InvalidOperationException ex)
+        {
+            return StatusCode(500, ex.Message); // Erros inesperados, como carteira não encontrada
+        }
     }
 }
