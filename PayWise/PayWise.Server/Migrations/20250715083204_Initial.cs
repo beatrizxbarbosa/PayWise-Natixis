@@ -53,7 +53,7 @@ namespace PayWise.Server.Migrations
                     notificationMessage = table.Column<string>(type: "varchar(30)", unicode: false, maxLength: 30, nullable: false),
                     notificationDate = table.Column<DateOnly>(type: "date", nullable: false),
                     notificationStatus = table.Column<bool>(type: "bit", nullable: false),
-                    notificationTypeId = table.Column<int>(type: "int", nullable: false),
+                    notificationType = table.Column<int>(type: "int", nullable: false),
                     userId = table.Column<int>(type: "int", nullable: true)
                 },
                 constraints: table =>
@@ -119,7 +119,7 @@ namespace PayWise.Server.Migrations
                     paymentDate = table.Column<DateOnly>(type: "date", nullable: false),
                     amount = table.Column<decimal>(type: "decimal(10,2)", nullable: false),
                     walletId = table.Column<int>(type: "int", nullable: true),
-                    transactionTypeId = table.Column<int>(type: "int", nullable: false)
+                    transactionType = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {

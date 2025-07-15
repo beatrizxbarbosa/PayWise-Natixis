@@ -16,23 +16,38 @@ namespace PayWise.Server.Controllers
     [ApiController]
     public class TransactionController : ControllerBase
     {
-        // 1. O controller agora depende da INTERFACE do serviço
         private readonly ITransactionService _transactionService;
+        private readonly IFraudDetectionService _fraudService;
 
-        // 2. O construtor agora PEDE uma instância de algo que implemente ITransactionService
-        public TransactionController(ITransactionService transactionService)
+        public TransactionController(
+            ITransactionService transactionService,
+            IFraudDetectionService fraudService)
         {
-            _transactionService = transactionService; // <-- O sistema entrega o TransactionService
+            _transactionService = transactionService;
+            _fraudService = fraudService;
         }
 
-        // 3. Os métodos usam o _transactionService para executar a lógica
         [HttpGet]
         public async Task<ActionResult<IEnumerable<TransactionDto>>> GetTransactions()
         {
-            // Se o construtor não for alterado, a variável _transactionService NUNCA será inicializada.
-            // Esta linha daria um erro de "NullReferenceException" porque _transactionService seria null.
             var transactions = await _transactionService.GetAllTransactionsAsync();
             return Ok(transactions);
         }
+
+        [HttpPost]
+        public async Task<IActionResult> CreateTransaction([FromBody] CreateTransactionDto dto)
+        {
+            if (_fraudService.IsHighAmount(dto.Amount))
+            {
+                return BadRequest(new { message = "Transaction flagged as suspicious (high amount)" });
+            }
+
+            var transaction = await _transactionService.CreateTransactionAsync(dto);
+            if (transaction == null)
+                return BadRequest(new { message = "Transaction failed" });
+
+            return Ok(new { message = "Transaction created successfully", transaction });
+        }
+
     }
 }

@@ -47,6 +47,7 @@ namespace PayWise.Server
             builder.Services.AddScoped<IWalletService, WalletService>();
             builder.Services.AddScoped<IUserRepository, UserRepository>();
             builder.Services.AddScoped<IUserService, UserService>();
+            builder.Services.AddScoped<IFraudDetectionService, FraudDetectionService>();
             builder.Services.AddHttpContextAccessor();
 
             // Configurar o DbContext
