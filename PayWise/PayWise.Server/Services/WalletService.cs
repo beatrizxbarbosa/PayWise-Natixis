@@ -1,6 +1,6 @@
 // Em /Services/WalletService.cs
 using PayWise.Server.Dtos.Wallet;
-using PayWise.Server.Repositories;
+using PayWise.Server.Interfaces;
 using PayWise.Server.Models;
 
 

@@ -1,9 +1,13 @@
 using PayWise.Server.Models;
 
-public interface IUserRepository
+namespace PayWise.Server.Interfaces
 {
-    Task<User?> GetByEmailAsync(string email);
-    Task<User?> GetByIdAsync(int id);
-    void Update(User user);
-    Task<bool> SaveChangesAsync();
+    public interface IUserRepository
+    {
+        Task<User?> GetByEmailAsync(string email);
+        Task<User?> GetByIdAsync(int id);
+        void Update(User user);
+        Task<bool> SaveChangesAsync();
+    }
+
 }

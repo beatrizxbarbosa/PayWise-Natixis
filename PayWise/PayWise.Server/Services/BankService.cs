@@ -1,6 +1,7 @@
 using PayWise.Server.Models;
 using PayWise.Server.Dtos.Bank;
 using PayWise.Server.Repositories;
+using PayWise.Server.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace PayWise.Server.Services

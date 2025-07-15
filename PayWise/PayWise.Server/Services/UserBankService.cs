@@ -3,7 +3,6 @@ using PayWise.Server.Dtos.Bank;
 using PayWise.Server.Dtos.UserBank;
 using PayWise.Server.Interfaces;
 using PayWise.Server.Models;
-using PayWise.Server.Repositories;
 
 namespace PayWise.Server.Services;
 

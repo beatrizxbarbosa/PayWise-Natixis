@@ -1,6 +1,7 @@
 // Em /Services/TransactionService.cs
 using PayWise.Server.Dtos.Transaction;
 using PayWise.Server.Repositories;
+using PayWise.Server.Interfaces;
 using PayWise.Server.Models;
 
 namespace PayWise.Server.Services;

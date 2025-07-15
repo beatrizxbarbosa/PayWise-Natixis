@@ -3,8 +3,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PayWise.Server.Dtos.User;
 using PayWise.Server.Interfaces;
-using PayWise.Server.Models;
-using PayWise.Server.Services;
+
 
 [ApiController]
 [Route("api/[controller]")]

@@ -3,8 +3,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using PayWise.Server.Dtos.Transaction;
-using PayWise.Server.Services;
-using PayWise.Server.Repositories;
+using PayWise.Server.Interfaces;
 
 namespace PayWise.Server.Controllers
 {

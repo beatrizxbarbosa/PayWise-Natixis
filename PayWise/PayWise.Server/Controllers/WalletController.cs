@@ -3,7 +3,7 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Mvc;
 using PayWise.Server.Dtos.Wallet;
-using PayWise.Server.Services;
+using PayWise.Server.Interfaces;
 
 namespace PayWise.Server.Controllers;
 

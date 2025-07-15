@@ -1,7 +1,7 @@
 // Em /Repositories/UserBankRepository.cs
 using Microsoft.EntityFrameworkCore;
 using PayWise.Server.Models;
-using PayWise.Server.Repositories; // Para a interface IUserBankRepository
+using PayWise.Server.Interfaces;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;

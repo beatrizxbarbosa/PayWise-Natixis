@@ -1,7 +1,6 @@
 using PayWise.Server.Dtos.User;
 using PayWise.Server.Models;
 using PayWise.Server.Interfaces;
-using PayWise.Server.Services;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Identity;
 
