@@ -82,7 +82,7 @@ namespace PayWise.Server.Migrations
 
                     b.Property<int>("NotificationType")
                         .HasColumnType("int")
-                        .HasColumnName("notificationTypeId");
+                        .HasColumnName("notificationType");
 
                     b.Property<int?>("UserId")
                         .HasColumnType("int")
@@ -119,7 +119,7 @@ namespace PayWise.Server.Migrations
 
                     b.Property<int>("TransactionType")
                         .HasColumnType("int")
-                        .HasColumnName("transactionTypeId");
+                        .HasColumnName("transactionType");
 
                     b.Property<int?>("WalletId")
                         .HasColumnType("int")
