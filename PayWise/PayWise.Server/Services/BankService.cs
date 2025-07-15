@@ -80,5 +80,3 @@ namespace PayWise.Server.Services
 		}
 	}
 }
-
-
