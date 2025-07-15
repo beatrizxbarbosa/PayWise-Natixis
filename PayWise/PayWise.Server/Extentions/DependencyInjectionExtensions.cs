@@ -29,6 +29,7 @@ public static class DependencyInjectionExtensions
         services.AddScoped<IUserService, UserService>();
         services.AddScoped<IUserBankService, UserBankService>();
         services.AddScoped<IAuthService, AuthService>();
+        services.AddScoped<IFraudDetectionService, FraudDetectionService>();
 
         services.AddHttpContextAccessor();
         return services;

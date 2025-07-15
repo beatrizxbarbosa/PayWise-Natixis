@@ -12,13 +12,16 @@ namespace PayWise.Server.Controllers
     public class TransactionController : ControllerBase
     {
         private readonly ITransactionService _transactionService;
+        private readonly IFraudDetectionService _fraudService;
 
-        public TransactionController(ITransactionService transactionService)
+        public TransactionController(
+            ITransactionService transactionService,
+            IFraudDetectionService fraudService)
         {
             _transactionService = transactionService;
+            _fraudService = fraudService;
         }
 
-        // GET: api/Transaction
         [HttpGet]
         public async Task<ActionResult<IEnumerable<TransactionDto>>> GetTransactions()
         {
@@ -42,6 +45,11 @@ namespace PayWise.Server.Controllers
         [HttpPost]
         public async Task<ActionResult<TransactionDto>> PostTransaction(CreateTransactionDto createDto)
         {
+            if (_fraudService.IsHighAmount(createDto.Amount))
+            {
+                return BadRequest(new { message = "Transaction flagged as suspicious (high amount)" });
+            }
+
             try
             {
                 var newTransaction = await _transactionService.CreateTransactionAsync(createDto);
