@@ -43,6 +43,14 @@ namespace PayWise.Server.Services
 
             user.Email = request.Email;
             user.PasswordHash = hashedPassword;
+            user.FirstName = request.FirstName;
+            user.LastName = request.LastName;
+            user.DateOfBirth = request.DateOfBirth;
+            user.Nif = request.Nif;
+
+            // Definir o userName. Pode ser o email ou o nome completo.
+            user.UserName = $"{request.FirstName} {request.LastName}";
+            user.UserRole = request.UserRole; //Isso nao é boa pratica, mas vida que segue.
 
             context.Users.Add(user);
 
@@ -56,7 +64,8 @@ namespace PayWise.Server.Services
             var claims = new List<Claim>
             {
                 new Claim(ClaimTypes.Name, user.Email),
-                new Claim(ClaimTypes.NameIdentifier, user.UserId.ToString())
+                new Claim(ClaimTypes.NameIdentifier, user.UserId.ToString()),
+                new Claim(ClaimTypes.Role, user.UserRole.ToString())
             };
 
             var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(configuration.GetValue<string>("AppSettings:Token")!));

@@ -1,7 +1,7 @@
 using PayWise.Server.Models;
 using PayWise.Server.Dtos.Bank;
 
-namespace PayWise.Server.Services
+namespace PayWise.Server.Interfaces
 {
     public interface IBankService
     {

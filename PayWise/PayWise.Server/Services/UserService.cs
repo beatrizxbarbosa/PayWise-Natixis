@@ -4,6 +4,7 @@ using PayWise.Server.Interfaces;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Identity;
 
+
 public class UserService : IUserService
 {
     private readonly IUserRepository _userRepository;
@@ -31,6 +32,11 @@ public class UserService : IUserService
             UserName = user.UserName,
             Email = user.Email,
             Phone = user.Phone,
+            FirstName = user.FirstName,
+            LastName = user.LastName,
+            Nif = user.Nif,
+            DateOfBirth = user.DateOfBirth,
+            UserRole = user.UserRole
         };
     }
 

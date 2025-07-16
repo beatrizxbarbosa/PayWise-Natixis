@@ -1,14 +1,9 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using PayWise.Server.Models;
-using PayWise.Server.Repositories;
-using PayWise.Server.Services;
 using PayWise.Server.Dtos.Transaction;
+using PayWise.Server.Interfaces;
 
 namespace PayWise.Server.Controllers
 {
@@ -34,20 +29,67 @@ namespace PayWise.Server.Controllers
             return Ok(transactions);
         }
 
-        [HttpPost]
-        public async Task<IActionResult> CreateTransaction([FromBody] CreateTransactionDto dto)
+        // GET: api/Transaction/5
+        [HttpGet("{id}")]
+        public async Task<ActionResult<TransactionDto>> GetTransaction(int id)
         {
-            if (_fraudService.IsHighAmount(dto.Amount))
+            var transaction = await _transactionService.GetTransactionByIdAsync(id);
+            if (transaction == null)
+            {
+                return NotFound();
+            }
+            return Ok(transaction);
+        }
+
+        // POST: api/Transaction
+        [HttpPost]
+        public async Task<ActionResult<TransactionDto>> PostTransaction(CreateTransactionDto createDto)
+        {
+            if (_fraudService.IsHighAmount(createDto.Amount))
             {
                 return BadRequest(new { message = "Transaction flagged as suspicious (high amount)" });
             }
 
-            var transaction = await _transactionService.CreateTransactionAsync(dto);
-            if (transaction == null)
-                return BadRequest(new { message = "Transaction failed" });
+            try
+            {
+                var newTransaction = await _transactionService.CreateTransactionAsync(createDto);
 
-            return Ok(new { message = "Transaction created successfully", transaction });
+                if (newTransaction == null)
+                {
+                    return NotFound("Wallet not found.");
+                }
+
+                return CreatedAtAction(nameof(GetTransaction), new { id = newTransaction.TransactionId }, newTransaction);
+            }
+            catch (InvalidOperationException ex)
+            {
+                // Retorna um erro 400 com a mensagem da exceção
+                return BadRequest(ex.Message);
+            }
         }
 
+        // PUT: api/Transaction/5
+        [HttpPut("{id}")]
+        public async Task<IActionResult> PutTransaction(int id, UpdateTransactionDto updateDto)
+        {
+            var result = await _transactionService.UpdateTransactionAsync(id, updateDto);
+            if (!result)
+            {
+                return NotFound(); // Retorna 404 se a transação não for encontrada
+            }
+            return NoContent(); // Retorna 204 No Content em caso de sucesso
+        }
+
+        // DELETE: api/Transaction/5
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteTransaction(int id)
+        {
+            var result = await _transactionService.DeleteTransactionAsync(id);
+            if (!result)
+            {
+                return NotFound(); // Retorna 404 se a transação não for encontrada
+            }
+            return NoContent(); // Retorna 204 No Content em caso de sucesso
+        }
     }
 }

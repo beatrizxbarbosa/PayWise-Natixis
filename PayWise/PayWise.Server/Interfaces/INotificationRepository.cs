@@ -1,6 +1,6 @@
 using PayWise.Server.Models;
 
-namespace PayWise.Server.Repositories
+namespace PayWise.Server.Interfaces
 {
     public interface INotificationRepository
     {

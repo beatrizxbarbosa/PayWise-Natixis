@@ -1,5 +1,6 @@
 // Em /Data/Repositories/WalletRepository.cs
 using Microsoft.EntityFrameworkCore;
+using PayWise.Server.Interfaces;
 using PayWise.Server.Models;
 
 namespace PayWise.Server.Repositories;

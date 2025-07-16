@@ -1,4 +1,5 @@
 using PayWise.Server.Models;
+using PayWise.Server.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace PayWise.Server.Repositories

@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using PayWise.Server.Models;
+using PayWise.Server.Interfaces;
 
 namespace PayWise.Server.Controllers
 {

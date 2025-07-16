@@ -1,7 +1,7 @@
 using PayWise.Server.Dtos.Notification;
 using PayWise.Server.Models;
 
-namespace PayWise.Server.Services
+namespace PayWise.Server.Interfaces
 {
     public interface INotificationService
     {

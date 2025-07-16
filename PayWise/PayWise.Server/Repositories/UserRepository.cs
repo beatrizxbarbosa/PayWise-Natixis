@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using PayWise.Server.Interfaces;
 using PayWise.Server.Models;
 
 public class UserRepository : IUserRepository

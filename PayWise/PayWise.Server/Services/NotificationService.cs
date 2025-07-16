@@ -1,5 +1,6 @@
 using PayWise.Server.Dtos.Notification;
 using PayWise.Server.Models;
+using PayWise.Server.Interfaces;
 using PayWise.Server.Repositories;
 
 namespace PayWise.Server.Services

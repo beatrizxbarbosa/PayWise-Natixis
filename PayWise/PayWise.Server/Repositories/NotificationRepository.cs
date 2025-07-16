@@ -2,6 +2,7 @@
 
 using Microsoft.EntityFrameworkCore;
 using PayWise.Server.Models;
+using PayWise.Server.Interfaces;
 
 namespace PayWise.Server.Repositories
 {

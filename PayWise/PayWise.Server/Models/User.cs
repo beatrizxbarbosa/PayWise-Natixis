@@ -24,4 +24,9 @@ public partial class User
     public virtual ICollection<UserBank> UserBanks { get; set; } = new List<UserBank>();
 
     public virtual ICollection<Wallet> Wallets { get; set; } = new List<Wallet>();
+
+    public string FirstName { get; set; } = null!;
+    public string LastName { get; set; } = null!;
+    public DateOnly DateOfBirth { get; set; }
+    public string Nif { get; set; } = null!;
 }
