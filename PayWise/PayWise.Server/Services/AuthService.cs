@@ -13,7 +13,7 @@ namespace PayWise.Server.Services
 {
     public class AuthService(PayWiseContext context, IConfiguration configuration) : IAuthService
     {
-        public async Task<string?> LoginAsync(UserDto request)
+        public async Task<string?> LoginAsync(UserLoginDto request)
         {
             var user = await context.Users.FirstOrDefaultAsync(u => u.Email == request.Email);
             if (user is null)
@@ -30,7 +30,7 @@ namespace PayWise.Server.Services
         }
 
 
-        public async Task<User?> RegisterAsync(UserDto request)
+        public async Task<UserProfileDto?> RegisterAsync(UserDto request)
         {
             if (await context.Users.AnyAsync(u => u.Email == request.Email))
             {
@@ -56,7 +56,16 @@ namespace PayWise.Server.Services
 
             await context.SaveChangesAsync();
 
-            return user;
+            return new UserProfileDto
+            {
+                Email = user.Email,
+                Phone = user.Phone,
+                Nif = user.Nif,
+                FirstName = user.FirstName,
+                LastName = user.LastName,
+                DateOfBirth = user.DateOfBirth,
+                UserRole = user.UserRole
+            };
         }
 
         private string CreateToken(User user)

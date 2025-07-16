@@ -23,7 +23,7 @@ namespace PayWise.Server.Controllers
 
 
         [HttpPost("login")]
-        public async Task<ActionResult<object>> Login(UserDto request)
+        public async Task<ActionResult<object>> Login(UserLoginDto request)
         {
             var token = await authService.LoginAsync(request);
             if (token is null)

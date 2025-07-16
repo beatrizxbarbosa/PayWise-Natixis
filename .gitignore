@@ -52,7 +52,8 @@ PayWise/PayWise.Server/obj/*
 PayWise/PayWise.Server/bin/
 PayWise/PayWise.Server/bin/*
 PayWise/PayWise.Server/bin/**/*
-
+PayWise/node_modules
+PayWise/PayWise.Server/node_modules
 # VSCode
 PayWise/.vs
 PayWise/.vs/*
