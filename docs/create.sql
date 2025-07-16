@@ -17,10 +17,14 @@ CREATE TABLE Bank (
 CREATE TABLE Users (
     userId int IDENTITY(1,1) PRIMARY KEY,
     userName varchar(50) NOT NULL,
+	firstName varchar(100) NOT NULL,
+	lastName varchar(100) NOT NULL,
+	dateOfBirth date NOT NULL,
+	nif varchar(9) UNIQUE NOT NULL,
     email varchar(150) UNIQUE NOT NULL,
     phone varchar(100) NULL, 
     passwordHash varchar(150) NOT NULL,
-    userRole INT NOT NULL DEFAULT 0 
+    userRole INT NOT NULL DEFAULT 1
         CONSTRAINT CK_Users_UserRole CHECK (userRole IN (0, 1)),
     userStatus INT NOT NULL DEFAULT 0
         CONSTRAINT CK_Users_UserStatus CHECK (userStatus IN (0, 1, 2))

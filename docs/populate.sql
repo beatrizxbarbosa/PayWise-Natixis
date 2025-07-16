@@ -30,26 +30,29 @@ insert into Bank (bankName, bankLocation, phone) values ('CHEMICAL BANK', '333 E
 
 --Users
 
-insert into Users (userName, email, phone, passwordHash, userRole, userStatus) values ('Bunni Dobbings', 'bdobbings0@canalblog.com', '+351 913155962', '$2a$04$SEU15w7m2F4vvrLLYZ7KhOAi7wDOfy0NFHNDVqFEqIcDXn0WLDorW', 0, 1);
-insert into Users (userName, email, phone, passwordHash, userRole, userStatus) values ('Rickie Deschelle', 'rdeschelle1@amazon.com', '+351 933520904', '$2a$04$COfYY6mt7ku.LTAhXcytWOBhYOryJjp7RhY/E8eWxhP/hBJdy/CWu', 1, 0);
-insert into Users (userName, email, phone, passwordHash, userRole, userStatus) values ('Mead Freckelton', 'mfreckelton2@prweb.com', '+351 956833519', '$2a$04$j16UF.Qb6gqc/HKCppy5qOLrMPbn8x1jJZO/bZ/qQArbcYTdfyuM.', 0, 0);
-insert into Users (userName, email, phone, passwordHash, userRole, userStatus) values ('Sioux Stickens', 'sstickens3@addtoany.com', '+351 959692675', '$2a$04$gvSOnmo0Y8cMuyvOW93A7e5zuu10evmw4qZXY9ccK9ne9nRoIm5Vi', 1, 1);
-insert into Users (userName, email, phone, passwordHash, userRole, userStatus) values ('Jeannette Manston', 'jmanston4@bbb.org', '+351 921509127', '$2a$04$Xp.KnDXacQpRDIfML.mBGueT9jxjEIsJraxOpHojZOzU6kxBq..s6', 0, 0);
-insert into Users (userName, email, phone, passwordHash, userRole, userStatus) values ('Dorian Trunchion', 'dtrunchion5@google.cn', '+351 962292155', '$2a$04$QvhnPgSoGGcq.3BMfc0MyOwhdYXukpaAnELIIuxeH.IGuC0WT9PkO', 1, 1);
-insert into Users (userName, email, phone, passwordHash, userRole, userStatus) values ('Dave Franklin', 'dfranklin6@usgs.gov', '+351 952012193', '$2a$04$8dLV6hgZHLNMOqmFMu9aK.Aet9f3gPCekpjLnxf0Q1ZSyzkkQEeTC', 1, 1);
-insert into Users (userName, email, phone, passwordHash, userRole, userStatus) values ('Rob Seymer', 'rseymer7@google.com.au', '+351 962048925', '$2a$04$AEQ4qE5waQjXKJbzMjpekeMNDd5S8YnnHU9rYFV2Bq9DL5Mc7yjVe', 0, 0);
-insert into Users (userName, email, phone, passwordHash, userRole, userStatus) values ('Electra Macy', 'emacy8@yellowpages.com', '+351 994500589', '$2a$04$mw2CXGrPP2ggwRzMhMltV.ToJTHDbYbcPWLKAA5hufzgUhgXdxFjK', 0, 1);
-insert into Users (userName, email, phone, passwordHash, userRole, userStatus) values ('Nate Crookes', 'ncrookes9@upenn.edu', '+351 924370763', '$2a$04$EuN/dmpynqM24m/omXaGIerDR9QaXbwyPiKmzNKxrVZahAFob/EaS', 1, 2);
-insert into Users (userName, email, phone, passwordHash, userRole, userStatus) values ('Zorina Timothy', 'ztimothya@chicagotribune.com', '+351 936925534', '$2a$04$3Wg4dZ72GeCdCGTOzoRx..fQW7S3CDvEBsV3LHo9PzlzafBYcLRrC', 0, 0);
-insert into Users (userName, email, phone, passwordHash, userRole, userStatus) values ('Frederigo Radmer', 'fradmerb@barnesandnoble.com', '+351 964719568', '$2a$04$c18FuOSyDYElcs3FDaICxeKfeTeBxfUZb.m/dM3qGd8tksRZLgtNK', 1, 1);
-insert into Users (userName, email, phone, passwordHash, userRole, userStatus) values ('Adan Whitnall', 'awhitnallc@tamu.edu', '+351 973635034', '$2a$04$rVGauYtVLS8HNaW6pwhpZuY.cO7Al/pADGb82QZp8g6/Dt9eeQLTO', 1, 1);
-insert into Users (userName, email, phone, passwordHash, userRole, userStatus) values ('Tad Dulany', 'tdulanyd@reddit.com', '+351 924769130', '$2a$04$alBp6j1p84HADkVD42F4qe9z8miwDnFuTcllsyJidXmNJqsz.Y6IO', 1, 0);
-insert into Users (userName, email, phone, passwordHash, userRole, userStatus) values ('Addy Gainforth', 'againforthe@ask.com', '+351 943162774', '$2a$04$rZ0gKZhxt23StlNogRejdufAGXZJHACK4Gz3xFxMlasaA9DyGJEZ6', 1, 1);
-insert into Users (userName, email, phone, passwordHash, userRole, userStatus) values ('Amerigo Bottrell', 'abottrellf@ihg.com', '+351 946348149', '$2a$04$U/YR0ugs16imL/ym877By.sgHybecz7I1te9dW2Uo0cO30keGwiDm', 1, 0);
-insert into Users (userName, email, phone, passwordHash, userRole, userStatus) values ('Joya Duckers', 'jduckersg@free.fr', '+351 963071521', '$2a$04$Hbh6UelLDW5UM0BMjsiXMuNjq3y9BWyGiGh1WqtSMULgllVbfwAWC', 0, 2);
-insert into Users (userName, email, phone, passwordHash, userRole, userStatus) values ('Efren Renahan', 'erenahanh@state.tx.us', '+351 952318857', '$2a$04$eXVxnmD8wC9ucKp/5.bPOO0n40V/W2zc4GBAyrxcTG.tXzTzmLxqC', 0, 1);
-insert into Users (userName, email, phone, passwordHash, userRole, userStatus) values ('Wynny Boij', 'wboiji@youtube.com', '+351 967179805', '$2a$04$rJ1pbXitVhTzX3IaW5rGtOk6qSPuRVgJQGgJg.Hk7laH5UWwirdxC', 0, 1);
-insert into Users (userName, email, phone, passwordHash, userRole, userStatus) values ('Elisha Niles', 'enilesj@geocities.com', '+351 922551940', '$2a$04$XF1EE8TaY03MdCNFMW9SLexGzPHxdpN.5xcRfzxQ8ez8chQOhJCw6', 1, 2);
+INSERT INTO Users (firstName, lastName, dateOfBirth, nif, userName, email, phone, passwordHash, userRole, userStatus) 
+VALUES 
+('Bunni', 'Dobbings', '1995-05-20', '233154987', 'Bunni Dobbings', 'bdobbings0@canalblog.com', '+351 913155962', '$2a$04$SEU15w7m2F4vvrLLYZ7KhOAi7wDOfy0NFHNDVqFEqIcDXn0WLDorW', 0, 1),
+('Rickie', 'Deschelle', '1988-11-03', '241587369', 'Rickie Deschelle', 'rdeschelle1@amazon.com', '+351 933520904', '$2a$04$COfYY6mt7ku.LTAhXcytWOBhYOryJjp7RhY/E8eWxhP/hBJdy/CWu', 1, 0),
+('Mead', 'Freckelton', '2001-02-14', '258741369', 'Mead Freckelton', 'mfreckelton2@prweb.com', '+351 956833519', '$2a$04$j16UF.Qb6gqc/HKCppy5qOLrMPbn8x1jJZO/bZ/qQArbcYTdfyuM.', 0, 0),
+('Sioux', 'Stickens', '1999-07-30', '263547891', 'Sioux Stickens', 'sstickens3@addtoany.com', '+351 959692675', '$2a$04$gvSOnmo0Y8cMuyvOW93A7e5zuu10evmw4qZXY9ccK9ne9nRoIm5Vi', 1, 1),
+('Jeannette', 'Manston', '1992-09-12', '271852369', 'Jeannette Manston', 'jmanston4@bbb.org', '+351 921509127', '$2a$04$Xp.KnDXacQpRDIfML.mBGueT9jxjEIsJraxOpHojZOzU6kxBq..s6', 0, 0),
+('Dorian', 'Trunchion', '1985-04-25', '283654719', 'Dorian Trunchion', 'dtrunchion5@google.cn', '+351 962292155', '$2a$04$QvhnPgSoGGcq.3BMfc0MyOwhdYXukpaAnELIIuxeH.IGuC0WT9PkO', 1, 1),
+('Dave', 'Franklin', '1990-01-15', '294563178', 'Dave Franklin', 'dfranklin6@usgs.gov', '+351 952012193', '$2a$04$8dLV6hgZHLNMOqmFMu9aK.Aet9f3gPCekpjLnxf0Q1ZSyzkkQEeTC', 1, 1),
+('Rob', 'Seymer', '2003-06-08', '215478963', 'Rob Seymer', 'rseymer7@google.com.au', '+351 962048925', '$2a$04$AEQ4qE5waQjXKJbzMjpekeMNDd5S8YnnHU9rYFV2Bq9DL5Mc7yjVe', 0, 0),
+('Electra', 'Macy', '1998-08-19', '228963147', 'Electra Macy', 'emacy8@yellowpages.com', '+351 994500589', '$2a$04$mw2CXGrPP2ggwRzMhMltV.ToJTHDbYbcPWLKAA5hufzgUhgXdxFjK', 0, 1),
+('Nate', 'Crookes', '1991-12-01', '239874561', 'Nate Crookes', 'ncrookes9@upenn.edu', '+351 924370763', '$2a$04$EuN/dmpynqM24m/omXaGIerDR9QaXbwyPiKmzNKxrVZahAFob/EaS', 1, 2),
+('Zorina', 'Timothy', '1996-03-22', '247852369', 'Zorina Timothy', 'ztimothya@chicagotribune.com', '+351 936925534', '$2a$04$3Wg4dZ72GeCdCGTOzoRx..fQW7S3CDvEBsV3LHo9PzlzafBYcLRrC', 0, 0),
+('Frederigo', 'Radmer', '1987-10-11', '256314789', 'Frederigo Radmer', 'fradmerb@barnesandnoble.com', '+351 964719568', '$2a$04$c18FuOSyDYElcs3FDaICxeKfeTeBxfUZb.m/dM3qGd8tksRZLgtNK', 1, 1),
+('Adan', 'Whitnall', '1993-05-05', '264789123', 'Adan Whitnall', 'awhitnallc@tamu.edu', '+351 973635034', '$2a$04$rVGauYtVLS8HNaW6pwhpZuY.cO7Al/pADGb82QZp8g6/Dt9eeQLTO', 1, 1),
+('Tad', 'Dulany', '2000-08-17', '275896321', 'Tad Dulany', 'tdulanyd@reddit.com', '+351 924769130', '$2a$04$alBp6j1p84HADkVD42F4qe9z8miwDnFuTcllsyJidXmNJqsz.Y6IO', 1, 0),
+('Addy', 'Gainforth', '1997-04-02', '286953214', 'Addy Gainforth', 'againforthe@ask.com', '+351 943162774', '$2a$04$rZ0gKZhxt23StlNogRejdufAGXZJHACK4Gz3xFxMlasaA9DyGJEZ6', 1, 1),
+('Amerigo', 'Bottrell', '1989-06-28', '297145836', 'Amerigo Bottrell', 'abottrellf@ihg.com', '+351 946348149', '$2a$04$U/YR0ugs16imL/ym877By.sgHybecz7I1te9dW2Uo0cO30keGwiDm', 1, 0),
+('Joya', 'Duckers', '2002-11-13', '218369745', 'Joya Duckers', 'jduckersg@free.fr', '+351 963071521', '$2a$04$Hbh6UelLDW5UM0BMjsiXMuNjq3y9BWyGiGh1WqtSMULgllVbfwAWC', 0, 2),
+('Efren', 'Renahan', '1994-07-07', '229478513', 'Efren Renahan', 'erenahanh@state.tx.us', '+351 952318857', '$2a$04$eXVxnmD8wC9ucKp/5.bPOO0n40V/W2zc4GBAyrxcTG.tXzTzmLxqC', 0, 1),
+('Wynny', 'Boij', '1999-10-31', '231589647', 'Wynny Boij', 'wboiji@youtube.com', '+351 967179805', '$2a$04$rJ1pbXitVhTzX3IaW5rGtOk6qSPuRVgJQGgJg.Hk7laH5UWwirdxC', 0, 1),
+('Elisha', 'Niles', '1986-12-24', '242691758', 'Elisha Niles', 'enilesj@geocities.com', '+351 922551940', '$2a$04$XF1EE8TaY03MdCNFMW9SLexGzPHxdpN.5xcRfzxQ8ez8chQOhJCw6', 1, 2);
+
 
 --Notifications
 
@@ -174,106 +177,99 @@ insert into Wallet (balance, userId) values (345546.12, 15);
 
 --Transactions
 
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-05-06', '2025-07-16', 821748.58, 41, 3);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-05-17', '2025-07-02', 210115.26, 2, 2);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-04-29', '2025-07-19', 705514.06, 91, 4);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-05-30', '2025-07-11', 550360.62, 73, 3);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-05-21', '2025-07-16', 47565.5, 47, 3);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-04-11', '2025-07-04', 758565.54, 62, 0);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-06-09', '2025-07-07', 1232.85, 68, 4);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-04-03', '2025-07-15', 489904.1, 52, 2);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-06-23', '2025-07-12', 132790.25, 34, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-06-11', '2025-07-02', 825038.05, 93, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-04-17', '2025-07-18', 619001.58, 24, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-05-19', '2025-07-08', 836920.28, 29, 4);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-05-28', '2025-07-11', 889105.1, 22, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-06-07', '2025-07-11', 287493.25, 44, 0);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-06-02', '2025-07-01', 350806.45, 91, 3);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-04-04', '2025-07-19', 984399.0, 43, 3);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-04-07', '2025-07-19', 708109.09, 6, 2);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-06-11', '2025-07-04', 818827.65, 24, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-05-14', '2025-07-10', 669205.01, 12, 0);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-05-29', '2025-07-03', 351762.04, 84, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-05-28', '2025-07-05', 314206.03, 74, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-05-23', '2025-07-17', 861729.88, 71, 2);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-04-10', '2025-07-02', 384813.39, 12, 0);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-06-16', '2025-07-13', 260512.19, 77, 4);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-05-09', '2025-07-15', 289354.7, 2, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-05-11', '2025-07-16', 565645.65, 100, 2);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-06-22', '2025-07-04', 33115.88, 52, 4);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-06-23', '2025-07-17', 465396.95, 17, 4);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-06-11', '2025-07-16', 777824.01, 11, 4);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-04-01', '2025-07-10', 83839.03, 74, 4);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-04-30', '2025-07-04', 764531.15, 72, 0);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-04-28', '2025-07-07', 93241.75, 60, 0);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-06-09', '2025-07-19', 572191.52, 85, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-04-05', '2025-07-05', 522493.82, 25, 4);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-04-23', '2025-07-01', 207762.27, 39, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-05-07', '2025-07-14', 945214.68, 4, 2);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-06-10', '2025-07-08', 920345.78, 13, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-05-12', '2025-07-04', 520592.44, 21, 0);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-05-12', '2025-07-08', 211368.48, 85, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-04-02', '2025-07-16', 443974.2, 61, 3);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-06-19', '2025-07-04', 167546.39, 63, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-06-16', '2025-07-10', 872246.98, 6, 0);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-04-03', '2025-07-16', 934178.96, 62, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-06-04', '2025-07-02', 145382.8, 67, 4);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-05-13', '2025-07-10', 734788.57, 25, 2);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-04-13', '2025-07-10', 693356.73, 90, 4);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-05-01', '2025-07-04', 688504.67, 22, 3);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-06-29', '2025-07-16', 877537.58, 58, 2);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-05-10', '2025-07-05', 76256.69, 73, 2);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-04-10', '2025-07-10', 317778.24, 90, 4);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-06-23', '2025-07-05', 111538.99, 70, 0);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-04-13', '2025-07-12', 486555.19, 12, 2);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-06-20', '2025-07-10', 59482.41, 17, 0);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-06-22', '2025-07-04', 288375.96, 14, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-04-19', '2025-07-13', 198241.53, 56, 4);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-04-01', '2025-07-05', 639823.48, 34, 0);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-06-20', '2025-07-01', 534947.31, 26, 0);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-05-09', '2025-07-14', 479563.44, 86, 0);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-04-09', '2025-07-16', 32955.9, 94, 0);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-04-26', '2025-07-16', 513321.06, 96, 0);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-04-26', '2025-07-11', 381723.39, 71, 3);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-05-16', '2025-07-12', 654099.98, 79, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-06-09', '2025-07-05', 282754.57, 98, 0);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-05-16', '2025-07-02', 240162.77, 89, 0);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-06-16', '2025-07-10', 91092.07, 48, 3);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-06-19', '2025-07-13', 904615.49, 47, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-04-09', '2025-07-02', 105907.24, 47, 4);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-04-02', '2025-07-12', 302636.59, 1, 0);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-06-16', '2025-07-14', 105350.61, 57, 2);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-04-24', '2025-07-14', 12109.33, 39, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-05-01', '2025-07-16', 431836.09, 58, 0);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-04-12', '2025-07-09', 596838.92, 97, 3);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-06-02', '2025-07-10', 896558.79, 75, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-06-05', '2025-07-16', 240770.41, 96, 3);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-05-24', '2025-07-02', 216341.97, 80, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-06-13', '2025-07-11', 609528.79, 85, 0);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-05-31', '2025-07-13', 273105.89, 10, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-05-29', '2025-07-06', 920578.98, 78, 4);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-05-18', '2025-07-12', 819000.17, 78, 4);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-05-05', '2025-07-18', 437591.98, 46, 3);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-05-20', '2025-07-18', 586127.99, 64, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-05-10', '2025-07-02', 55786.23, 100, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-04-21', '2025-07-04', 854861.18, 16, 4);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-06-07', '2025-07-01', 418387.79, 86, 2);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-04-02', '2025-07-08', 280371.25, 46, 2);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-05-07', '2025-07-11', 318581.53, 23, 0);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-04-28', '2025-07-07', 889992.79, 27, 3);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-05-22', '2025-07-07', 74362.18, 100, 3);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-06-16', '2025-07-13', 617348.83, 37, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-05-19', '2025-07-14', 623882.5, 18, 0);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-06-21', '2025-07-17', 937872.15, 21, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-06-23', '2025-07-18', 466341.33, 74, 2);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-06-20', '2025-07-06', 439142.89, 39, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-04-09', '2025-07-17', 392385.58, 43, 2);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-06-25', '2025-07-03', 867918.8, 30, 4);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-04-04', '2025-07-19', 487196.62, 89, 4);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-04-23', '2025-07-08', 759734.86, 13, 4);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-04-01', '2025-07-04', 309892.32, 54, 3);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-04-22', '2025-07-16', 124524.6, 9, 4);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-05-27', '2025-07-03', 105422.31, 37, 0);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-10', '2025-07-10', -85.50, 41, 3);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-02', '2025-07-02', -150.00, 2, 2);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-15', '2025-07-15', 75.20, 91, 4);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-11', '2025-07-11', -49.90, 73, 3);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-16', '2025-07-16', -25.00, 47, 3);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-04', '2025-07-04', 500.00, 62, 0);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-07', '2025-07-07', 150.00, 68, 4);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-15', '2025-07-15', -200.75, 52, 2);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-12', '2025-07-12', -120.00, 34, 1);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-02', '2025-07-02', -75.00, 93, 1);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-16', '2025-07-16', -90.50, 24, 1);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-08', '2025-07-08', 45.00, 29, 4);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-11', '2025-07-11', -300.00, 22, 1);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-11', '2025-07-11', 1000.00, 44, 0);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-01', '2025-07-01', -19.99, 91, 3);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-16', '2025-07-16', -99.90, 43, 3);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-16', '2025-07-16', -250.00, 6, 2);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-04', '2025-07-04', -50.00, 24, 1);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-10', '2025-07-10', 2000.00, 12, 0);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-03', '2025-07-03', -180.00, 84, 1);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-05', '2025-07-05', -45.60, 74, 1);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-16', '2025-07-16', -80.00, 71, 2);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-02', '2025-07-02', 350.00, 12, 0);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-13', '2025-07-13', 30.00, 77, 4);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-15', '2025-07-15', -280.00, 2, 1);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-16', '2025-07-16', -55.50, 100, 2);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-04', '2025-07-04', 15.50, 52, 4);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-16', '2025-07-16', 60.00, 17, 4);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-16', '2025-07-16', 88.00, 11, 4);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-10', '2025-07-10', 12.99, 74, 4);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-04', '2025-07-04', 750.00, 72, 0);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-07', '2025-07-07', 95.00, 60, 0);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-16', '2025-07-16', -570.00, 85, 1);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-05', '2025-07-05', 52.00, 25, 4);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-01', '2025-07-01', -200.00, 39, 1);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-14', '2025-07-14', -945.80, 4, 2);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-08', '2025-07-08', -920.00, 13, 1);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-04', '2025-07-04', 520.50, 21, 0);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-08', '2025-07-08', -210.40, 85, 1);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-16', '2025-07-16', -44.90, 61, 3);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-04', '2025-07-04', -160.00, 63, 1);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-10', '2025-07-10', 870.00, 6, 0);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-16', '2025-07-16', -930.00, 62, 1);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-02', '2025-07-02', 145.30, 67, 4);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-10', '2025-07-10', -730.50, 25, 2);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-10', '2025-07-10', 69.90, 90, 4);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-04', '2025-07-04', -68.80, 22, 3);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-16', '2025-07-16', -870.00, 58, 2);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-05', '2025-07-05', -76.25, 73, 2);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-10', '2025-07-10', 31.70, 90, 4);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-05', '2025-07-05', 110.00, 70, 0);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-12', '2025-07-12', -480.00, 12, 2);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-10', '2025-07-10', 60.00, 17, 0);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-04', '2025-07-04', -280.90, 14, 1);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-13', '2025-07-13', 198.24, 56, 4);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-05', '2025-07-05', 640.00, 34, 0);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-01', '2025-07-01', 530.00, 26, 0);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-14', '2025-07-14', 480.00, 86, 0);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-16', '2025-07-16', 33.00, 94, 0);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-16', '2025-07-16', 510.00, 96, 0);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-11', '2025-07-11', -38.17, 71, 3);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-12', '2025-07-12', -650.00, 79, 1);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-05', '2025-07-05', 280.50, 98, 0);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-02', '2025-07-02', 240.00, 89, 0);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-10', '2025-07-10', -91.00, 48, 3);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-13', '2025-07-13', -900.00, 47, 1);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-02', '2025-07-02', 10.59, 47, 4);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-12', '2025-07-12', 300.00, 1, 0);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-14', '2025-07-14', -105.35, 57, 2);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-14', '2025-07-14', -12.10, 39, 1);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-16', '2025-07-16', 430.00, 58, 0);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-09', '2025-07-09', -59.68, 97, 3);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-10', '2025-07-10', -890.00, 75, 1);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-16', '2025-07-16', -24.70, 96, 3);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-02', '2025-07-02', -216.34, 80, 1);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-11', '2025-07-11', 600.00, 85, 0);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-13', '2025-07-13', -270.00, 10, 1);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-06', '2025-07-06', 92.05, 78, 4);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-12', '2025-07-12', 81.90, 78, 4);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-16', '2025-07-16', -43.75, 46, 3);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-16', '2025-07-16', -580.00, 64, 1);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-02', '2025-07-02', -55.78, 100, 1);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-04', '2025-07-04', 85.48, 16, 4);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-01', '2025-07-01', -410.00, 86, 2);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-08', '2025-07-08', -280.37, 46, 2);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-11', '2025-07-11', 318.50, 23, 0);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-07', '2025-07-07', -89.99, 27, 3);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-07', '2025-07-07', -74.36, 100, 3);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-13', '2025-07-13', -617.34, 37, 1);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-14', '2025-07-14', 620.00, 18, 0);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-16', '2025-07-16', -930.00, 21, 1);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-16', '2025-07-16', -460.33, 74, 2);
+insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-06', '2025-07-06', -439.14, 39, 1)
 
 --UserBank
 
