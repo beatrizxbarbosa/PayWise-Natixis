@@ -32,6 +32,11 @@ public class UserService : IUserService
             UserName = user.UserName,
             Email = user.Email,
             Phone = user.Phone,
+            FirstName = user.FirstName,
+            LastName = user.LastName,
+            Nif = user.Nif,
+            DateOfBirth = user.DateOfBirth,
+            UserRole = user.UserRole
         };
     }
 

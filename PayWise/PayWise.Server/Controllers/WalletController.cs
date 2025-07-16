@@ -4,11 +4,13 @@ using System.Security.Claims;
 using Microsoft.AspNetCore.Mvc;
 using PayWise.Server.Dtos.Wallet;
 using PayWise.Server.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 
 namespace PayWise.Server.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
+[Authorize]
 public class WalletController : ControllerBase
 {
     // O controller agora depende da INTERFACE do serviço, não mais do DbContext
@@ -21,6 +23,7 @@ public class WalletController : ControllerBase
 
     // GET: api/Wallet
     [HttpGet]
+    [Authorize(Roles = "Admin")] //Aqui limita o acesso. Preciso confirmar se é "Admin" ou outro nome.
     [ProducesResponseType(StatusCodes.Status200OK)]
     public async Task<ActionResult<IEnumerable<WalletDto>>> GetWallets()
     {
@@ -31,6 +34,8 @@ public class WalletController : ControllerBase
 
     // GET: api/Wallet/5
     [HttpGet("{id}")]
+    [Authorize(Roles = "Admin")]
+    [Authorize]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<WalletDto>> GetWallet(int id)
@@ -39,7 +44,6 @@ public class WalletController : ControllerBase
 
         if (wallet == null)
         {
-            // O serviço lida com a lógica de encontrar; o controller apenas reage ao resultado
             return NotFound();
         }
 
@@ -50,12 +54,11 @@ public class WalletController : ControllerBase
     [HttpPost]
     [ProducesResponseType(StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [Authorize(Roles = "Admin")] //Só admin consegue criar carteira diretamente
     public async Task<ActionResult<WalletDto>> PostWallet(CreateWalletDto createDto)
     {
-        // O controller recebe o DTO de criação
         var newWallet = await _walletService.CreateWalletAsync(createDto);
 
-        // Retorna um status 201 Created com a localização do novo recurso e o objeto criado
         return CreatedAtAction(nameof(GetWallet), new { id = newWallet.WalletId }, newWallet);
     }
 
@@ -64,17 +67,16 @@ public class WalletController : ControllerBase
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [Authorize(Roles = "Admin")] // So adm pode atualizar saldo diretamente
     public async Task<IActionResult> PutWallet(int id, UpdateWalletDto updateDto)
     {
         var success = await _walletService.UpdateWalletAsync(id, updateDto);
 
         if (!success)
         {
-            // O serviço retorna false se a carteira não existir
             return NotFound();
         }
 
-        // Retorna um status 204 NoContent em caso de sucesso na atualização
         return NoContent();
     }
 
@@ -82,6 +84,7 @@ public class WalletController : ControllerBase
     [HttpDelete("{id}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [Authorize(Roles = "Admin")] // Só admin pode deletar
     public async Task<IActionResult> DeleteWallet(int id)
     {
         var success = await _walletService.DeleteWalletAsync(id);
@@ -94,8 +97,7 @@ public class WalletController : ControllerBase
         return NoContent();
     }
     
-    /// Obtém os detalhes da carteira do usuário autenticado.
-    /// <returns>Os detalhes da carteira (ID e saldo).</returns>
+
     [HttpGet("my-wallet")]
     public async Task<ActionResult<WalletDto>> GetMyWallet()
     {
@@ -116,9 +118,7 @@ public class WalletController : ControllerBase
         return Ok(wallet);
     }
 
-    /// Adiciona fundos à carteira do usuário autenticado a partir de uma conta bancária vinculada.
-    /// <param name="fundsDto">Dados do depósito, incluindo valor e ID do banco.</param>
-    /// <returns>Os detalhes atualizados da carteira.</returns>
+
     [HttpPost("add-funds")]
     public async Task<ActionResult<WalletDto>> AddFundsToMyWallet([FromBody] AddFundsDto fundsDto)
     {
@@ -144,9 +144,6 @@ public class WalletController : ControllerBase
         }
     }
 
-    /// Saca fundos da carteira do usuário autenticado para uma conta bancária vinculada.
-    /// <param name="withdrawDto">Dados do saque, incluindo valor e ID do banco de destino.</param>
-    /// <returns>Os detalhes atualizados da carteira.</returns>
     [HttpPost("withdraw-funds")]
     public async Task<ActionResult<WalletDto>> WithdrawFundsFromMyWallet([FromBody] WithdrawDto withdrawDto)
     {
@@ -164,11 +161,11 @@ public class WalletController : ControllerBase
         }
         catch (ArgumentException ex)
         {
-            return BadRequest(ex.Message); // Erros de validação, saldo insuficiente, ou regras de negócio
+            return BadRequest(ex.Message); 
         }
         catch (InvalidOperationException ex)
         {
-            return StatusCode(500, ex.Message); // Erros inesperados, como carteira não encontrada
+            return StatusCode(500, ex.Message);
         }
     }
 }

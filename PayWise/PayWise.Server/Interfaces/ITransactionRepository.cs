@@ -11,6 +11,7 @@ namespace PayWise.Server.Interfaces
         void Update(Transaction transaction); // A atualização no EF é síncrona
         void Delete(Transaction transaction); // A remoção no EF é síncrona
         Task<bool> SaveChangesAsync();
+        Task<bool> HasTransactionsForWalletAsync(int walletId);
     }
 }
 

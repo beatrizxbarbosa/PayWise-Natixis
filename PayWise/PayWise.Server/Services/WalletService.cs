@@ -2,7 +2,8 @@
 using PayWise.Server.Dtos.Wallet;
 using PayWise.Server.Interfaces;
 using PayWise.Server.Models;
-
+using System.Security.Claims;
+using Microsoft.AspNetCore.Http;
 
 namespace PayWise.Server.Services;
 
@@ -11,14 +12,17 @@ public class WalletService : IWalletService
     private readonly IWalletRepository _walletRepository;
     private readonly ITransactionRepository _transactionRepository;
     private readonly IUserBankRepository _userBankRepository;
+    private readonly IHttpContextAccessor _httpContextAccessor;
 
     public WalletService(IWalletRepository walletRepository,
                          ITransactionRepository transactionRepository,
-                         IUserBankRepository userBankRepository)
+                         IUserBankRepository userBankRepository,
+                         IHttpContextAccessor httpContextAccessor)
     {
         _walletRepository = walletRepository;
         _transactionRepository = transactionRepository;
         _userBankRepository = userBankRepository;
+        _httpContextAccessor = httpContextAccessor;
     }
 
     public async Task<IEnumerable<WalletDto>> GetAllWalletsAsync()
@@ -30,7 +34,7 @@ public class WalletService : IWalletService
             WalletId = w.WalletId,
             Balance = w.Balance,
             UserId = w.UserId,
-            UserName = w.User?.UserName // O '?' evita erro se o User for nulo
+            UserName = w.User?.UserName
         });
     }
 
@@ -38,18 +42,28 @@ public class WalletService : IWalletService
     {
         var wallet = await _walletRepository.GetByIdAsync(id);
         if (wallet == null)
-        {
             return null;
-        }
 
-        // Mapear a Entidade para um DTO
-        return new WalletDto
+        var user = _httpContextAccessor.HttpContext?.User;
+        var userIdClaim = user?.FindFirstValue(ClaimTypes.NameIdentifier);
+        
+        if (userIdClaim == null)
+            return null; // Não autenticado
+
+        var currentUserId = int.Parse(userIdClaim);
+        // Permite o acesso se for o dono da carteira OU se for Admin
+        if (wallet.UserId == currentUserId || user.IsInRole("Admin"))
         {
-            WalletId = wallet.WalletId,
-            Balance = wallet.Balance,
-            UserId = wallet.UserId,
-            UserName = wallet.User?.UserName
-        };
+            return new WalletDto
+            {
+                WalletId = wallet.WalletId,
+                Balance = wallet.Balance,
+                UserId = wallet.UserId,
+                UserName = wallet.User?.UserName
+            };
+        }
+        // Se não tiver permissão, retorna null (o controller traduz para 404 Not Found)
+        return null;
     }
 
     public async Task<WalletDto> CreateWalletAsync(CreateWalletDto createDto)
@@ -93,31 +107,23 @@ public class WalletService : IWalletService
     public async Task<bool> DeleteWalletAsync(int id)
     {
         var walletToDelete = await _walletRepository.GetByIdAsync(id);
-        if (walletToDelete == null)
+        if (walletToDelete == null) return false;
+
+        // --- CORREÇÃO 4: Lógica de Negócio ---
+        // Verifica se a carteira tem transações antes de apagar
+        var hasTransactions = await _transactionRepository.HasTransactionsForWalletAsync(id);
+        if (hasTransactions)
         {
-            return false;
+            // Lança uma exceção que o controller irá capturar
+            throw new InvalidOperationException("Não é possível apagar uma carteira com transações existentes.");
         }
 
         _walletRepository.Delete(walletToDelete);
         return await _walletRepository.SaveChangesAsync();
     }
 
-    /// Recupera os detalhes da carteira (incluindo o saldo atual) para o usuário autenticado.
-    /// Um usuário tipicamente possui uma carteira principal neste modelo.
-    
-    /// <param name="userId">O ID do usuário autenticado.</param>
-    /// <returns>Um WalletDto contendo as informações da carteira, ou null se não encontrada.</returns>
-    
-    /// Recupera os detalhes da carteira (incluindo o saldo atual) para o usuário autenticado.
-    /// Um usuário tipicamente possui uma carteira principal neste modelo.
-    
-    /// <param name="userId">O ID do usuário autenticado.</param>
-    /// <returns>Um WalletDto contendo as informações da carteira, ou null se não encontrada.</returns>
     public async Task<WalletDto?> GetWallet(int userId)
     {
-        // Busca a carteira associada ao usuário.
-        // Assumimos que GetAllAsync retorna IQueryable ou que você pode filtrar após
-        // Se o seu WalletRepository tem um método para buscar por UserId, use-o para melhor performance.
         var wallets = await _walletRepository.GetAllAsync();
         var wallet = wallets.FirstOrDefault(w => w.UserId == userId);
 
@@ -126,7 +132,6 @@ public class WalletService : IWalletService
             return null;
         }
 
-        // Mapeia para um DTO para retornar apenas o necessário
         return new WalletDto
         {
             WalletId = wallet.WalletId,
@@ -136,14 +141,6 @@ public class WalletService : IWalletService
         };
     }
 
-    /// Gerencia o processo de transferência de dinheiro de uma conta bancária vinculada para a carteira.
-    /// Este método cria uma nova transação do tipo "depósito".
-    
-    /// <param name="userId">O ID do usuário autenticado que está adicionando fundos.</param>
-    /// <param name="fundsDto">DTO contendo o valor e o ID do banco para o depósito.</param>
-    /// <returns>O WalletDto atualizado com o novo saldo.</returns>
-    /// <exception cref="ArgumentException">Lançada se a entrada for inválida ou a conta bancária não estiver vinculada.</exception>
-    /// <exception cref="InvalidOperationException">Lançada se a carteira do usuário não for encontrada.</exception>
     public async Task<WalletDto> AddFundsToWallet(int userId, AddFundsDto fundsDto)
     {
         // 1. Validação de entrada
@@ -193,15 +190,7 @@ public class WalletService : IWalletService
         return new WalletDto { WalletId = wallet.WalletId, Balance = wallet.Balance, UserId = wallet.UserId };
     }
 
-    
-    /// Lida com a transferência de dinheiro da carteira de volta para a conta bancária principal vinculada do usuário.
-    /// Isso cria uma transação do tipo "saque".
-    
-    /// <param name="userId">O ID do usuário autenticado que está sacando fundos.</param>
-    /// <param name="withdrawDto">DTO contendo o valor e o ID do banco para o saque.</param>
-    /// <returns>O WalletDto atualizado com o novo saldo.</returns>
-    /// <exception cref="ArgumentException">Lançada se a entrada for inválida, saldo insuficiente, ou conta bancária não vinculada/principal.</exception>
-    /// <exception cref="InvalidOperationException">Lançada se a carteira do usuário não for encontrada.</exception>
+
     public async Task<WalletDto> WithdrawFundsFromWallet(int userId, WithdrawDto withdrawDto)
     {
         // 1. Validação de entrada

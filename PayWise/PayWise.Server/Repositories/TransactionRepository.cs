@@ -18,7 +18,7 @@ public class TransactionRepository : ITransactionRepository
     public async Task<IEnumerable<Transaction>> GetAllAsync()
     {
         // Usar Include para carregar os dados relacionados
-        return await _context.Transactions 
+        return await _context.Transactions
                              .ToListAsync();
     }
 
@@ -29,7 +29,7 @@ public class TransactionRepository : ITransactionRepository
                              //.Include(t => t.TransactionType)
                              .FirstOrDefaultAsync(t => t.TransactionId == id);
     }
-    
+
     public async Task<Transaction> AddAsync(Transaction transaction)
     {
         await _context.Transactions.AddAsync(transaction);
@@ -49,5 +49,10 @@ public class TransactionRepository : ITransactionRepository
     public async Task<bool> SaveChangesAsync()
     {
         return await _context.SaveChangesAsync() > 0;
+    }
+    
+    public async Task<bool> HasTransactionsForWalletAsync(int walletId)
+    {
+        return await _context.Transactions.AnyAsync(t => t.WalletId == walletId);
     }
 }
