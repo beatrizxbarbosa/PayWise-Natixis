@@ -1,0 +1,63 @@
+<mat-card class="sidebar-card">
+  <mat-nav-list>
+    <mat-list-item>
+      <mat-icon class="sidebar-icon">dashboard</mat-icon>
+      <span class="sidebar-title">{{ 'SIDEBAR.DASHBOARD' | translate }}</span>
+    </mat-list-item>
+
+    <mat-list-item>
+      <mat-icon class="sidebar-icon">wallet</mat-icon>
+      <span class="sidebar-title">{{ 'SIDEBAR.WALLET' | translate }}</span>
+    </mat-list-item>
+
+    <mat-list-item>
+      <mat-icon class="sidebar-icon">receipt</mat-icon>
+      <span class="sidebar-title">{{ 'SIDEBAR.TRANSACTIONS' | translate }}</span>
+    </mat-list-item>
+
+    <mat-list-item>
+      <mat-icon class="sidebar-icon">payments</mat-icon>
+      <span class="sidebar-title">{{ 'SIDEBAR.PAYMENTS' | translate }}</span>
+    </mat-list-item>
+
+    <mat-list-item>
+      <mat-icon class="sidebar-icon">analytics</mat-icon>
+      <span class="sidebar-title">{{ 'SIDEBAR.ANALYTICS' | translate }}</span>
+    </mat-list-item>
+
+    <div class="settings-title">{{ 'SIDEBAR.SETTINGS_TITLE' | translate }}</div>
+
+    <mat-list-item>
+      <mat-icon class="sidebar-icon">person</mat-icon>
+      <span class="sidebar-title">{{ 'SIDEBAR.PROFILE' | translate }}</span>
+    </mat-list-item>
+
+    <a mat-list-item>
+      <mat-icon class="sidebar-icon">inbox</mat-icon>
+      <span
+        matBadge="3"
+        matBadgeColor="warn"
+        matBadgeOverlap="false"
+        matBadgePosition="above after"
+        class="sidebar-title"
+      >
+        {{ 'SIDEBAR.INBOX' | translate }}
+      </span>
+    </a>
+
+    <mat-list-item>
+      <mat-icon class="sidebar-icon">settings</mat-icon>
+      <span class="sidebar-title">{{ 'SIDEBAR.SETTINGS' | translate }}</span>
+    </mat-list-item>
+  </mat-nav-list>
+
+  <div class="theme-toggle">
+    <mat-icon>light_mode</mat-icon>
+    <mat-slide-toggle (change)="toggleTheme($event)"></mat-slide-toggle>
+    <mat-icon>dark_mode</mat-icon>
+  </div>
+
+  <div class="footer">
+    <span>© 2025 PayWise</span>  
+  </div>
+</mat-card>

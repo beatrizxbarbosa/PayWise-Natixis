@@ -29,14 +29,10 @@ public partial class PayWiseContext : DbContext
 
     public virtual DbSet<UserBank> UserBanks { get; set; }
 
-    //public virtual DbSet<UserRole> UserRoles { get; set; }
-
-    //ublic virtual DbSet<UserStatus> UserStatus { get; set; }
 
     public virtual DbSet<Wallet> Wallets { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
         => optionsBuilder.UseSqlServer("Server=PC\\SQLEXPRESS;Database=PayWise;Trusted_Connection=True;TrustServerCertificate=True;");
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -111,9 +107,8 @@ public partial class PayWiseContext : DbContext
                 .HasColumnName("amount");
             entity.Property(e => e.PaymentDate).HasColumnName("paymentDate");
             entity.Property(e => e.TransactionDate).HasColumnName("transactionDate");
-            //entity.Property(e => e.TransactionType).HasColumnName("transactionTypeId");
             entity.Property(e => e.TransactionType)
-                .HasConversion<int>() // Adicionar isso é uma boa prática para Enums
+                .HasConversion<int>() 
                 .HasColumnName("transactionType");
             entity.Property(e => e.WalletId).HasColumnName("walletId");
 

@@ -28,7 +28,7 @@ import { TranslateModule } from '@ngx-translate/core';
     MatButtonModule,
     MatIconModule,
     TranslateModule,
-    LanguageSwitcherComponent,  
+    LanguageSwitcherComponent,
   ],
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.scss'],

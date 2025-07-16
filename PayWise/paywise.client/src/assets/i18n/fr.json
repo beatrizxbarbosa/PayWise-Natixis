@@ -30,9 +30,41 @@
     "EMAIL_REQUIRED": "L'adresse électronique est obligatoire",
     "EMAIL_INVALID": "L'adresse électronique n'est pas valide",
     "PASSWORD": "Password",
-    "PASSWORD_REQUIRED": "Le password est obligatoire",     
+    "PASSWORD_REQUIRED": "Le password est obligatoire",
     "LOGIN_BUTTON": "Se connecter",
     "NO_ACCOUNT": "Vous n'avez pas de compte ?",
     "REGISTER": "S'inscrire"
+  },
+
+  "DASHBOARD": {
+    "ACCESS_DENIED": "Accès refusé",
+    "ACCESS_DENIED_DESC": "Vous n'avez pas la permission de voir ce tableau de bord. Veuillez ",
+    "GREETING": {
+      "HELLO": "Bonjour",
+      "WELCOME": "Bienvenue chez PayWise"
+    },
+    "HIDE_BALANCE": "Masquer le solde",
+    "SHOW_BALANCE": "Voir solde",
+    "TOTAL_BALANCE": "Solde total",
+    "SAVINGS_GOAL": "Objectif d'épargne",
+    "EXPENSES_ANALYSIS": "Analyse des dépenses",
+    "LATEST_TRANSACTIONS": "Dernières transactions",
+    "TRANSACTION": "Transaction",
+    "DATE": "Date",
+    "WALLET": "Portefeuille",
+    "AMOUNT": "Montant",
+    "TYPE": "Type",
+    "BANK_ACCOUNTS": "Comptes bancaires"
+  },
+  "SIDEBAR": {
+    "DASHBOARD": "Tableau",
+    "WALLET": "Portefeuille",
+    "TRANSACTIONS": "Transactions",
+    "PAYMENTS": "Paiements",
+    "ANALYTICS": "Analytiques",
+    "SETTINGS_TITLE": "Paramètres",
+    "PROFILE": "Profil",
+    "INBOX": "Boîte",
+    "SETTINGS": "Paramètres"
   }
 }
