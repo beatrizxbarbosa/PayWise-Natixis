@@ -22,6 +22,7 @@ import { Router, RouterModule } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { TranslateService } from '@ngx-translate/core';
 import { LanguageSwitcherComponent } from '../../../shared/language-switcher/language-switcher.component';
+import { formatDate } from '@angular/common';
 
 @Component({
   selector: 'app-register',
@@ -176,7 +177,11 @@ export class RegisterComponent {
       this.registerForm.markAllAsTouched();
       return;
     }
+
     const dto: UserRegisterDTO = this.registerForm.value;
+
+    dto.dateOfBirth = formatDate(dto.dateOfBirth, 'yyyy-MM-dd', 'en-US');
+
     this.http.post('https://localhost:61311/api/Auth/register', dto).subscribe({
       next: () => {
         alert('User Registered!');

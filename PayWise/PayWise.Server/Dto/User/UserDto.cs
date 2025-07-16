@@ -1,5 +1,6 @@
 using PayWise.Server.Models;
 using System.ComponentModel.DataAnnotations;
+using System.Runtime.InteropServices;
 
 namespace PayWise.Server.Dtos.User;
 
@@ -14,7 +15,6 @@ public class UserDto
     [Required]
     public DateOnly DateOfBirth { get; set; }
 
-    [Required]
    // [StringLength(9, MinimumLength = 9, ErrorMessage = "O NIF deve ter 9 caracteres.")]
     public string Nif { get; set; } = string.Empty;
 
