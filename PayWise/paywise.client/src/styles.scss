@@ -1,8 +1,5 @@
 html {
-  font-size: 16px; 
-}
-
-html, body {
+  font-size: 16px;
   margin: 0;
   padding: 0;
   height: 100%;
@@ -11,5 +8,33 @@ html, body {
   box-sizing: border-box;
   font-family: Roboto, "Helvetica Neue", sans-serif;
   line-height: 1.5;
+  color-scheme: light;
+}
+/** Removes the default User Agent margins **/
+html,
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
+*.dark-mode {
+  color-scheme: dark;
+}
+
+*.dark-mode mat-toolbar .logo img {
+  -webkit-filter: grayscale(1) invert(1);
+  filter: grayscale(1) invert(1);
+}
+
+.mat-mdc-menu-panel {
+  background-color: #314f79 !important;
+
+  .mat-mdc-menu-item {
+    color: white !important;
+  }
+
+  .mat-icon {
+    color: white !important;
+  }
+}
