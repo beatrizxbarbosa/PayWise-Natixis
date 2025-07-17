@@ -4,7 +4,6 @@ using PayWise.Server.Interfaces;
 using PayWise.Server.Models;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Http;
-
 namespace PayWise.Server.Services;
 
 public class WalletService : IWalletService
@@ -28,7 +27,6 @@ public class WalletService : IWalletService
     public async Task<IEnumerable<WalletDto>> GetAllWalletsAsync()
     {
         var wallets = await _walletRepository.GetAllAsync();
-        // Mapear a lista de Entidades para uma lista de DTOs
         return wallets.Select(w => new WalletDto
         {
             WalletId = w.WalletId,
@@ -48,10 +46,9 @@ public class WalletService : IWalletService
         var userIdClaim = user?.FindFirstValue(ClaimTypes.NameIdentifier);
         
         if (userIdClaim == null)
-            return null; // Não autenticado
+            return null;
 
         var currentUserId = int.Parse(userIdClaim);
-        // Permite o acesso se for o dono da carteira OU se for Admin
         if (wallet.UserId == currentUserId || user.IsInRole("Admin"))
         {
             return new WalletDto
@@ -62,13 +59,11 @@ public class WalletService : IWalletService
                 UserName = wallet.User?.UserName
             };
         }
-        // Se não tiver permissão, retorna null (o controller traduz para 404 Not Found)
         return null;
     }
 
     public async Task<WalletDto> CreateWalletAsync(CreateWalletDto createDto)
     {
-        // Mapear o DTO para a Entidade
         var wallet = new Wallet
         {
             Balance = createDto.Balance,
@@ -78,14 +73,11 @@ public class WalletService : IWalletService
         await _walletRepository.AddAsync(wallet);
         await _walletRepository.SaveChangesAsync();
 
-        // Mapear a nova entidade (com ID) de volta para um DTO para retornar ao cliente
         return new WalletDto
         {
             WalletId = wallet.WalletId,
             Balance = wallet.Balance,
             UserId = wallet.UserId,
-            // O User não será carregado aqui, a menos que seja recarregado do banco.
-            // Para este caso, retornar o UserName pode ser omitido ou requer uma segunda busca.
         };
     }
 
@@ -94,30 +86,25 @@ public class WalletService : IWalletService
         var existingWallet = await _walletRepository.GetByIdAsync(id);
         if (existingWallet == null)
         {
-            return false; // Retorna false se a carteira não for encontrada
+            return false;
         }
-
-        // Lógica de negócio: atualiza o saldo
         existingWallet.Balance = updateDto.Balance;
-
         _walletRepository.Update(existingWallet);
-        return await _walletRepository.SaveChangesAsync(); // Retorna true se a alteração foi salva
+        return await _walletRepository.SaveChangesAsync();
     }
 
     public async Task<bool> DeleteWalletAsync(int id)
     {
         var walletToDelete = await _walletRepository.GetByIdAsync(id);
-        if (walletToDelete == null) return false;
 
-        // --- CORREÇÃO 4: Lógica de Negócio ---
-        // Verifica se a carteira tem transações antes de apagar
+        if (walletToDelete == null)
+            return false;
+
         var hasTransactions = await _transactionRepository.HasTransactionsForWalletAsync(id);
-        if (hasTransactions)
-        {
-            // Lança uma exceção que o controller irá capturar
-            throw new InvalidOperationException("Não é possível apagar uma carteira com transações existentes.");
-        }
 
+        if (hasTransactions) {
+            throw new InvalidOperationException("Not possible to delete a wallet with existent transactions.");
+        }
         _walletRepository.Delete(walletToDelete);
         return await _walletRepository.SaveChangesAsync();
     }
@@ -127,122 +114,92 @@ public class WalletService : IWalletService
         var wallets = await _walletRepository.GetAllAsync();
         var wallet = wallets.FirstOrDefault(w => w.UserId == userId);
 
-        if (wallet == null)
-        {
+        if (wallet == null) {
             return null;
         }
-
         return new WalletDto
         {
             WalletId = wallet.WalletId,
             Balance = wallet.Balance,
             UserId = wallet.UserId,
-            UserName = wallet.User?.UserName // Acessa o nome do usuário se carregado
+            UserName = wallet.User?.UserName
         };
     }
 
     public async Task<WalletDto> AddFundsToWallet(int userId, AddFundsDto fundsDto)
     {
-        // 1. Validação de entrada
-        if (fundsDto.Amount <= 0)
-        {
-            throw new ArgumentException("O valor do depósito deve ser um número positivo.", nameof(fundsDto.Amount));
+        if (fundsDto.Amount <= 0) {
+            throw new ArgumentException("Deposit value must be positive.", nameof(fundsDto.Amount));
         }
 
-        // 2. Encontrar a carteira do usuário
         var wallets = await _walletRepository.GetAllAsync();
         var wallet = wallets.FirstOrDefault(w => w.UserId == userId);
-
-        if (wallet == null)
-        {
-            throw new InvalidOperationException($"Carteira não encontrada para o usuário com ID {userId}.");
+    
+        if (wallet == null) {
+            throw new InvalidOperationException($"Wallet not found for User Id: {userId}.");
         }
 
-        // 3. Verificar se a conta bancária está vinculada ao usuário usando o novo repositório
         var userBankExists = await _userBankRepository.ExistsUserBankAsync(userId, fundsDto.BankId);
 
-        if (!userBankExists)
-        {
-            throw new ArgumentException($"A conta bancária com ID {fundsDto.BankId} não está vinculada a este usuário.", nameof(fundsDto.BankId));
+        if (!userBankExists) {
+            throw new ArgumentException($"Account with ID {fundsDto.BankId} is not linked to the user ID: ", nameof(fundsDto.BankId));
         }
 
-        // 4. Atualizar o saldo da carteira
         wallet.Balance += fundsDto.Amount;
-        _walletRepository.Update(wallet); // Marca a carteira para ser atualizada
+        _walletRepository.Update(wallet);
 
-        // 5. Criar uma nova transação de depósito
         var transaction = new Transaction
         {
-            TransactionDate = DateOnly.FromDateTime(DateTime.Now.Date), // CORREÇÃO: Converte para DateOnly
-            PaymentDate = DateOnly.FromDateTime(DateTime.Now.Date),     // CORREÇÃO: Converte para DateOnly
+            TransactionDate = DateOnly.FromDateTime(DateTime.Now.Date),
+            PaymentDate = DateOnly.FromDateTime(DateTime.Now.Date),
             Amount = fundsDto.Amount,
-            TransactionType = TransactionType.Deposit, // Usa o enum diretamente
+            TransactionType = TransactionType.Deposit,
             WalletId = wallet.WalletId
         };
 
-        await _transactionRepository.AddAsync(transaction); // Adiciona a nova transação ao contexto
-
-        // 6. Salvar as alterações no banco de dados (atualiza o saldo da carteira e insere a transação)
-        // O SaveChangesAsync do TransactionRepository salvará todas as alterações do contexto.
+        await _transactionRepository.AddAsync(transaction);
         await _transactionRepository.SaveChangesAsync();
-
-        // 7. Retornar o DTO da carteira atualizado
         return new WalletDto { WalletId = wallet.WalletId, Balance = wallet.Balance, UserId = wallet.UserId };
     }
 
 
     public async Task<WalletDto> WithdrawFundsFromWallet(int userId, WithdrawDto withdrawDto)
     {
-        // 1. Validação de entrada
-        if (withdrawDto.Amount <= 0)
-        {
-            throw new ArgumentException("O valor do saque deve ser um número positivo.", nameof(withdrawDto.Amount));
+        if (withdrawDto.Amount <= 0) {
+            throw new ArgumentException("Withdraw value must be a positive number", nameof(withdrawDto.Amount));
         }
 
-        // 2. Encontrar a carteira do usuário
         var wallets = await _walletRepository.GetAllAsync();
         var wallet = wallets.FirstOrDefault(w => w.UserId == userId);
 
-        if (wallet == null)
-        {
-            throw new InvalidOperationException($"Carteira não encontrada para o usuário com ID {userId}.");
+        if (wallet == null) {
+            throw new InvalidOperationException($"Wallet not found for user Id: {userId}.");
         }
 
-        // 3. Verificar saldo suficiente
-        if (wallet.Balance < withdrawDto.Amount)
-        {
-            throw new ArgumentException("Saldo insuficiente na carteira para realizar o saque.");
+        if (wallet.Balance < withdrawDto.Amount) {
+            throw new ArgumentException("Insuficient funds on wallet to do the transaction.");
         }
 
-        // 4. Verificar se a conta bancária está vinculada ao usuário usando o novo repositório
         var userBankExists = await _userBankRepository.ExistsUserBankAsync(userId, withdrawDto.BankId);
 
-        if (!userBankExists)
-        {
-            throw new ArgumentException($"A conta bancária com ID {withdrawDto.BankId} não está vinculada a este usuário ou não é uma conta válida para saque.", nameof(withdrawDto.BankId));
+        if (!userBankExists) {
+            throw new ArgumentException($"BankAccount id: {withdrawDto.BankId} is not linked to this user or is not a valid Bank Account ", nameof(withdrawDto.BankId));
         }
 
-        // 5. Atualizar o saldo da carteira
         wallet.Balance -= withdrawDto.Amount;
-        _walletRepository.Update(wallet); // Marca a carteira para ser atualizada
+        _walletRepository.Update(wallet);
 
-        // 6. Criar uma nova transação de saque
         var transaction = new Transaction
         {
-            TransactionDate = DateOnly.FromDateTime(DateTime.Now.Date), // CORREÇÃO: Converte para DateOnly
-            PaymentDate = DateOnly.FromDateTime(DateTime.Now.Date),     // CORREÇÃO: Converte para DateOnly
+            TransactionDate = DateOnly.FromDateTime(DateTime.Now.Date),
+            PaymentDate = DateOnly.FromDateTime(DateTime.Now.Date),
             Amount = withdrawDto.Amount,
-            TransactionType = TransactionType.Withdrawal, // Usa o enum diretamente
+            TransactionType = TransactionType.Withdrawal,
             WalletId = wallet.WalletId
         };
 
-        await _transactionRepository.AddAsync(transaction); // Adiciona a nova transação ao contexto
-
-        // 7. Salvar as alterações no banco de dados (atualiza o saldo da carteira e insere a transação)
-        // O SaveChangesAsync do TransactionRepository salvará todas as alterações do contexto.
+        await _transactionRepository.AddAsync(transaction);
         await _transactionRepository.SaveChangesAsync();
-
-        // 8. Retornar o DTO da carteira atualizado
         return new WalletDto { WalletId = wallet.WalletId, Balance = wallet.Balance, UserId = wallet.UserId };
     }
 }

@@ -16,8 +16,7 @@ namespace PayWise.Server.Services
         public async Task<string?> LoginAsync(UserLoginDto request)
         {
             var user = await context.Users.FirstOrDefaultAsync(u => u.Email == request.Email);
-            if (user is null)
-            {
+            if (user is null) {
                 return null;
             }
             if (new PasswordHasher<User>().VerifyHashedPassword(user, user.PasswordHash, request.Password)
@@ -25,15 +24,13 @@ namespace PayWise.Server.Services
             {
                 return null;
             }
-
             return CreateToken(user);
         }
 
 
         public async Task<UserProfileDto?> RegisterAsync(UserDto request)
         {
-            if (await context.Users.AnyAsync(u => u.Email == request.Email))
-            {
+            if (await context.Users.AnyAsync(u => u.Email == request.Email)) {
                 return null;
             }
 
@@ -47,11 +44,8 @@ namespace PayWise.Server.Services
             user.LastName = request.LastName;
             user.DateOfBirth = request.DateOfBirth;
             user.Nif = request.Nif;
-
-            // Definir o userName. Pode ser o email ou o nome completo.
             user.UserName = $"{request.FirstName} {request.LastName}";
-            user.UserRole = request.UserRole; //Isso nao é boa pratica, mas vida que segue.
-
+            user.UserRole = request.UserRole;
             context.Users.Add(user);
 
             await context.SaveChangesAsync();

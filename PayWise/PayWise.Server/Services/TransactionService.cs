@@ -58,35 +58,24 @@ public class TransactionService : ITransactionService
 
     public async Task<TransactionDto?> CreateTransactionAsync(CreateTransactionDto createDto)
     {
-        // Pré-requisito: Você precisa injetar o repositório da carteira no seu serviço.
-        // Ex: private readonly IWalletRepository _walletRepository;
-
-        // 1. Validar e buscar a carteira
-        if (createDto.WalletId == null)
-        {
+        if (createDto.WalletId == null) {
             throw new ArgumentNullException(nameof(createDto.WalletId), "Wallet ID cannot be null.");
         }
 
         var wallet = await _walletRepository.GetByIdAsync(createDto.WalletId.Value);
-        if (wallet == null)
-        {
-            // Retorna nulo para o controller tratar como "Não Encontrado" (404)
+        if (wallet == null) {
             return null;
         }
 
-        // 2. Validar se a carteira tem saldo suficiente
-        if (wallet.Balance < createDto.Amount)
-        {
+
+        if (wallet.Balance < createDto.Amount) {
             throw new InvalidOperationException("Insufficient balance to complete the transaction.");
         }
 
-        // --- Início da Operação ---
-
-        // 3. Deduzir o valor do saldo da carteira
+        // --- Operation Starts here ---
         wallet.Balance -= createDto.Amount;
-        _walletRepository.Update(wallet); // Informa ao EF que a entidade Wallet foi modificada
+        _walletRepository.Update(wallet);
 
-        // 4. Registrar a nova transação
         var transaction = new Transaction
         {
             TransactionDate = createDto.TransactionDate,
@@ -96,13 +85,9 @@ public class TransactionService : ITransactionService
             TransactionType = createDto.TransactionType
         };
         await _transactionRepository.AddAsync(transaction);
-
-        // 5. Salvar ambas as alterações (atualização da Wallet e inserção da Transaction)
         await _transactionRepository.SaveChangesAsync();
+        // --- Operation End ---
 
-        // --- Fim da Operação ---
-
-        // 6. Mapear e retornar o DTO da transação criada
         return new TransactionDto
         {
             TransactionId = transaction.TransactionId,
@@ -110,20 +95,19 @@ public class TransactionService : ITransactionService
             PaymentDate = transaction.PaymentDate,
             Amount = transaction.Amount,
             WalletId = transaction.WalletId,
-            TransactionType = transaction.TransactionType // Incluindo o tipo no retorno
+            TransactionType = transaction.TransactionType
         };
     }
 
     public async Task<bool> UpdateTransactionAsync(int id, UpdateTransactionDto updateDto)
     {
         var transaction = await _transactionRepository.GetByIdAsync(id);
-        if (transaction == null) return false;
+        if (transaction == null) 
+            return false;
 
-        // Atualizar propriedades da entidade com os dados do DTO
         transaction.TransactionDate = updateDto.TransactionDate;
         transaction.PaymentDate = updateDto.PaymentDate;
         transaction.Amount = updateDto.Amount;
-
         _transactionRepository.Update(transaction);
         return await _transactionRepository.SaveChangesAsync();
     }
@@ -131,8 +115,8 @@ public class TransactionService : ITransactionService
     public async Task<bool> DeleteTransactionAsync(int id)
     {
         var transaction = await _transactionRepository.GetByIdAsync(id);
-        if (transaction == null) return false;
-
+        if (transaction == null)
+            return false;
         _transactionRepository.Delete(transaction);
         return await _transactionRepository.SaveChangesAsync();
     }

@@ -18,27 +18,22 @@ namespace PayWise.Server.Services
 			_context = context;
 		}
 
-		//repassa a chamada para o repositorio
-		public async Task<Bank?> GetBankByIdAsync(int bankId)
-		{
+		public async Task<Bank?> GetBankByIdAsync(int bankId) {
 			return await _bankRepository.GetByIdAsync(bankId);
 		}
 
-		public async Task<IEnumerable<Bank>> GetAllBanksAsync()
-		{
+		public async Task<IEnumerable<Bank>> GetAllBanksAsync() {
 			return await _bankRepository.GetAllAsync();
 		}
 
 		public async Task<Bank> CreateBankAsync(CreateBankDto bankDto)
 		{
-			// Lógica de Negócio (exemplo): verificar se já existe um banco com o mesmo nome.
 			var existingBank = await _context.Banks.FirstOrDefaultAsync(b => b.BankName == bankDto.BankName);
 			if (existingBank != null)
 			{
-				throw new Exception("Banco com este nome já existe.");
+				throw new Exception("This bank already exists.");
 			}
 
-			// Mapeia do DTO para o Model
 			var bank = new Bank
 			{
 				BankName = bankDto.BankName,
@@ -47,9 +42,8 @@ namespace PayWise.Server.Services
 			};
 
 			await _bankRepository.AddAsync(bank);
-			await _context.SaveChangesAsync(); // O Service é responsável por salvar!
-
-			return bank; // Retorna a entidade completa com o novo ID.
+			await _context.SaveChangesAsync();
+			return bank;
 		}
 
 		public async Task UpdateBankAsync(int bankId, UpdateBankDto bankDto)
@@ -57,16 +51,15 @@ namespace PayWise.Server.Services
 			var existingBank = await _bankRepository.GetByIdAsync(bankId);
 			if (existingBank == null)
 			{
-				throw new KeyNotFoundException("Banco não encontrado.");
+				throw new KeyNotFoundException("Bank not found.");
 			}
 
-			// Atualiza as propriedades da entidade existente com os dados do DTO
 			existingBank.BankName = bankDto.BankName;
 			existingBank.BankLocation = bankDto.BankLocation;
 			existingBank.Phone = bankDto.Phone;
 
 			_bankRepository.Update(existingBank);
-			await _context.SaveChangesAsync(); // Salva as alterações na base de dados.
+			await _context.SaveChangesAsync();
 		}
 
 		public async Task DeleteBankAsync(int bankId)
@@ -75,7 +68,7 @@ namespace PayWise.Server.Services
 			if (bankToDelete != null)
 			{
 				_bankRepository.Delete(bankToDelete);
-				await _context.SaveChangesAsync(); // Salva a remoção.
+				await _context.SaveChangesAsync();
 			}
 		}
 	}

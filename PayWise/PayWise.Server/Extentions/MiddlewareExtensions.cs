@@ -5,7 +5,6 @@ public static class MiddlewareExtensions
 {
     public static WebApplication ConfigureMiddlewarePipeline(this WebApplication app)
     {
-        // A ordem do pipeline é importante.
         if (app.Environment.IsDevelopment())
         {
             app.UseSwagger();
@@ -13,14 +12,9 @@ public static class MiddlewareExtensions
         }
 
         app.UseHttpsRedirection();
-        
-        // O CORS deve vir antes dos componentes que o utilizam.
         app.UseCors("AllowAngularApp");
-
-        // Autenticação DEVE vir antes da Autorização.
         app.UseAuthentication();
         app.UseAuthorization();
-        
         app.MapControllers();
         app.MapFallbackToFile("/index.html");
 

@@ -1,6 +1,5 @@
 using PayWise.Server.Models;
 using System.ComponentModel.DataAnnotations;
-
 namespace PayWise.Server.Dtos.User;
 
 public class UserLoginDto
