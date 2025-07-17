@@ -20,19 +20,24 @@ CREATE TABLE Users (
 	firstName varchar(100) NOT NULL,
 	lastName varchar(100) NOT NULL,
 	dateOfBirth date NOT NULL,
-	nif varchar(9) UNIQUE NULL,
+	nif varchar(9) NULL,
     email varchar(150) UNIQUE NOT NULL,
     phone varchar(100) NULL, 
     passwordHash varchar(150) NOT NULL,
     userRole INT NOT NULL DEFAULT 1
         CONSTRAINT CK_Users_UserRole CHECK (userRole IN (0, 1)),
     userStatus INT NOT NULL DEFAULT 0
-        CONSTRAINT CK_Users_UserStatus CHECK (userStatus IN (0, 1, 2))
+        CONSTRAINT CK_Users_UserStatus CHECK (userStatus IN (0, 1, 2)),
+	CONSTRAINT CK_Users_Nif_NotEmpty CHECK (nif IS NULL OR LTRIM(RTRIM(nif)) <> '')
 );
 
 CREATE UNIQUE INDEX IX_Users_Phone_NotNull
 ON Users (phone)
 WHERE phone IS NOT NULL;
+
+CREATE UNIQUE INDEX IX_Users_Nif_NotNull
+ON Users (nif)
+WHERE nif IS NOT NULL;
 
 CREATE TABLE Notifications (
 	notificationId int IDENTITY(1,1) PRIMARY KEY,

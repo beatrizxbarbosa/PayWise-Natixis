@@ -8,17 +8,17 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterModule } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
-import { HeaderComponent } from '../shared/header/header.component';
-import { SidebarComponent } from '../shared/sidebar/sidebar.component';
-import { LanguageSwitcherComponent } from '../shared/language-switcher/language-switcher.component';
-import { TransactionService } from '../services/transaction.service';
-import { Transaction } from '../models/transaction';
+import { HeaderComponent } from '../../shared/header/header.component';
+import { SidebarComponent } from '../../shared/sidebar/sidebar.component';
+import { LanguageSwitcherComponent } from '../../shared/language-switcher/language-switcher.component';
+import { TransactionService } from '../../services/transaction.service';
+import { Transaction } from '../../models/transaction';
 import Chart from 'chart.js/auto';
 import ChartDataLabels from 'chartjs-plugin-datalabels';
 import { TranslateModule } from '@ngx-translate/core';
 import { TranslateService } from '@ngx-translate/core';
-import { UserService } from '../services/user.service';
-import { UserProfile } from '../models/userprofile';
+import { UserService } from '../../services/user.service';
+import { UserProfile } from '../../models/userprofile';
 
 @Component({
   selector: 'app-dashboard',

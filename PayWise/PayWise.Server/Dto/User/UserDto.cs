@@ -15,7 +15,7 @@ public class UserDto
     [Required]
     public DateOnly DateOfBirth { get; set; }
 
-    public string Nif { get; set; } = string.Empty;
+    public string? Nif { get; set; } = string.Empty;
 
     [Required, EmailAddress]
     public string Email { get; set; } = string.Empty;

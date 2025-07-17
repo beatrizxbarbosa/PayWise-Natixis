@@ -1,6 +1,6 @@
 <mat-card class="sidebar-card">
   <mat-nav-list>
-    <mat-list-item>
+    <mat-list-item routerLink="/dashboard" routerLinkActive="active">
       <mat-icon class="sidebar-icon">dashboard</mat-icon>
       <span class="sidebar-title">{{ 'SIDEBAR.DASHBOARD' | translate }}</span>
     </mat-list-item>
@@ -10,7 +10,7 @@
       <span class="sidebar-title">{{ 'SIDEBAR.WALLET' | translate }}</span>
     </mat-list-item>
 
-    <mat-list-item>
+    <mat-list-item routerLink="/transactions" routerLinkActive="active">
       <mat-icon class="sidebar-icon">receipt</mat-icon>
       <span class="sidebar-title">{{ 'SIDEBAR.TRANSACTIONS' | translate }}</span>
     </mat-list-item>
