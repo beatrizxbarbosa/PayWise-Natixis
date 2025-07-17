@@ -34,6 +34,9 @@ namespace PayWise.Server.Services
                 return null;
             }
 
+            if (string.IsNullOrWhiteSpace(request.Nif))
+        request.Nif = null;
+
             var user = new User();
             var hashedPassword = new PasswordHasher<User>()
                 .HashPassword(user, request.Password);
@@ -84,7 +87,6 @@ namespace PayWise.Server.Services
             );
 
             return new JwtSecurityTokenHandler().WriteToken(tokenDescriptor);
-
         }
     }
 }

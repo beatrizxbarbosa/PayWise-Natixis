@@ -28,5 +28,5 @@ public partial class User
     public string FirstName { get; set; } = null!;
     public string LastName { get; set; } = null!;
     public DateOnly DateOfBirth { get; set; }
-    public string Nif { get; set; } = null!;
+    public string? Nif { get; set; } = null!;
 }
