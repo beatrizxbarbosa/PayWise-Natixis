@@ -36,6 +36,10 @@
     "REGISTER": "S'inscrire"
   },
 
+  "HEADER": {
+    "LOGOUT": "Déconnexion"
+  },
+
   "DASHBOARD": {
     "ACCESS_DENIED": "Accès refusé",
     "ACCESS_DENIED_DESC": "Vous n'avez pas la permission de voir ce tableau de bord. Veuillez ",

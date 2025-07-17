@@ -36,6 +36,10 @@
     "REGISTER": "Register"
   },
 
+  "HEADER": {
+    "LOGOUT": "Logout"
+  },
+
   "DASHBOARD": {
     "ACCESS_DENIED": "Access Denied",
     "ACCESS_DENIED_DESC": "You do not have permission to view this dashboard. Please ",

@@ -11,7 +11,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { Router, RouterModule } from '@angular/router';
-import { AuthService } from '../../services/auth-service';
+import { AuthService } from '../../../services/auth-service';
 import { LoginRequestDto } from '../dto/login-request.dto';
 import { LanguageSwitcherComponent } from '../../../shared/language-switcher/language-switcher.component';
 import { TranslateModule } from '@ngx-translate/core';
@@ -48,6 +48,13 @@ export class LoginComponent {
     });
   }
 
+  ngOnInit(): void {
+    const token = this.authService.getToken();
+    if (token) {
+      this.router.navigate(['/dashboard']);
+    }
+  }
+
   togglePasswordVisibility() {
     this.hidePassword = !this.hidePassword;
   }
@@ -63,7 +70,6 @@ export class LoginComponent {
     this.authService.login(loginRequest).subscribe({
       next: (response) => {
         this.authService.saveToken(response.token);
-        alert('Login successful!');
         this.router.navigate(['/dashboard']);
       },
       error: (err) => alert('Login failed: ' + err.message),

@@ -7,7 +7,9 @@
         <section class="greeting-card">
           <div class="top-section">
             <div class="greeting-text">
-              <h1>{{ "DASHBOARD.GREETING.HELLO" | translate }}, USER</h1>
+              <h1>
+                {{ ("DASHBOARD.GREETING.HELLO" | translate) + (profile?.firstName ? `, ${profile?.firstName} !` : '') }}
+              </h1>
               <p>{{ "DASHBOARD.GREETING.WELCOME" | translate }}</p>
             </div>
             <div class="hide-balance" (click)="toggleVisibility()">
@@ -88,7 +90,6 @@
                 </td>
               </ng-container>
 
-              <!-- Transaction ID Column -->
               <ng-container matColumnDef="transactionId">
                 <th mat-header-cell *matHeaderCellDef>
                   {{ "DASHBOARD.TRANSACTION" | translate }}
@@ -98,7 +99,6 @@
                 </td>
               </ng-container>
 
-              <!-- Date Column -->
               <ng-container matColumnDef="transactionDate">
                 <th mat-header-cell *matHeaderCellDef>
                   {{ "DASHBOARD.DATE" | translate }}
@@ -108,7 +108,6 @@
                 </td>
               </ng-container>
 
-              <!-- Wallet ID Column -->
               <ng-container matColumnDef="walletId">
                 <th mat-header-cell *matHeaderCellDef>
                   {{ "DASHBOARD.WALLET" | translate }}
@@ -118,7 +117,6 @@
                 </td>
               </ng-container>
 
-              <!-- Amount Column -->
               <ng-container matColumnDef="amount">
                 <th mat-header-cell *matHeaderCellDef>
                   {{ "DASHBOARD.AMOUNT" | translate }}
@@ -135,7 +133,6 @@
                 </td>
               </ng-container>
 
-              <!-- Transaction Type Column -->
               <ng-container matColumnDef="transactionType">
                 <th mat-header-cell *matHeaderCellDef>
                   {{ "DASHBOARD.TYPE" | translate }}

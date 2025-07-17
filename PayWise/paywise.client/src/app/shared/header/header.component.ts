@@ -7,9 +7,11 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatToolbar, MatToolbarModule } from '@angular/material/toolbar';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { RouterModule } from '@angular/router';
+import { RouterModule, Router } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { LanguageSwitcherComponent } from '../language-switcher/language-switcher.component';
+import { MatMenuModule } from '@angular/material/menu';
+import { AuthService } from '../../services/auth-service';
 
 @Component({
   selector: 'app-header',
@@ -26,15 +28,16 @@ import { LanguageSwitcherComponent } from '../language-switcher/language-switche
     MatToolbar,
     MatToolbarModule,
     TranslateModule,
-    LanguageSwitcherComponent,
+    MatMenuModule,
   ],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
 })
 export class HeaderComponent {
+
   currentDateTime: string = '';
 
-  constructor() {
+  constructor(private router: Router, private authService: AuthService) { 
     this.updateDateTime();
     setInterval(() => this.updateDateTime(), 60000);
   }
@@ -56,5 +59,10 @@ export class HeaderComponent {
   searchQuery = '';
   onSearch() {
     console.log('Searching for:', this.searchQuery);
+  }
+
+  logout(): void {
+    this.authService.logout()
+    this.router.navigate(['/login']);
   }
 }

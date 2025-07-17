@@ -26,3 +26,15 @@ body {
   -webkit-filter: grayscale(1) invert(1);
   filter: grayscale(1) invert(1);
 }
+
+.mat-mdc-menu-panel {
+  background-color: #314f79 !important;
+
+  .mat-mdc-menu-item {
+    color: white !important;
+  }
+
+  .mat-icon {
+    color: white !important;
+  }
+}

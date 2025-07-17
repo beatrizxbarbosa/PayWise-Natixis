@@ -17,6 +17,8 @@ import Chart from 'chart.js/auto';
 import ChartDataLabels from 'chartjs-plugin-datalabels';
 import { TranslateModule } from '@ngx-translate/core';
 import { TranslateService } from '@ngx-translate/core';
+import { UserService } from '../services/user.service';
+import { UserProfile } from '../models/userprofile';
 
 @Component({
   selector: 'app-dashboard',
@@ -49,15 +51,30 @@ export class DashboardComponent implements OnInit, AfterViewInit {
   ];
   dataSource = new MatTableDataSource<Transaction>([]);
   selection = new SelectionModel<Transaction>(true, []);
+  profile?: UserProfile;
+
   isBalanceHidden = false;
 
   constructor(
     private transactionService: TransactionService,
+    private userService: UserService,
     private translate: TranslateService
   ) {}
 
   ngOnInit() {
+    this.fetchUser();
     this.fetchTransactions();
+  }
+
+  fetchUser() {
+    this.userService.getUserProfile().subscribe({
+      next: (data) => {
+        this.profile = data;
+      },
+      error: (err) => {
+        console.error('Error fetching user profile:', err);
+      },
+    });
   }
 
   fetchTransactions() {
