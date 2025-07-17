@@ -20,7 +20,7 @@ CREATE TABLE Users (
 	firstName varchar(100) NOT NULL,
 	lastName varchar(100) NOT NULL,
 	dateOfBirth date NOT NULL,
-	nif varchar(9) UNIQUE NOT NULL,
+	nif varchar(9) UNIQUE NULL,
     email varchar(150) UNIQUE NOT NULL,
     phone varchar(100) NULL, 
     passwordHash varchar(150) NOT NULL,

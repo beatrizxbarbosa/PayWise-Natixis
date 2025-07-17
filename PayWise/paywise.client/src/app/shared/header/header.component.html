@@ -1,0 +1,33 @@
+<mat-toolbar color="primary" class="navbar">
+  <div class="logo">
+    <img src="assets/img/LogoFullNoBack.png" alt="PayWise Logo" />
+  </div>
+
+  <div class="search-bar">
+    <mat-icon>search</mat-icon>
+    <input
+      type="text"
+      placeholder="Search"
+      [(ngModel)]="searchQuery"
+      (keyup.enter)="onSearch()"
+    />
+  </div>
+
+  <div class="datetime">{{ currentDateTime }}</div>
+  <div class="nav-icons">
+    <button mat-icon-button class="icon-circle">
+      <mat-icon>notifications</mat-icon>
+    </button>
+
+    <button mat-icon-button class="icon-circle avatar" [matMenuTriggerFor]="menu">
+      <img src="assets/img/avatar.svg" alt="User Avatar" />
+    </button>
+  </div>
+  
+  <mat-menu #menu="matMenu" panelClass="avatar-menu">
+    <button mat-menu-item (click)="logout()">
+      <mat-icon>logout</mat-icon>
+      <span>{{ 'HEADER.LOGOUT' | translate }}</span>
+    </button>
+  </mat-menu>
+</mat-toolbar>

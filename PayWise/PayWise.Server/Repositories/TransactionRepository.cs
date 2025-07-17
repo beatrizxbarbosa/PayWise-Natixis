@@ -17,8 +17,7 @@ public class TransactionRepository : ITransactionRepository
 
     public async Task<IEnumerable<Transaction>> GetAllAsync()
     {
-        return await _context.Transactions
-                             .ToListAsync();
+        return await _context.Transactions.ToListAsync();
     }
 
     public async Task<Transaction?> GetByIdAsync(int id)

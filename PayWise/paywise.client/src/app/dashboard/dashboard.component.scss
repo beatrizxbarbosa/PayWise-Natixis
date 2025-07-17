@@ -1,0 +1,339 @@
+.dashboard {
+  margin: 8px;
+
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: none;
+
+  .dashboard-content {
+    display: flex;
+    flex: 1;
+    app-sidebar {
+      width: 190px;
+      flex-shrink: 0;
+      padding: 1rem;
+    }
+
+    .main-content {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 2rem;
+      padding: 0.5rem 1rem 1rem 1rem;
+      flex: 1;
+
+      .greeting-card {
+        grid-column: 1 / 2;
+        grid-row: 1 / 2;
+      }
+
+      .expenses-card {
+        grid-column: 2 / 3;
+        grid-row: 1 / 2;
+      }
+
+      .transactions-card {
+        grid-column: 1 / 2;
+        grid-row: 2 / 3;
+        background-color: #314f79;
+        border-radius: 20px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+          0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        padding: 0;
+
+        align-self: end;
+        height: 250px;
+        box-sizing: border-box;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+
+        .transactions-toolbar {
+          background-color: transparent;
+          color: #cbd5e1;
+          height: auto;
+          padding: 1.5rem 2rem 0.5rem 2rem;
+          border-top-left-radius: 20px;
+          border-top-right-radius: 20px;
+
+          flex: 0 0 auto;
+
+          ::ng-deep h2.transactions-title {
+            margin: 0;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            font-weight: 500;
+            color: #cbd5e1 !important;
+          }
+        }
+
+        .table-container {
+          max-height: 300px;
+          overflow-y: auto;
+          padding: 0 2rem 1.5rem 2rem;
+
+          flex: 1 1 auto;
+
+          max-height: none;
+          table {
+            width: 100%;
+            background-color: transparent;
+            border-collapse: collapse;
+
+            ::ng-deep .mat-mdc-header-cell {
+              color: #cbd5e1 !important;
+              font-weight: bold;
+            }
+
+            ::ng-deep .mat-mdc-cell {
+              color: #cbd5e1;
+            }
+
+            .mat-header-cell {
+              color: #cbd5e1;
+              font-weight: bold;
+              padding: 1rem 0;
+              border-bottom: none;
+              text-align: left;
+            }
+
+            .mat-cell {
+              color: #cbd5e1;
+              font-weight: normal;
+              padding: 1rem 0;
+              border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+              text-align: left;
+
+              &:last-child {
+                border-bottom: none;
+              }
+            }
+
+            .amount-negative {
+              color: #ef4444;
+            }
+
+            .amount-positive {
+              color: #22c55e;
+            }
+
+            .mat-elevation-z0 {
+              box-shadow: none;
+            }
+          }
+        }
+      }
+
+      .bank-accounts-card {
+        grid-column: 2 / 3;
+        grid-row: 2 / 3;
+      }
+
+      @media (max-width: 1024px) {
+        grid-template-columns: 1fr;
+
+        .greeting-card,
+        .expenses-card,
+        .transactions-card,
+        .bank-accounts-card {
+          grid-column: 1 / -1;
+          grid-row: auto;
+        }
+      }
+
+      .expenses-card {
+        background-color: #314f79 !important;
+        border-radius: 20px;
+        padding: 2rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        h2.expenses-title {
+          font-size: 0.9rem;
+          opacity: 0.7;
+          font-weight: 500;
+          color: #cbd5e1 !important;
+          margin-bottom: 1rem;
+          margin: 0 0 1rem 0;
+        }
+
+        .chart-container {
+          position: relative;
+          width: 100%;
+          max-width: 250px;
+          max-height: 250px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+      }
+
+      .bank-accounts-card {
+        background-color: #314f79 !important;
+        border-radius: 20px;
+        padding: 2rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 250px;
+        box-sizing: border-box;
+        align-self: end;
+
+        h2 {
+          text-align: center;
+          font-size: 1.2rem;
+          color: #cbd5e1;
+          margin-bottom: 1rem;
+        }
+
+        ul {
+          list-style: none;
+          padding: 0;
+          margin: 0;
+          width: 100%;
+        }
+
+        li {
+          display: flex;
+          align-items: center;
+          margin-bottom: 1rem;
+          color: #cbd5e1;
+          font-size: 1.1rem;
+        }
+
+        .bank-icon {
+          font-size: 2rem;
+          margin-right: 1rem;
+          line-height: 1;
+        }
+
+        .bank-name {
+          flex-grow: 1;
+        }
+      }
+    }
+  }
+
+  .greeting-card {
+    background: linear-gradient(180deg, #314f79, #9e9eda);
+    border-radius: 20px;
+    padding: 2rem;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+      0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+    .top-section {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1.5rem;
+    }
+
+    .greeting-text {
+      h1 {
+        margin: 0;
+        font-size: 3.0rem;
+        color: #ffffff;
+        font-weight: 700;
+      }
+
+      p {
+        margin: 0 0 0 0;
+        color: #cbd5e1;
+        font-size: 1.3rem;
+        padding-left: 90px
+      }
+    }
+
+    .hide-balance {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      mat-icon {
+        font-size: 1.2rem;
+        color: #cbd5e1;
+      }
+    }
+
+    .bottom-section {
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .balance-card,
+    .goal-card {
+      background: #cbd5e1;
+      border-radius: 15px;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex: 1;
+      min-width: 200px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+        0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    }
+
+    .balance-card .icon,
+    .goal-card .icon {
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      mat-icon {
+        color: #1e293b;
+        font-size: 32px;
+      }
+    }
+
+    .balance-card .balance-info,
+    .goal-card .goal-info {
+      p {
+        margin: 0;
+        font-size: 0.9rem;
+        color: #1e293b;
+        font-weight: 500;
+      }
+
+      h2 {
+        margin: 0;
+        font-size: 1.8rem;
+        color: #314f79;
+        font-weight: 700;
+      }
+    }
+  }
+
+  .card {
+    background-color: #fff;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+      0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  }
+
+  .balance- {
+    transition: filter 0.3s ease, opacity 0.3s ease;
+  }
+
+  .balance-blurred {
+    filter: blur(6px);
+    opacity: 0.7;
+    pointer-events: none;
+    user-select: none;
+  }
+}

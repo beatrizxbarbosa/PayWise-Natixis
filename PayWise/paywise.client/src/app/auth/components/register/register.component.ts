@@ -194,5 +194,4 @@ export class RegisterComponent {
   switchLanguage(lang: string) {
     this.translate.use(lang);
   }
-  
 }
