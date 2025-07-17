@@ -3,15 +3,13 @@ using PayWise.Server.Dtos.Bank;
 using PayWise.Server.Dtos.UserBank;
 using PayWise.Server.Interfaces;
 using PayWise.Server.Models;
-
 namespace PayWise.Server.Services;
 
 public class UserBankService : IUserBankService
 {
     private readonly IUserBankRepository _userBankRepository;
 
-    public UserBankService(IUserBankRepository userBankRepository)
-    {
+    public UserBankService(IUserBankRepository userBankRepository) {
         _userBankRepository = userBankRepository;
     }
 
@@ -30,8 +28,7 @@ public class UserBankService : IUserBankService
     public async Task<UserBank?> LinkBankAccountAsync(int userId, CreateUserBankDto userBankDto)
     {
         var existingLink = await _userBankRepository.GetLinkAsync(userId, userBankDto.BankId);
-        if (existingLink != null)
-        {
+        if (existingLink != null) {
             return null;
         }
 
@@ -51,11 +48,11 @@ public class UserBankService : IUserBankService
     public async Task<bool> SetMainBankAccountAsync(int userId, int bankId)
     {
         var newMainAccount = await _userBankRepository.GetLinkAsync(userId, bankId);
-        if (newMainAccount == null) return false;
+        if (newMainAccount == null)
+            return false;
 
         var currentMainAccount = await _userBankRepository.GetMainBankAccountAsync(userId);
-        if (currentMainAccount != null)
-        {
+        if (currentMainAccount != null) {
             currentMainAccount.IsMainAccount = false;
         }
 
@@ -66,8 +63,8 @@ public class UserBankService : IUserBankService
     public async Task<bool> UnlinkBankAccountAsync(int userId, int bankId)
     {
         var linkToDelete = await _userBankRepository.GetLinkAsync(userId, bankId);
-        if (linkToDelete == null) return false;
-
+        if (linkToDelete == null)
+            return false;
         _userBankRepository.Unlink(linkToDelete);
         return await _userBankRepository.SaveChangesAsync();
     }

@@ -4,7 +4,6 @@ using PayWise.Server.Interfaces;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Identity;
 
-
 public class UserService : IUserService
 {
     private readonly IUserRepository _userRepository;
@@ -25,7 +24,8 @@ public class UserService : IUserService
     public async Task<UserProfileDto?> GetUserProfileAsync()
     {
         var user = await _userRepository.GetByIdAsync(GetCurrentUserId());
-        if (user == null) return null;
+        if (user == null)
+            return null;
 
         return new UserProfileDto
         {
@@ -43,13 +43,12 @@ public class UserService : IUserService
     public async Task<bool> UpdateUserProfileAsync(UpdateUserDto dto)
     {
         var user = await _userRepository.GetByIdAsync(GetCurrentUserId());
-        if (user == null) return false;
+        if (user == null)
+            return false;
 
         user.Email = dto.Email;
         user.UserName = dto.UserName;
         user.Phone = dto.Phone;
-
-
         _userRepository.Update(user);
         return await _userRepository.SaveChangesAsync();
     }
@@ -57,7 +56,8 @@ public class UserService : IUserService
     public async Task<bool> SetUserStatusAsync(UserStatusUpdateDto dto)
     {
         var user = await _userRepository.GetByIdAsync(GetCurrentUserId());
-        if (user == null) return false;
+        if (user == null)
+            return false;
 
         user.UserStatus = dto.UserStatus;
 
@@ -69,16 +69,16 @@ public class UserService : IUserService
     {
         var userId = GetCurrentUserId();
         var user = await _userRepository.GetByIdAsync(userId);
-        if (user == null) return false;
+        if (user == null)
+            return false;
 
         var passwordHasher = new PasswordHasher<User>();
-
         var verifyResult = passwordHasher.VerifyHashedPassword(user, user.PasswordHash, dto.CurrentPassword);
+
         if (verifyResult == PasswordVerificationResult.Failed)
             return false;
 
         user.PasswordHash = passwordHasher.HashPassword(user, dto.NewPassword);
-
         _userRepository.Update(user);
         return await _userRepository.SaveChangesAsync();
     }

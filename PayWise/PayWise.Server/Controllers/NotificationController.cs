@@ -21,14 +21,12 @@ namespace PayWise.Server.Controllers
             _context = context;
         }
 
-        // GET: api/Notification
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Notification>>> GetNotifications()
         {
             return await _context.Notifications.ToListAsync();
         }
 
-        // GET: api/Notification/5
         [HttpGet("{id}")]
         public async Task<ActionResult<Notification>> GetNotification(int id)
         {
@@ -42,8 +40,6 @@ namespace PayWise.Server.Controllers
             return notification;
         }
 
-        // PUT: api/Notification/5
-        // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPut("{id}")]
         public async Task<IActionResult> PutNotification(int id, Notification notification)
         {
@@ -73,8 +69,6 @@ namespace PayWise.Server.Controllers
             return NoContent();
         }
 
-        // POST: api/Notification
-        // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPost]
         public async Task<ActionResult<Notification>> PostNotification(Notification notification)
         {
@@ -84,7 +78,6 @@ namespace PayWise.Server.Controllers
             return CreatedAtAction("GetNotification", new { id = notification.NotificationId }, notification);
         }
 
-        // DELETE: api/Notification/5
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteNotification(int id)
         {

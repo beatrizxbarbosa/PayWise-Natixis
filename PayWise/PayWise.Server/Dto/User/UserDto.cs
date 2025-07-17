@@ -15,7 +15,6 @@ public class UserDto
     [Required]
     public DateOnly DateOfBirth { get; set; }
 
-   // [StringLength(9, MinimumLength = 9, ErrorMessage = "O NIF deve ter 9 caracteres.")]
     public string Nif { get; set; } = string.Empty;
 
     [Required, EmailAddress]

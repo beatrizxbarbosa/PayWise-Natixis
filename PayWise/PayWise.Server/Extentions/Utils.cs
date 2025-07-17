@@ -10,8 +10,6 @@ public static class Utils
     {
         Console.WriteLine("A tentar testar a conexão com a base de dados...");
 
-        // Cria um "escopo" para obter os serviços. É a forma correta de fazer
-        // isso após a aplicação ser construída.
         using (var scope = app.Services.CreateScope())
         {
             var services = scope.ServiceProvider;

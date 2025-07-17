@@ -30,12 +30,10 @@ public static class DependencyInjectionExtensions
         services.AddScoped<IUserBankService, UserBankService>();
         services.AddScoped<IAuthService, AuthService>();
         services.AddScoped<IFraudDetectionService, FraudDetectionService>();
-
         services.AddHttpContextAccessor();
         return services;
     }
 
-    // Método para configurar o DbContext
     public static IServiceCollection AddDatabase(this IServiceCollection services, IConfiguration configuration)
     {
         var connectionString = configuration.GetConnectionString("DefaultConnection");
@@ -44,7 +42,6 @@ public static class DependencyInjectionExtensions
         return services;
     }
 
-    // Método para configurar a autenticação JWT
     public static IServiceCollection AddJwtAuthentication(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
@@ -65,7 +62,6 @@ public static class DependencyInjectionExtensions
         return services;
     }
 
-    // Método para configurar o Swagger
     public static IServiceCollection AddSwaggerConfiguration(this IServiceCollection services)
     {
         services.AddEndpointsApiExplorer();
@@ -74,7 +70,7 @@ public static class DependencyInjectionExtensions
             options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
             {
                 In = ParameterLocation.Header,
-                Description = "Por favor, insira 'Bearer ' seguido do seu token no campo abaixo.",
+                Description = "Please, write 'Bearer' followed by your token ",
                 Name = "Authorization",
                 Type = SecuritySchemeType.ApiKey,
                 Scheme = "Bearer"

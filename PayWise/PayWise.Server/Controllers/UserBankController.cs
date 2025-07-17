@@ -10,7 +10,7 @@ namespace PayWise.Server.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
-[Authorize] // Protege todos os endpoints, exigindo autenticação
+[Authorize]
 public class UserBankController : ControllerBase
 {
     private readonly IUserBankService _userBankService;
@@ -20,7 +20,6 @@ public class UserBankController : ControllerBase
         _userBankService = userBankService;
     }
 
-    // GET: api/UserBank/my-accounts
     [HttpGet("my-accounts")]
     public async Task<IActionResult> GetUserBankAccounts()
     {
@@ -31,7 +30,6 @@ public class UserBankController : ControllerBase
         return Ok(bankAccounts);
     }
 
-    // POST: api/UserBank/link
     [HttpPost("link")]
     public async Task<IActionResult> LinkBankAccount([FromBody] CreateUserBankDto userBankDto)
     {
@@ -46,7 +44,6 @@ public class UserBankController : ControllerBase
         return Ok("Bank account linked successfully.");
     }
     
-    // PUT: api/UserBank/set-main/{bankId}
     [HttpPut("set-main/{bankId}")]
     public async Task<IActionResult> SetMainBankAccount(int bankId)
     {
@@ -61,7 +58,6 @@ public class UserBankController : ControllerBase
         return NoContent();
     }
 
-    // DELETE: api/UserBank/unlink/{bankId}
     [HttpDelete("unlink/{bankId}")]
     public async Task<IActionResult> UnlinkBankAccount(int bankId)
     {

@@ -17,16 +17,13 @@ public class TransactionRepository : ITransactionRepository
 
     public async Task<IEnumerable<Transaction>> GetAllAsync()
     {
-        // Usar Include para carregar os dados relacionados
         return await _context.Transactions
                              .ToListAsync();
     }
 
     public async Task<Transaction?> GetByIdAsync(int id)
     {
-        // Usar Include para carregar os dados relacionados
         return await _context.Transactions
-                             //.Include(t => t.TransactionType)
                              .FirstOrDefaultAsync(t => t.TransactionId == id);
     }
 

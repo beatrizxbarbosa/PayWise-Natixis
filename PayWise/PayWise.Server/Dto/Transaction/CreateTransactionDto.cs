@@ -1,4 +1,3 @@
-// Em /Dtos/Transaction/CreateTransactionDto.cs
 using System.ComponentModel.DataAnnotations;
 using PayWise.Server.Models;
 
