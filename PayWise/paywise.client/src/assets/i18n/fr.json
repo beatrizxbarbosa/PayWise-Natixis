@@ -70,5 +70,16 @@
     "PROFILE": "Profil",
     "INBOX": "Boîte",
     "SETTINGS": "Paramètres"
+  },
+  "WALLET": {
+    "BALANCE": "Solde",
+    "DETAILS": "Détails du portefeuille",
+    "NUMBER": "NUMÉRO",
+    "NAME": "NOM",
+    "BALANCE_M": "SOLDE",
+    "STATUS": "STATUT",
+    "ACTIVE": "ACTIF",
+    "LIMIT": "Limite du portefeuille",
+    "USED_FROM": "Utilisé à partir de"
   }
 }

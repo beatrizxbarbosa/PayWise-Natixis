@@ -1,6 +1,4 @@
-// Em /Services/TransactionService.cs
 using PayWise.Server.Dtos.Transaction;
-using PayWise.Server.Repositories;
 using PayWise.Server.Interfaces;
 using PayWise.Server.Models;
 
@@ -21,7 +19,6 @@ public class TransactionService : ITransactionService
     public async Task<IEnumerable<TransactionDto>> GetAllTransactionsAsync()
     {
         var transactions = await _transactionRepository.GetAllAsync();
-        // Mapear a entidade para DTO
         return transactions.Select(t => new TransactionDto
         {
             TransactionId = t.TransactionId,
@@ -38,7 +35,6 @@ public class TransactionService : ITransactionService
         var transaction = await _transactionRepository.GetByIdAsync(id);
         if (transaction == null) return null;
 
-        // Mapear a entidade para DTO
         return new TransactionDto
         {
             TransactionId = transaction.TransactionId,
@@ -50,7 +46,6 @@ public class TransactionService : ITransactionService
         };
     }
 
-    // Se desejar, pode criar uma exceção customizada para maior clareza
     public class InsufficientFundsException : Exception
     {
         public InsufficientFundsException(string message) : base(message) { }
@@ -58,21 +53,23 @@ public class TransactionService : ITransactionService
 
     public async Task<TransactionDto?> CreateTransactionAsync(CreateTransactionDto createDto)
     {
-        if (createDto.WalletId == null) {
+        if (createDto.WalletId == null)
+        {
             throw new ArgumentNullException(nameof(createDto.WalletId), "Wallet ID cannot be null.");
         }
 
         var wallet = await _walletRepository.GetByIdAsync(createDto.WalletId.Value);
-        if (wallet == null) {
+        if (wallet == null)
+        {
             return null;
         }
 
 
-        if (wallet.Balance < createDto.Amount) {
+        if (wallet.Balance < createDto.Amount)
+        {
             throw new InvalidOperationException("Insufficient balance to complete the transaction.");
         }
 
-        // --- Operation Starts here ---
         wallet.Balance -= createDto.Amount;
         _walletRepository.Update(wallet);
 
@@ -86,7 +83,6 @@ public class TransactionService : ITransactionService
         };
         await _transactionRepository.AddAsync(transaction);
         await _transactionRepository.SaveChangesAsync();
-        // --- Operation End ---
 
         return new TransactionDto
         {
@@ -102,7 +98,7 @@ public class TransactionService : ITransactionService
     public async Task<bool> UpdateTransactionAsync(int id, UpdateTransactionDto updateDto)
     {
         var transaction = await _transactionRepository.GetByIdAsync(id);
-        if (transaction == null) 
+        if (transaction == null)
             return false;
 
         transaction.TransactionDate = updateDto.TransactionDate;
@@ -119,5 +115,20 @@ public class TransactionService : ITransactionService
             return false;
         _transactionRepository.Delete(transaction);
         return await _transactionRepository.SaveChangesAsync();
+    }
+
+    public async Task<IEnumerable<TransactionDto>> GetTransactionsByUserIdAsync(int userId)
+    {
+        var transactions = await _transactionRepository.GetByUserIdAsync(userId);
+
+        return transactions.Select(t => new TransactionDto
+        {
+            TransactionId = t.TransactionId,
+            Amount = t.Amount,
+            TransactionDate = t.TransactionDate,
+            PaymentDate = t.PaymentDate,
+            WalletId = t.WalletId,
+            TransactionType = t.TransactionType
+        });
     }
 }

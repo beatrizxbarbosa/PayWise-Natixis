@@ -3,6 +3,8 @@ import { RegisterComponent } from './auth/components/register/register.component
 import { LoginComponent } from './auth/components/login/login.component';
 import { DashboardComponent } from './pages/dashboard/dashboard.component';
 import { TransactionsComponent } from './pages/transactions/transactions.component';
+import { WalletComponent } from './pages/wallet/wallet.component';
+import { PaymentsComponent } from './pages/payments/payments.component';
 
 export const routes: Routes = [
   { path: '', redirectTo: '/register', pathMatch: 'full' },
@@ -10,4 +12,6 @@ export const routes: Routes = [
   {path: 'login', component: LoginComponent},
   {path: 'dashboard', component: DashboardComponent},
   {path: 'transactions', component: TransactionsComponent},
+  {path: 'wallet', component: WalletComponent},
+  {path: 'payments', component: PaymentsComponent},
 ];

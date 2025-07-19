@@ -1,6 +1,4 @@
-using System;
-using System.Collections.Generic;
-using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PayWise.Server.Dtos.Transaction;
 using PayWise.Server.Interfaces;
@@ -26,6 +24,17 @@ namespace PayWise.Server.Controllers
         public async Task<ActionResult<IEnumerable<TransactionDto>>> GetTransactions()
         {
             var transactions = await _transactionService.GetAllTransactionsAsync();
+            return Ok(transactions);
+        }
+
+        [Authorize]
+        [HttpGet("my")]
+        public async Task<ActionResult<IEnumerable<TransactionDto>>> GetMyTransactions()
+        {
+            var userId = int.Parse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)!.Value);
+
+            var transactions = await _transactionService.GetTransactionsByUserIdAsync(userId);
+
             return Ok(transactions);
         }
 
@@ -61,7 +70,6 @@ namespace PayWise.Server.Controllers
             }
             catch (InvalidOperationException ex)
             {
-                // Retorna um erro 400 com a mensagem da exceção
                 return BadRequest(ex.Message);
             }
         }

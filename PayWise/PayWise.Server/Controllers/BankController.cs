@@ -1,12 +1,7 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using PayWise.Server.Models;
-using PayWise.Server.Interfaces;
+using PayWise.Server.Dtos.UserBank;
 
 namespace PayWise.Server.Controllers
 {
@@ -19,6 +14,27 @@ namespace PayWise.Server.Controllers
         public BankController(PayWiseContext context)
         {
             _context = context;
+        }
+
+        [HttpGet("user/{userId}/details")]
+        public async Task<ActionResult<IEnumerable<UserBankDetailsDto>>> GetUserBankDetails(int userId)
+        {
+            var userBankDetails = await _context.UserBanks
+                                                .Where(ub => ub.UserId == userId)
+                                                .Include(ub => ub.Bank)
+                                                .Select(ub => new UserBankDetailsDto
+                                                {
+                                                    BankId = ub.BankId,
+                                                    BankName = ub.Bank.BankName,
+                                                    IsMainAccount = ub.IsMainAccount ?? false 
+                                                })
+                                                .ToListAsync();
+
+            if (!userBankDetails.Any())
+            {
+                return Ok(new List<UserBankDetailsDto>());
+            }
+            return Ok(userBankDetails);
         }
 
         [HttpGet]
