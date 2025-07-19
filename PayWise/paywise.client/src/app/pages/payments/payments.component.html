@@ -7,25 +7,33 @@
         <mat-stepper #stepper [linear]="true" class="payment-stepper">
           <mat-step [stepControl]="firstFormGroup">
             <form [formGroup]="firstFormGroup">
-              <ng-template matStepLabel>Transfer Details</ng-template>
+              <ng-template matStepLabel>{{
+                "PAYMENTS.TRANSFER_DETAILS" | translate
+              }}</ng-template>
               <mat-form-field appearance="fill" class="full-width">
-                <mat-label>Your Wallet ID</mat-label>
+                <mat-label>{{
+                  "PAYMENTS.YOUR_WALLET_ID" | translate
+                }}</mat-label>
                 <input matInput [value]="myWalletId" disabled />
               </mat-form-field>
               <div class="transfer-type-selection">
-                <mat-label class="type-label">Type of Transfer</mat-label>
+                <mat-label class="type-label">{{
+                  "PAYMENTS.TYPE_OF_TRANSFER" | translate
+                }}</mat-label>
                 <mat-radio-group
                   aria-label="Select transfer type"
                   formControlName="transferType"
                   class="radio-group"
                 >
-                  <mat-radio-button value="another_wallet"
-                    >To Another Wallet</mat-radio-button
-                  >
-                  <mat-radio-button value="bill_payment"
-                    >Bill Payment</mat-radio-button
-                  >
-                  <mat-radio-button value="other">Other</mat-radio-button>
+                  <mat-radio-button value="another_wallet">{{
+                    "PAYMENTS.ANOTHER_WALLET" | translate
+                  }}</mat-radio-button>
+                  <mat-radio-button value="bill_payment">{{
+                    "PAYMENTS.BILL_PAYMENT" | translate
+                  }}</mat-radio-button>
+                  <mat-radio-button value="refund">{{
+                    "PAYMENTS.REFUND" | translate
+                  }}</mat-radio-button>
                 </mat-radio-group>
                 <div
                   *ngIf="
@@ -34,7 +42,7 @@
                   "
                   class="validation-error"
                 >
-                  Transfer type is required.
+                  {{ "PAYMENTS.TYPE_REQUIRED" | translate }}
                 </div>
               </div>
               <div class="stepper-actions">
@@ -44,20 +52,26 @@
                   matStepperNext
                   [disabled]="firstFormGroup.invalid"
                 >
-                  Next
+                  {{ "PAYMENTS.NEXT" | translate }}
                 </button>
               </div>
             </form>
           </mat-step>
           <mat-step [stepControl]="secondFormGroup">
             <form [formGroup]="secondFormGroup">
-              <ng-template matStepLabel>Recipient & Amount</ng-template>
+              <ng-template matStepLabel>{{
+                "PAYMENTS.RECIPIENT_AMOUNT" | translate
+              }}</ng-template>
 
               <mat-form-field appearance="fill" class="full-width">
-                <mat-label>Recipient's Wallet ID</mat-label>
+                <mat-label>{{
+                  "PAYMENTS.RECIPIENT_WALLETID" | translate
+                }}</mat-label>
                 <input
                   matInput
-                  placeholder="Enter recipient's Wallet ID"
+                  [placeholder]="
+                    'PAYMENTS.ENTER_RECIPIENT_WALLETID' | translate
+                  "
                   formControlName="walletId"
                   required
                 />
@@ -68,15 +82,15 @@
                   "
                   class="validation-error"
                 >
-                  Recipient's Wallet ID is required.
+                  {{ "PAYMENTS.RECIPIENT_WALLETID_REQ" | translate }}
                 </div>
               </mat-form-field>
 
               <mat-form-field appearance="fill" class="full-width">
-                <mat-label>Amount</mat-label>
+                <mat-label>{{ "PAYMENTS.AMOUNT" | translate }}</mat-label>
                 <input
                   matInput
-                  placeholder="Enter amount in €"
+                  [placeholder]="'PAYMENTS.AMOUNT_EUR' | translate"
                   formControlName="amount"
                   type="number"
                   min="0.01"
@@ -90,44 +104,52 @@
                   "
                   class="validation-error"
                 >
-                  Amount is required and must be a positive number.
+                  {{ "PAYMENTS.AMOUNT_VALID" | translate }}
                 </div>
               </mat-form-field>
 
               <mat-form-field appearance="fill" class="full-width">
-                <mat-label>Message (Optional)</mat-label>
+                <mat-label>{{ "PAYMENTS.MESSAGE" | translate }}</mat-label>
                 <textarea
                   matInput
-                  placeholder="Add a message for the recipient"
+                  [placeholder]="'PAYMENTS.ADD_MESSAGE' | translate"
                   formControlName="message"
                   rows="3"
                 ></textarea>
               </mat-form-field>
 
               <div class="stepper-actions">
-                <button mat-button matStepperPrevious>Back</button>
+                <button mat-button matStepperPrevious>
+                  {{ "PAYMENTS.BACK" | translate }}
+                </button>
                 <button
                   mat-raised-button
                   color="primary"
                   matStepperNext
                   [disabled]="secondFormGroup.invalid"
                 >
-                  Next
+                  {{ "PAYMENTS.NEXT" | translate }}
                 </button>
               </div>
             </form>
           </mat-step>
           <mat-step>
-            <ng-template matStepLabel>Done</ng-template>
+            <ng-template matStepLabel>{{
+              "PAYMENTS.DONE" | translate
+            }}</ng-template>
             <div class="summary-section">
-              <h3>Transfer Summary</h3>
+              <h3>{{ "PAYMENTS.TRANSFER_SUMMARY" | translate }}</h3>
               <mat-form-field appearance="fill" class="full-width">
-                <mat-label>Your Wallet ID</mat-label>
+                <mat-label>{{
+                  "PAYMENTS.YOUR_WALLET_ID" | translate
+                }}</mat-label>
                 <input matInput [value]="myWalletId" disabled />
               </mat-form-field>
 
               <mat-form-field appearance="fill" class="full-width">
-                <mat-label>Transfer Type</mat-label>
+                <mat-label>{{
+                  "PAYMENTS.TYPE_OF_TRANSFER" | translate
+                }}</mat-label>
                 <input
                   matInput
                   [value]="
@@ -138,7 +160,9 @@
               </mat-form-field>
 
               <mat-form-field appearance="fill" class="full-width">
-                <mat-label>Recipient's Wallet ID</mat-label>
+                <mat-label>{{
+                  "PAYMENTS.RECIPIENT_WALLETID" | translate
+                }}</mat-label>
                 <input
                   matInput
                   [value]="secondFormGroup.get('walletId')?.value"
@@ -147,7 +171,7 @@
               </mat-form-field>
 
               <mat-form-field appearance="fill" class="full-width">
-                <mat-label>Amount</mat-label>
+                <mat-label>{{ "PAYMENTS.AMOUNT" | translate }}</mat-label>
                 <input
                   matInput
                   [value]="
@@ -163,7 +187,7 @@
                 class="full-width"
                 *ngIf="secondFormGroup.get('message')?.value"
               >
-                <mat-label>Message</mat-label>
+                <mat-label>{{ "PAYMENTS.MESSAGE" | translate }}</mat-label>
                 <textarea
                   matInput
                   [value]="secondFormGroup.get('message')?.value"
@@ -174,14 +198,20 @@
             </div>
 
             <div class="stepper-actions">
-              <button mat-button matStepperPrevious>Back</button>
+              <button mat-button matStepperPrevious>
+                {{ "PAYMENTS.BACK" | translate }}
+              </button>
               <button
                 mat-raised-button
                 color="primary"
-                (click)="sendTransfer()"
+                (click)="openConfirmationDialog()"
                 [disabled]="sendingTransfer"
               >
-                {{ sendingTransfer ? "Sending..." : "Send Transfer" }}
+                {{
+                  sendingTransfer
+                    ? ("PAYMENTS.SENDING" | translate)
+                    : ("PAYMENTS.SEND_TRANSFER" | translate)
+                }}
               </button>
             </div>
           </mat-step>

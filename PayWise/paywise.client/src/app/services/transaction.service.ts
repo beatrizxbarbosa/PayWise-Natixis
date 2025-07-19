@@ -4,8 +4,22 @@ import { Observable } from 'rxjs';
 import { Transaction } from '../models/transaction';
 
 export interface TransferPayload {
-  recipient: string;
-  walletId: string;
+  transactionType: 2;
+  recipientWalletId: string;
+  amount: number;
+  message?: string;
+}
+
+export interface PaymentPayload {
+  transactionType: 3;
+  recipientWalletId: string;
+  amount: number;
+  message?: string;
+}
+
+export interface RefundPayload {
+  transactionType: 4;
+  recipientWalletId: string;
   amount: number;
   message?: string;
 }
@@ -22,7 +36,9 @@ export class TransactionService {
     return this.http.get<Transaction[]>(this.apiUrl + '/my');
   }
 
-  sendTransfer(payload: TransferPayload): Observable<any> {
+  sendTransaction(
+    payload: TransferPayload | PaymentPayload | RefundPayload
+  ): Observable<any> {
     return this.http.post(this.apiUrl, payload);
   }
 }

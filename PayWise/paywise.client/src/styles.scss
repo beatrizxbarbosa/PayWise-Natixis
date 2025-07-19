@@ -38,3 +38,34 @@ body {
     color: white !important;
   }
 }
+
+mat-radio-button label {
+  color: #cbd5e1 !important;
+  font-size: large;
+}
+
+$myMatRadioRippleColor: #cbd5e1;
+
+.mat-mdc-radio-button.mat-mdc-radio-checked .mat-ripple-element {
+  background-color: $myMatRadioRippleColor !important;
+}
+
+.mat-mdc-radio-button.mat-mdc-radio-checked .mdc-radio__background::before {
+  background-color: $myMatRadioRippleColor !important;
+}
+
+.mat-mdc-radio-button
+  .mdc-radio
+  .mdc-radio__native-control:enabled:checked
+  + .mdc-radio__background
+  .mdc-radio__outer-circle {
+  border-color: $myMatRadioRippleColor !important;
+}
+
+.mat-mdc-radio-button
+  .mdc-radio
+  .mdc-radio__native-control:enabled
+  + .mdc-radio__background
+  .mdc-radio__inner-circle {
+  border-color: $myMatRadioRippleColor !important;
+}

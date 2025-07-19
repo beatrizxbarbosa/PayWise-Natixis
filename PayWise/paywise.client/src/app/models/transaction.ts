@@ -1,9 +1,8 @@
 export interface Transaction {
-    transactionId: number;
-    transactionDate: string;
-    paymentDate: string;
-    amount: number;
-    walletId?: number;
-    transactionType: string;
-  }
-  
+  transactionId: number;
+  transactionDate: string;
+  amount: number;
+  SenderWalletId?: number;
+  recipientWalletId?: number;
+  transactionType: string;
+}

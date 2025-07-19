@@ -112,60 +112,6 @@ body {
   margin-bottom: 1.5rem;
 }
 
-.mat-form-field-appearance-fill .mat-form-field-flex {
-  background-color: rgba(255, 255, 255, 0.15) !important;
-  border-radius: 10px !important;
-  padding: 0.9rem 1.2rem 0 !important;
-}
-
-.mat-form-field-appearance-fill .mat-form-field-infix {
-  padding: 0.8em 0 0.8em 0 !important;
-  border-top: none !important;
-}
-
-.mat-form-field-label {
-  color: #cbd5e1 !important;
-  font-size: 0.9rem !important;
-  opacity: 0.9 !important;
-  font-weight: 500 !important;
-}
-
-.mat-form-field-underline {
-  display: none !important;
-}
-
-.mat-form-field-wrapper {
-  padding-bottom: 0 !important;
-}
-
-.mat-input-element {
-  color: white !important;
-  caret-color: white !important;
-}
-
-.mat-form-field-appearance-fill
-  .mat-form-field-label:not(.mat-form-field-empty) {
-  transform: translateY(-0.7em) scale(0.75) !important;
-}
-
-.mat-form-field-appearance-fill.mat-focused .mat-form-field-label {
-  color: #63b3ed !important;
-}
-
-.mat-form-field-appearance-fill.mat-focused .mat-form-field-flex {
-  border: 1px solid #63b3ed !important;
-  box-shadow: 0 0 0 3px rgba(99, 179, 237, 0.5) !important;
-}
-
-.mat-form-field-appearance-fill.mat-form-field-disabled .mat-form-field-flex {
-  background-color: rgba(255, 255, 255, 0.1) !important;
-  border: 1px solid rgba(255, 255, 255, 0.2) !important;
-}
-
-.mat-form-field-appearance-fill.mat-form-field-disabled .mat-input-element {
-  color: rgba(255, 255, 255, 0.7) !important;
-}
-
 .transfer-type-selection {
   margin-bottom: 2rem;
   .type-label {

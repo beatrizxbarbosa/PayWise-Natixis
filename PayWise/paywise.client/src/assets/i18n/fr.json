@@ -55,6 +55,8 @@
     "LATEST_TRANSACTIONS": "Dernières transactions",
     "TRANSACTION": "Transaction",
     "DATE": "Date",
+    "FROM": "Source",
+    "TO": "Destinataire",
     "WALLET": "Portefeuille",
     "AMOUNT": "Montant",
     "TYPE": "Type",
@@ -81,5 +83,29 @@
     "ACTIVE": "ACTIF",
     "LIMIT": "Limite du portefeuille",
     "USED_FROM": "Utilisé à partir de"
+  },
+  "PAYMENTS": {
+    "TRANSFER_DETAILS": "Détails du transfert",
+    "YOUR_WALLET_ID": "ID de votre portefeuille",
+    "TYPE_OF_TRANSFER": "Type de transfert",
+    "ANOTHER_WALLET": "Vers un autre portefeuille",
+    "BILL_PAYMENT": "Paiement de facture",
+    "REFUND": "Remboursement",
+    "TYPE_REQUIRED": "Le type de transfert est obligatoire",
+    "NEXT": "Suivant",
+    "RECIPIENT_AMOUNT": "Destinataire et montant",
+    "RECIPIENT_WALLETID": "ID du portefeuille du destinataire",
+    "ENTER_RECIPIENT_WALLETID": "Entrez l'ID du portefeuille du destinataire",
+    "RECIPIENT_WALLETID_REQ": "L'ID du portefeuille du destinataire est obligatoire",
+    "AMOUNT": "Montant",
+    "AMOUNT_EUR": "Entrez le montant en €",
+    "AMOUNT_VALID": "Le montant est obligatoire et doit être un nombre positif",
+    "MESSAGE": "Message (facultatif)",
+    "ADD_MESSAGE": "Ajoutez un message pour le destinataire",
+    "BACK": "Retour",
+    "DONE": "Terminé",
+    "TRANSFER_SUMMARY": "Résumé du transfert",
+    "SENDING": "Envoi...",
+    "SEND_TRANSFER": "Envoyer le transfert"
   }
 }

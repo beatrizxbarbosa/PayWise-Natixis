@@ -5,6 +5,14 @@ DELETE FROM Notifications
 DELETE FROM Users
 DELETE FROM Bank
 
+-- System wallet (for Deposits, Payments, and Refunds)
+SET IDENTITY_INSERT Wallet ON;
+
+INSERT INTO Wallet (walletId, userId, balance) 
+VALUES (-1, NULL, 0);
+
+SET IDENTITY_INSERT Wallet OFF;
+
 -- BANK
 
 insert into Bank (bankName, bankLocation, phone) values ('COMPASS BANCA SPA', 'VIA CALDERA, 21', '+351 986064348');
@@ -98,7 +106,6 @@ insert into Wallet (balance, userId) values (509090.94, 8);
 insert into Wallet (balance, userId) values (974498.79, 18);
 insert into Wallet (balance, userId) values (20007.08, 8);
 insert into Wallet (balance, userId) values (761852.04, 7);
-insert into Wallet (balance, userId) values (589077.05, 7);
 insert into Wallet (balance, userId) values (217674.74, 15);
 insert into Wallet (balance, userId) values (670172.24, 2);
 insert into Wallet (balance, userId) values (504304.67, 8);
@@ -177,99 +184,58 @@ insert into Wallet (balance, userId) values (345546.12, 15);
 
 --Transactions
 
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-10', '2025-07-10', -85.50, 41, 3);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-02', '2025-07-02', -150.00, 2, 2);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-15', '2025-07-15', 75.20, 91, 4);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-11', '2025-07-11', -49.90, 73, 3);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-16', '2025-07-16', -25.00, 47, 3);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-04', '2025-07-04', 500.00, 62, 0);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-07', '2025-07-07', 150.00, 68, 4);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-15', '2025-07-15', -200.75, 52, 2);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-12', '2025-07-12', -120.00, 34, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-02', '2025-07-02', -75.00, 93, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-16', '2025-07-16', -90.50, 24, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-08', '2025-07-08', 45.00, 29, 4);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-11', '2025-07-11', -300.00, 22, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-11', '2025-07-11', 1000.00, 44, 0);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-01', '2025-07-01', -19.99, 91, 3);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-16', '2025-07-16', -99.90, 43, 3);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-16', '2025-07-16', -250.00, 6, 2);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-04', '2025-07-04', -50.00, 24, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-10', '2025-07-10', 2000.00, 12, 0);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-03', '2025-07-03', -180.00, 84, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-05', '2025-07-05', -45.60, 74, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-16', '2025-07-16', -80.00, 71, 2);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-02', '2025-07-02', 350.00, 12, 0);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-13', '2025-07-13', 30.00, 77, 4);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-15', '2025-07-15', -280.00, 2, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-16', '2025-07-16', -55.50, 100, 2);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-04', '2025-07-04', 15.50, 52, 4);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-16', '2025-07-16', 60.00, 17, 4);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-16', '2025-07-16', 88.00, 11, 4);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-10', '2025-07-10', 12.99, 74, 4);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-04', '2025-07-04', 750.00, 72, 0);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-07', '2025-07-07', 95.00, 60, 0);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-16', '2025-07-16', -570.00, 85, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-05', '2025-07-05', 52.00, 25, 4);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-01', '2025-07-01', -200.00, 39, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-14', '2025-07-14', -945.80, 4, 2);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-08', '2025-07-08', -920.00, 13, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-04', '2025-07-04', 520.50, 21, 0);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-08', '2025-07-08', -210.40, 85, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-16', '2025-07-16', -44.90, 61, 3);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-04', '2025-07-04', -160.00, 63, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-10', '2025-07-10', 870.00, 6, 0);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-16', '2025-07-16', -930.00, 62, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-02', '2025-07-02', 145.30, 67, 4);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-10', '2025-07-10', -730.50, 25, 2);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-10', '2025-07-10', 69.90, 90, 4);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-04', '2025-07-04', -68.80, 22, 3);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-16', '2025-07-16', -870.00, 58, 2);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-05', '2025-07-05', -76.25, 73, 2);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-10', '2025-07-10', 31.70, 90, 4);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-05', '2025-07-05', 110.00, 70, 0);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-12', '2025-07-12', -480.00, 12, 2);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-10', '2025-07-10', 60.00, 17, 0);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-04', '2025-07-04', -280.90, 14, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-13', '2025-07-13', 198.24, 56, 4);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-05', '2025-07-05', 640.00, 34, 0);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-01', '2025-07-01', 530.00, 26, 0);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-14', '2025-07-14', 480.00, 86, 0);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-16', '2025-07-16', 33.00, 94, 0);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-16', '2025-07-16', 510.00, 96, 0);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-11', '2025-07-11', -38.17, 71, 3);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-12', '2025-07-12', -650.00, 79, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-05', '2025-07-05', 280.50, 98, 0);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-02', '2025-07-02', 240.00, 89, 0);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-10', '2025-07-10', -91.00, 48, 3);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-13', '2025-07-13', -900.00, 47, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-02', '2025-07-02', 10.59, 47, 4);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-12', '2025-07-12', 300.00, 1, 0);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-14', '2025-07-14', -105.35, 57, 2);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-14', '2025-07-14', -12.10, 39, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-16', '2025-07-16', 430.00, 58, 0);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-09', '2025-07-09', -59.68, 97, 3);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-10', '2025-07-10', -890.00, 75, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-16', '2025-07-16', -24.70, 96, 3);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-02', '2025-07-02', -216.34, 80, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-11', '2025-07-11', 600.00, 85, 0);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-13', '2025-07-13', -270.00, 10, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-06', '2025-07-06', 92.05, 78, 4);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-12', '2025-07-12', 81.90, 78, 4);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-16', '2025-07-16', -43.75, 46, 3);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-16', '2025-07-16', -580.00, 64, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-02', '2025-07-02', -55.78, 100, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-04', '2025-07-04', 85.48, 16, 4);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-01', '2025-07-01', -410.00, 86, 2);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-08', '2025-07-08', -280.37, 46, 2);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-11', '2025-07-11', 318.50, 23, 0);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-07', '2025-07-07', -89.99, 27, 3);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-07', '2025-07-07', -74.36, 100, 3);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-13', '2025-07-13', -617.34, 37, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-14', '2025-07-14', 620.00, 18, 0);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-16', '2025-07-16', -930.00, 21, 1);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-16', '2025-07-16', -460.33, 74, 2);
-insert into Transactions (transactionDate, paymentDate, amount, walletId, transactionType) values ('2025-07-06', '2025-07-06', -439.14, 39, 1)
+-- Deposit: senderWalletId = NULL, recipientWalletId = walletId
+INSERT INTO Transactions (transactionDate, amount, transactionType, senderWalletId, recipientWalletId) VALUES ('2025-07-04', 500.00, 0, -1, 62),
+INSERT INTO Transactions (transactionDate, amount, transactionType, senderWalletId, recipientWalletId) VALUES ('2025-07-10', 2000.00, 0, -1, 12),
+INSERT INTO Transactions (transactionDate, amount, transactionType, senderWalletId, recipientWalletId) VALUES ('2025-07-11', 1000.00, 0, -1, 44),
+INSERT INTO Transactions (transactionDate, amount, transactionType, senderWalletId, recipientWalletId) VALUES ('2025-07-16', 60.00, 0, -1, 17),
+INSERT INTO Transactions (transactionDate, amount, transactionType, senderWalletId, recipientWalletId) VALUES ('2025-07-16', 510.00, 0, -1, 96),
+INSERT INTO Transactions (transactionDate, amount, transactionType, senderWalletId, recipientWalletId) VALUES ('2025-07-05', 110.00, 0, -1, 70),
+INSERT INTO Transactions (transactionDate, amount, transactionType, senderWalletId, recipientWalletId) VALUES ('2025-07-01', 530.00, 0, -1, 26);
+
+-- Withdrawal: senderWalletId = walletId, recipientWalletId = NULL
+INSERT INTO Transactions (transactionDate, amount, transactionType, senderWalletId, recipientWalletId) VALUES ('2025-07-02', -150.00, 1, 2, NULL),
+INSERT INTO Transactions (transactionDate, amount, transactionType, senderWalletId, recipientWalletId) VALUES ('2025-07-12', -120.00, 1, 34, NULL),
+INSERT INTO Transactions (transactionDate, amount, transactionType, senderWalletId, recipientWalletId) VALUES ('2025-07-02', -75.00, 1, 93, NULL),
+INSERT INTO Transactions (transactionDate, amount, transactionType, senderWalletId, recipientWalletId) VALUES ('2025-07-16', -90.50, 1, 24, NULL),
+INSERT INTO Transactions (transactionDate, amount, transactionType, senderWalletId, recipientWalletId) VALUES ('2025-07-11', -300.00, 1, 22, NULL),
+INSERT INTO Transactions (transactionDate, amount, transactionType, senderWalletId, recipientWalletId) VALUES ('2025-07-08', -920.00, 1, 13, NULL),
+INSERT INTO Transactions (transactionDate, amount, transactionType, senderWalletId, recipientWalletId) VALUES ('2025-07-16', -930.00, 1, 62, NULL),
+INSERT INTO Transactions (transactionDate, amount, transactionType, senderWalletId, recipientWalletId) VALUES ('2025-07-14', -12.10, 1, 39, NULL),
+INSERT INTO Transactions (transactionDate, amount, transactionType, senderWalletId, recipientWalletId) VALUES ('2025-07-10', -890.00, 1, 75, NULL),
+INSERT INTO Transactions (transactionDate, amount, transactionType, senderWalletId, recipientWalletId) VALUES ('2025-07-16', -580.00, 1, 64, NULL);
+
+-- Transfer: senderWalletId and recipientWalletId both filled
+INSERT INTO Transactions (transactionDate, amount, transactionType, senderWalletId, recipientWalletId) VALUES ('2025-07-15', -280.00, 2, 2, 47),
+INSERT INTO Transactions (transactionDate, amount, transactionType, senderWalletId, recipientWalletId) VALUES ('2025-07-16', -55.50, 2, 17, 6),
+INSERT INTO Transactions (transactionDate, amount, transactionType, senderWalletId, recipientWalletId) VALUES ('2025-07-16', -80.00, 2, 71, 85),
+INSERT INTO Transactions (transactionDate, amount, transactionType, senderWalletId, recipientWalletId) VALUES ('2025-07-12', -480.00, 2, 12, 67),
+INSERT INTO Transactions (transactionDate, amount, transactionType, senderWalletId, recipientWalletId) VALUES ('2025-07-10', -730.50, 2, 25, 10),
+INSERT INTO Transactions (transactionDate, amount, transactionType, senderWalletId, recipientWalletId) VALUES ('2025-07-14', -105.35, 2, 57, 14);
+
+-- Payment: senderWalletId = walletId, recipientWalletId = NULL (payment to external merchant)
+INSERT INTO Transactions (transactionDate, amount, transactionType, senderWalletId, recipientWalletId) VALUES ('2025-07-10', -85.50, 3, 41, NULL),
+INSERT INTO Transactions (transactionDate, amount, transactionType, senderWalletId, recipientWalletId) VALUES ('2025-07-11', -49.90, 3, 73, NULL),
+INSERT INTO Transactions (transactionDate, amount, transactionType, senderWalletId, recipientWalletId) VALUES ('2025-07-16', -25.00, 3, 47, NULL),
+INSERT INTO Transactions (transactionDate, amount, transactionType, senderWalletId, recipientWalletId) VALUES ('2025-07-01', -19.99, 3, 91, NULL),
+INSERT INTO Transactions (transactionDate, amount, transactionType, senderWalletId, recipientWalletId) VALUES ('2025-07-16', -99.90, 3, 43, NULL),
+INSERT INTO Transactions (transactionDate, amount, transactionType, senderWalletId, recipientWalletId) VALUES ('2025-07-04', -68.80, 3, 22, NULL),
+INSERT INTO Transactions (transactionDate, amount, transactionType, senderWalletId, recipientWalletId) VALUES ('2025-07-11', -38.17, 3, 71, NULL),
+INSERT INTO Transactions (transactionDate, amount, transactionType, senderWalletId, recipientWalletId) VALUES ('2025-07-10', -91.00, 3, 48, NULL),
+INSERT INTO Transactions (transactionDate, amount, transactionType, senderWalletId, recipientWalletId) VALUES ('2025-07-09', -59.68, 3, 97, NULL);
+
+-- Refund: senderWalletId = NULL, recipientWalletId = walletId
+INSERT INTO Transactions (transactionDate, amount, transactionType, senderWalletId, recipientWalletId) VALUES ('2025-07-15', 75.20, 4, -1, 91),
+INSERT INTO Transactions (transactionDate, amount, transactionType, senderWalletId, recipientWalletId) VALUES ('2025-07-07', 150.00, 4, -1, 68),
+INSERT INTO Transactions (transactionDate, amount, transactionType, senderWalletId, recipientWalletId) VALUES ('2025-07-08', 45.00, 4, -1, 29),
+INSERT INTO Transactions (transactionDate, amount, transactionType, senderWalletId, recipientWalletId) VALUES ('2025-07-13', 30.00, 4, -1, 77),
+INSERT INTO Transactions (transactionDate, amount, transactionType, senderWalletId, recipientWalletId) VALUES ('2025-07-04', 15.50, 4, -1, 52),
+INSERT INTO Transactions (transactionDate, amount, transactionType, senderWalletId, recipientWalletId) VALUES ('2025-07-16', 60.00, 4, -1, 17),
+INSERT INTO Transactions (transactionDate, amount, transactionType, senderWalletId, recipientWalletId) VALUES ('2025-07-16', 88.00, 4, -1, 11),
+INSERT INTO Transactions (transactionDate, amount, transactionType, senderWalletId, recipientWalletId) VALUES ('2025-07-10', 12.99, 4, -1, 74),
+INSERT INTO Transactions (transactionDate, amount, transactionType, senderWalletId, recipientWalletId) VALUES ('2025-07-05', 52.00, 4, -1, 25),
+INSERT INTO Transactions (transactionDate, amount, transactionType, senderWalletId, recipientWalletId) VALUES ('2025-07-13', 198.24, 4, -1, 56),
+INSERT INTO Transactions (transactionDate, amount, transactionType, senderWalletId, recipientWalletId) VALUES ('2025-07-02', 10.59, 4, -1, 47);
 
 --UserBank
 
@@ -373,3 +339,5 @@ insert into UserBank (userId, bankId, creationDate, IsMainAccount) values (3, 5,
 insert into UserBank (userId, bankId, creationDate, IsMainAccount) values (12, 12, '2012-01-09', 1);
 insert into UserBank (userId, bankId, creationDate, IsMainAccount) values (12, 14, '2012-07-29', 1);
 insert into UserBank (userId, bankId, creationDate, IsMainAccount) values (20, 18, '2016-03-23', 0);
+
+

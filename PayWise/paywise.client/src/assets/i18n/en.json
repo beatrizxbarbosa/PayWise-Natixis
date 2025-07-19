@@ -55,6 +55,8 @@
     "LATEST_TRANSACTIONS": "Latest Transactions",
     "TRANSACTION": "Transaction",
     "DATE": "Date",
+    "FROM": "From",
+    "TO": "To",
     "WALLET": "Wallet",
     "AMOUNT": "Amount",
     "TYPE": "Type",
@@ -83,5 +85,30 @@
     "ACTIVE": "ACTIVE",
     "LIMIT": "Wallet Limit",
     "USED_FROM": "Used from"
+  },
+
+  "PAYMENTS": {
+    "TRANSFER_DETAILS": "Transfer Details",
+    "YOUR_WALLET_ID": "Your Wallet ID",
+    "TYPE_OF_TRANSFER": "Type of Transfer",
+    "ANOTHER_WALLET": "To Another Wallet",
+    "BILL_PAYMENT": "Bill Payment",
+    "REFUND": "Refund",
+    "TYPE_REQUIRED": "Transfer type is required",
+    "NEXT": "Next",
+    "RECIPIENT_AMOUNT": "Recipient & Amount",
+    "RECIPIENT_WALLETID": "Recipient's Wallet ID",
+    "ENTER_RECIPIENT_WALLETID": "Enter recipient's Wallet ID",
+    "RECIPIENT_WALLETID_REQ": "Recipient's Wallet ID is required",
+    "AMOUNT": "Amount",
+    "AMOUNT_EUR": "Enter amount in €",
+    "AMOUNT_VALID": "Amount is required and must be a positive number",
+    "MESSAGE": "Message (Optional)",
+    "ADD_MESSAGE": "Add a message for the recipient",
+    "BACK": "Back",
+    "DONE": "Done",
+    "TRANSFER_SUMMARY": "Transfer Summary",
+    "SENDING": "Sending...",
+    "SEND_TRANSFER": "Send Transfer"
   }
 }
