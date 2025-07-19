@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 
 namespace PayWise.Server.Models;
 
@@ -26,11 +24,6 @@ public partial class PayWiseContext : DbContext
     public virtual DbSet<UserBank> UserBanks { get; set; }
 
     public virtual DbSet<Wallet> Wallets { get; set; }
-
-    /* protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
-        => optionsBuilder.UseSqlServer("Server=PC\\SQLEXPRESS;Database=PayWise;Trusted_Connection=True;TrustServerCertificate=True;"); */
-
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Bank>(entity =>
@@ -73,23 +66,34 @@ public partial class PayWiseContext : DbContext
         });
 
         modelBuilder.Entity<Transaction>(entity =>
-        {
-            entity.HasKey(e => e.TransactionId).HasName("PK__Transact__9B57CF7228351867");
+{
+    entity.HasKey(e => e.TransactionId).HasName("PK__Transact__9B57CF7228351867");
 
-            entity.Property(e => e.TransactionId).HasColumnName("transactionId");
-            entity.Property(e => e.Amount)
-                .HasColumnType("decimal(10, 2)")
-                .HasColumnName("amount");
-            entity.Property(e => e.PaymentDate).HasColumnName("paymentDate");
-            entity.Property(e => e.TransactionDate).HasColumnName("transactionDate");
-            entity.Property(e => e.TransactionType)
-                .HasConversion<int>()
-                .HasColumnName("transactionType");
-            entity.Property(e => e.WalletId).HasColumnName("walletId");
-            entity.HasOne(d => d.Wallet).WithMany(p => p.Transactions)
-                .HasForeignKey(d => d.WalletId)
-                .HasConstraintName("FK__Transacti__walle__6383C8BA");
-        });
+    entity.Property(e => e.TransactionId).HasColumnName("transactionId");
+    entity.Property(e => e.Amount)
+        .HasColumnType("decimal(10, 2)")
+        .HasColumnName("amount");
+
+    entity.Property(e => e.TransactionDate).HasColumnName("transactionDate");
+    entity.Property(e => e.TransactionType)
+        .HasConversion<int>()
+        .HasColumnName("transactionType");
+
+    entity.Property(e => e.SenderWalletId).HasColumnName("senderWalletId");
+    entity.Property(e => e.RecipientWalletId).HasColumnName("recipientWalletId");
+
+    entity.HasOne(d => d.SenderWallet)
+        .WithMany(p => p.SentTransactions)
+        .HasForeignKey(d => d.SenderWalletId)
+        .OnDelete(DeleteBehavior.Restrict)
+        .HasConstraintName("FK__Transacti__sende__XXXXX");
+
+    entity.HasOne(d => d.RecipientWallet)
+        .WithMany(p => p.ReceivedTransactions)
+        .HasForeignKey(d => d.RecipientWalletId)
+        .OnDelete(DeleteBehavior.Restrict)
+        .HasConstraintName("FK__Transacti__recip__YYYYY");
+});
 
         modelBuilder.Entity<User>(entity =>
         {
@@ -158,6 +162,5 @@ public partial class PayWiseContext : DbContext
 
         OnModelCreatingPartial(modelBuilder);
     }
-
     partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
 }

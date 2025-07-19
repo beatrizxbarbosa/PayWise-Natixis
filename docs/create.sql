@@ -55,15 +55,23 @@ CREATE TABLE Wallet (
 	userId int Foreign Key (userId) references Users(userId)
 )
 
+-- System wallet (for Deposits, Payments, and Refunds)
+SET IDENTITY_INSERT Wallet ON;
+
+INSERT INTO Wallet (walletId, userId, balance) 
+VALUES (-1, NULL, 0);
+
+SET IDENTITY_INSERT Wallet OFF;
+
 CREATE TABLE Transactions (
-	transactionId int IDENTITY(1,1) PRIMARY KEY,
-	transactionDate date NOT NULL,
-	paymentDate date NOT NULL,
-	amount decimal(10,2) NOT NULL,
-	transactionType int NOT NULL
+    transactionId int IDENTITY(1,1) PRIMARY KEY,
+    transactionDate date NOT NULL,
+    amount decimal(10,2) NOT NULL,
+    transactionType int NOT NULL
         CONSTRAINT CK_Transactions_TransactionType CHECK (transactionType IN (0, 1, 2, 3, 4)),
-	walletId int Foreign Key (walletId) references Wallet(walletId),
-)
+    senderWalletId int NOT NULL Foreign Key references Wallet(walletId),
+    recipientWalletId int NULL Foreign Key references Wallet(walletId)
+);
 
 CREATE TABLE UserBank (
 	userId int Foreign Key (userId) references Users(userId),

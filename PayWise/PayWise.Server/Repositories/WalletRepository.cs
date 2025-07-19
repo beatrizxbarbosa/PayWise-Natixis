@@ -1,4 +1,3 @@
-// Em /Data/Repositories/WalletRepository.cs
 using Microsoft.EntityFrameworkCore;
 using PayWise.Server.Interfaces;
 using PayWise.Server.Models;
@@ -24,6 +23,13 @@ public class WalletRepository : IWalletRepository
         return await _context.Wallets
             .Include(w => w.User)
             .FirstOrDefaultAsync(w => w.WalletId == id);
+    }
+
+    public async Task<Wallet?> GetByUserIdAsync(int userId)
+    {
+        return await _context.Wallets
+            .Include(w => w.User)
+            .FirstOrDefaultAsync(w => w.UserId == userId);
     }
 
     public async Task AddAsync(Wallet wallet)

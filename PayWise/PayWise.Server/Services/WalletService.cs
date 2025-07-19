@@ -1,9 +1,8 @@
-// Em /Services/WalletService.cs
 using PayWise.Server.Dtos.Wallet;
 using PayWise.Server.Interfaces;
 using PayWise.Server.Models;
 using System.Security.Claims;
-using Microsoft.AspNetCore.Http;
+
 namespace PayWise.Server.Services;
 
 public class WalletService : IWalletService
@@ -44,7 +43,7 @@ public class WalletService : IWalletService
 
         var user = _httpContextAccessor.HttpContext?.User;
         var userIdClaim = user?.FindFirstValue(ClaimTypes.NameIdentifier);
-        
+
         if (userIdClaim == null)
             return null;
 
@@ -102,7 +101,8 @@ public class WalletService : IWalletService
 
         var hasTransactions = await _transactionRepository.HasTransactionsForWalletAsync(id);
 
-        if (hasTransactions) {
+        if (hasTransactions)
+        {
             throw new InvalidOperationException("Not possible to delete a wallet with existent transactions.");
         }
         _walletRepository.Delete(walletToDelete);
@@ -114,7 +114,8 @@ public class WalletService : IWalletService
         var wallets = await _walletRepository.GetAllAsync();
         var wallet = wallets.FirstOrDefault(w => w.UserId == userId);
 
-        if (wallet == null) {
+        if (wallet == null)
+        {
             return null;
         }
         return new WalletDto
@@ -128,61 +129,70 @@ public class WalletService : IWalletService
 
     public async Task<WalletDto> AddFundsToWallet(int userId, AddFundsDto fundsDto)
     {
-        if (fundsDto.Amount <= 0) {
+        if (fundsDto.Amount <= 0)
+        {
             throw new ArgumentException("Deposit value must be positive.", nameof(fundsDto.Amount));
         }
 
-        var wallets = await _walletRepository.GetAllAsync();
-        var wallet = wallets.FirstOrDefault(w => w.UserId == userId);
-    
-        if (wallet == null) {
+        var systemWallet = await _walletRepository.GetByIdAsync(-1);
+        var userWallet = await _walletRepository.GetByUserIdAsync(userId);
+
+        if (userWallet == null)
+        {
             throw new InvalidOperationException($"Wallet not found for User Id: {userId}.");
         }
 
         var userBankExists = await _userBankRepository.ExistsUserBankAsync(userId, fundsDto.BankId);
 
-        if (!userBankExists) {
+        if (!userBankExists)
+        {
             throw new ArgumentException($"Account with ID {fundsDto.BankId} is not linked to the user ID: ", nameof(fundsDto.BankId));
         }
 
-        wallet.Balance += fundsDto.Amount;
-        _walletRepository.Update(wallet);
+        userWallet.Balance += fundsDto.Amount;
+        _walletRepository.Update(userWallet);
 
         var transaction = new Transaction
         {
             TransactionDate = DateOnly.FromDateTime(DateTime.Now.Date),
-            PaymentDate = DateOnly.FromDateTime(DateTime.Now.Date),
             Amount = fundsDto.Amount,
             TransactionType = TransactionType.Deposit,
-            WalletId = wallet.WalletId
+            SenderWalletId = -1,
+            SenderWallet = systemWallet,
+            RecipientWallet = userWallet,
+            RecipientWalletId = userWallet.WalletId,
         };
 
         await _transactionRepository.AddAsync(transaction);
         await _transactionRepository.SaveChangesAsync();
-        return new WalletDto { WalletId = wallet.WalletId, Balance = wallet.Balance, UserId = wallet.UserId };
+        return new WalletDto { WalletId = userWallet.WalletId, Balance = userWallet.Balance, UserId = userWallet.UserId };
     }
 
 
     public async Task<WalletDto> WithdrawFundsFromWallet(int userId, WithdrawDto withdrawDto)
     {
-        if (withdrawDto.Amount <= 0) {
+        if (withdrawDto.Amount <= 0)
+        {
             throw new ArgumentException("Withdraw value must be a positive number", nameof(withdrawDto.Amount));
         }
 
         var wallets = await _walletRepository.GetAllAsync();
         var wallet = wallets.FirstOrDefault(w => w.UserId == userId);
 
-        if (wallet == null) {
+        if (wallet == null)
+        {
             throw new InvalidOperationException($"Wallet not found for user Id: {userId}.");
         }
 
-        if (wallet.Balance < withdrawDto.Amount) {
+        if (wallet.Balance < withdrawDto.Amount)
+        {
             throw new ArgumentException("Insuficient funds on wallet to do the transaction.");
         }
 
         var userBankExists = await _userBankRepository.ExistsUserBankAsync(userId, withdrawDto.BankId);
 
-        if (!userBankExists) {
+        if (!userBankExists)
+        {
             throw new ArgumentException($"BankAccount id: {withdrawDto.BankId} is not linked to this user or is not a valid Bank Account ", nameof(withdrawDto.BankId));
         }
 
@@ -192,10 +202,12 @@ public class WalletService : IWalletService
         var transaction = new Transaction
         {
             TransactionDate = DateOnly.FromDateTime(DateTime.Now.Date),
-            PaymentDate = DateOnly.FromDateTime(DateTime.Now.Date),
             Amount = withdrawDto.Amount,
             TransactionType = TransactionType.Withdrawal,
-            WalletId = wallet.WalletId
+            SenderWalletId = wallet.WalletId,
+            SenderWallet = wallet,
+            RecipientWalletId = null,
+            RecipientWallet = null
         };
 
         await _transactionRepository.AddAsync(transaction);

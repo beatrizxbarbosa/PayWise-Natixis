@@ -34,14 +34,16 @@ export class TransactionsTableComponent {
           'select',
           'transactionId',
           'transactionDate',
-          'walletId',
+          'senderWalletId',
+          'recipientWalletId',
           'amount',
           'transactionType',
         ]
       : [
           'transactionId',
           'transactionDate',
-          'walletId',
+          'senderWalletId',
+          'recipientWalletId',
           'amount',
           'transactionType',
         ];

@@ -9,13 +9,14 @@ public partial class Transaction
 
     public DateOnly TransactionDate { get; set; }
 
-    public DateOnly PaymentDate { get; set; }
-
     public decimal Amount { get; set; }
 
-    public int? WalletId { get; set; }
+    public int SenderWalletId { get; set; }
+    public int? RecipientWalletId { get; set; }
 
     public TransactionType TransactionType { get; set; }
 
-    public virtual Wallet? Wallet { get; set; }
+    public virtual Wallet SenderWallet { get; set; } = null!;
+
+    public virtual Wallet? RecipientWallet { get; set; }
 }

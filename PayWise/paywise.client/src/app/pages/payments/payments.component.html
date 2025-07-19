@@ -1,0 +1,265 @@
+<div class="new-payments-page">
+  <app-header></app-header>
+  <div class="content-wrapper">
+    <app-sidebar></app-sidebar>
+    <main class="main-content">
+      <div class="form-container">
+        <mat-stepper #stepper [linear]="true" class="payment-stepper">
+          <mat-step [stepControl]="firstFormGroup">
+            <form [formGroup]="firstFormGroup">
+              <ng-template matStepLabel>{{
+                "PAYMENTS.TRANSFER_DETAILS" | translate
+              }}</ng-template>
+              <mat-form-field appearance="fill" class="full-width">
+                <mat-label>{{
+                  "PAYMENTS.YOUR_WALLET_ID" | translate
+                }}</mat-label>
+                <input matInput [value]="myWalletId" disabled />
+              </mat-form-field>
+              <div class="transfer-type-selection">
+                <mat-label class="type-label">{{
+                  "PAYMENTS.TYPE_OF_TRANSFER" | translate
+                }}</mat-label>
+                <mat-radio-group
+                  aria-label="Select transfer type"
+                  formControlName="transferType"
+                  class="radio-group"
+                >
+                  <mat-radio-button value="another_wallet">{{
+                    "PAYMENTS.ANOTHER_WALLET" | translate
+                  }}</mat-radio-button>
+                  <mat-radio-button value="bill_payment">{{
+                    "PAYMENTS.BILL_PAYMENT" | translate
+                  }}</mat-radio-button>
+                  <mat-radio-button value="refund">{{
+                    "PAYMENTS.REFUND" | translate
+                  }}</mat-radio-button>
+                </mat-radio-group>
+                <div
+                  *ngIf="
+                    firstFormGroup.controls['transferType'].invalid &&
+                    firstFormGroup.controls['transferType'].touched
+                  "
+                  class="validation-error"
+                >
+                  {{ "PAYMENTS.TYPE_REQUIRED" | translate }}
+                </div>
+              </div>
+              <div class="stepper-actions">
+                <button
+                  mat-raised-button
+                  color="primary"
+                  matStepperNext
+                  [disabled]="firstFormGroup.invalid"
+                >
+                  {{ "PAYMENTS.NEXT" | translate }}
+                </button>
+              </div>
+            </form>
+          </mat-step>
+          <mat-step [stepControl]="secondFormGroup">
+            <form [formGroup]="secondFormGroup">
+              <ng-template matStepLabel>{{
+                "PAYMENTS.RECIPIENT_AMOUNT" | translate
+              }}</ng-template>
+
+              <mat-form-field appearance="fill" class="full-width">
+                <mat-label>{{
+                  "PAYMENTS.RECIPIENT_WALLETID" | translate
+                }}</mat-label>
+                <input
+                  matInput
+                  [placeholder]="
+                    'PAYMENTS.ENTER_RECIPIENT_WALLETID' | translate
+                  "
+                  formControlName="walletId"
+                  required
+                />
+                <div
+                  *ngIf="
+                    secondFormGroup.controls['walletId'].invalid &&
+                    secondFormGroup.controls['walletId'].touched
+                  "
+                  class="validation-error"
+                >
+                  {{ "PAYMENTS.RECIPIENT_WALLETID_REQ" | translate }}
+                </div>
+              </mat-form-field>
+
+              <mat-form-field appearance="fill" class="full-width">
+                <mat-label>{{ "PAYMENTS.AMOUNT" | translate }}</mat-label>
+                <input
+                  matInput
+                  [placeholder]="'PAYMENTS.AMOUNT_EUR' | translate"
+                  formControlName="amount"
+                  type="number"
+                  min="0.01"
+                  step="0.01"
+                  required
+                />
+                <div
+                  *ngIf="
+                    secondFormGroup.controls['amount'].invalid &&
+                    secondFormGroup.controls['amount'].touched
+                  "
+                  class="validation-error"
+                >
+                  {{ "PAYMENTS.AMOUNT_VALID" | translate }}
+                </div>
+              </mat-form-field>
+
+              <mat-form-field appearance="fill" class="full-width">
+                <mat-label>{{ "PAYMENTS.MESSAGE" | translate }}</mat-label>
+                <textarea
+                  matInput
+                  [placeholder]="'PAYMENTS.ADD_MESSAGE' | translate"
+                  formControlName="message"
+                  rows="3"
+                ></textarea>
+              </mat-form-field>
+
+              <div class="stepper-actions">
+                <button mat-button matStepperPrevious>
+                  {{ "PAYMENTS.BACK" | translate }}
+                </button>
+                <button
+                  mat-raised-button
+                  color="primary"
+                  matStepperNext
+                  [disabled]="secondFormGroup.invalid"
+                >
+                  {{ "PAYMENTS.NEXT" | translate }}
+                </button>
+              </div>
+            </form>
+          </mat-step>
+          <mat-step>
+            <ng-template matStepLabel>{{
+              "PAYMENTS.DONE" | translate
+            }}</ng-template>
+            <div class="summary-section">
+              <h3>{{ "PAYMENTS.TRANSFER_SUMMARY" | translate }}</h3>
+              <mat-form-field appearance="fill" class="full-width">
+                <mat-label>{{
+                  "PAYMENTS.YOUR_WALLET_ID" | translate
+                }}</mat-label>
+                <input matInput [value]="myWalletId" disabled />
+              </mat-form-field>
+
+              <mat-form-field appearance="fill" class="full-width">
+                <mat-label>{{
+                  "PAYMENTS.TYPE_OF_TRANSFER" | translate
+                }}</mat-label>
+                <input
+                  matInput
+                  [value]="
+                    firstFormGroup.get('transferType')?.value | titlecase
+                  "
+                  disabled
+                />
+              </mat-form-field>
+
+              <mat-form-field appearance="fill" class="full-width">
+                <mat-label>{{
+                  "PAYMENTS.RECIPIENT_WALLETID" | translate
+                }}</mat-label>
+                <input
+                  matInput
+                  [value]="secondFormGroup.get('walletId')?.value"
+                  disabled
+                />
+              </mat-form-field>
+
+              <mat-form-field appearance="fill" class="full-width">
+                <mat-label>{{ "PAYMENTS.AMOUNT" | translate }}</mat-label>
+                <input
+                  matInput
+                  [value]="
+                    secondFormGroup.get('amount')?.value
+                      | currency : 'EUR' : 'symbol' : '1.2-2'
+                  "
+                  disabled
+                />
+              </mat-form-field>
+
+              <mat-form-field
+                appearance="fill"
+                class="full-width"
+                *ngIf="secondFormGroup.get('message')?.value"
+              >
+                <mat-label>{{ "PAYMENTS.MESSAGE" | translate }}</mat-label>
+                <textarea
+                  matInput
+                  [value]="secondFormGroup.get('message')?.value"
+                  disabled
+                  rows="3"
+                ></textarea>
+              </mat-form-field>
+            </div>
+
+            <div class="stepper-actions">
+              <button mat-button matStepperPrevious>
+                {{ "PAYMENTS.BACK" | translate }}
+              </button>
+              <button
+                mat-raised-button
+                color="primary"
+                (click)="openConfirmationDialog()"
+                [disabled]="sendingTransfer"
+              >
+                {{
+                  sendingTransfer
+                    ? ("PAYMENTS.SENDING" | translate)
+                    : ("PAYMENTS.SEND_TRANSFER" | translate)
+                }}
+              </button>
+            </div>
+          </mat-step>
+        </mat-stepper>
+
+        <svg
+          class="checkmark-svg"
+          [class.visible]="transferComplete"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 100 100"
+          width="50"
+          height="50"
+        >
+          <g id="checkmark" transform="translate(0 0)">
+            <path
+              d="M30 50 L45 65 L70 35"
+              fill="none"
+              stroke="#22c55e"
+              stroke-width="5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-dasharray="100"
+              stroke-dashoffset="100"
+            >
+              <animate
+                attributeName="stroke-dashoffset"
+                from="100"
+                to="0"
+                dur="0.8s"
+                fill="freeze"
+              />
+            </path>
+
+            <animateTransform
+              attributeName="transform"
+              attributeType="XML"
+              type="translate"
+              values="0 0; 0 -10; 0 0"
+              keyTimes="0; 0.85; 1"
+              dur="0.5s"
+              begin="0.8s"
+              repeatCount="1"
+              fill="freeze"
+            />
+          </g>
+        </svg>
+      </div>
+    </main>
+  </div>
+</div>
+<app-language-switcher />

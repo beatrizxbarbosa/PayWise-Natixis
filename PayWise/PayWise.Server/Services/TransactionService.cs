@@ -23,9 +23,9 @@ public class TransactionService : ITransactionService
         {
             TransactionId = t.TransactionId,
             TransactionDate = t.TransactionDate,
-            PaymentDate = t.PaymentDate,
             Amount = t.Amount,
-            WalletId = t.WalletId,
+            SenderWalletId = t.SenderWalletId,
+            RecipientWalletId = t.RecipientWalletId,
             TransactionType = t.TransactionType
         });
     }
@@ -39,9 +39,9 @@ public class TransactionService : ITransactionService
         {
             TransactionId = transaction.TransactionId,
             TransactionDate = transaction.TransactionDate,
-            PaymentDate = transaction.PaymentDate,
             Amount = transaction.Amount,
-            WalletId = transaction.WalletId,
+            SenderWalletId = transaction.SenderWalletId,
+            RecipientWalletId = transaction.RecipientWalletId,
             TransactionType = transaction.TransactionType
         };
     }
@@ -51,36 +51,41 @@ public class TransactionService : ITransactionService
         public InsufficientFundsException(string message) : base(message) { }
     }
 
-    public async Task<TransactionDto?> CreateTransactionAsync(CreateTransactionDto createDto)
+    public async Task<TransactionDto?> CreateTransactionAsync(CreateTransactionDto createDto, int userWalletId)
     {
-        if (createDto.WalletId == null)
+        var senderWallet = await _walletRepository.GetByIdAsync(userWalletId);
+        if (senderWallet == null)
+            throw new InvalidOperationException("Sender wallet not found.");
+
+        if (senderWallet.Balance < createDto.Amount)
+            throw new InvalidOperationException("Insufficient balance.");
+
+        Wallet? recipientWallet = null;
+        if (createDto.RecipientWalletId.HasValue)
         {
-            throw new ArgumentNullException(nameof(createDto.WalletId), "Wallet ID cannot be null.");
+            recipientWallet = await _walletRepository.GetByIdAsync(createDto.RecipientWalletId.Value);
+            if (recipientWallet == null)
+                throw new InvalidOperationException("Recipient wallet not found.");
         }
 
-        var wallet = await _walletRepository.GetByIdAsync(createDto.WalletId.Value);
-        if (wallet == null)
+        senderWallet.Balance -= createDto.Amount;
+        _walletRepository.Update(senderWallet);
+
+        if (recipientWallet != null)
         {
-            return null;
+            recipientWallet.Balance += createDto.Amount;
+            _walletRepository.Update(recipientWallet);
         }
-
-
-        if (wallet.Balance < createDto.Amount)
-        {
-            throw new InvalidOperationException("Insufficient balance to complete the transaction.");
-        }
-
-        wallet.Balance -= createDto.Amount;
-        _walletRepository.Update(wallet);
 
         var transaction = new Transaction
         {
-            TransactionDate = createDto.TransactionDate,
-            PaymentDate = createDto.PaymentDate,
+            TransactionDate = DateOnly.FromDateTime(DateTime.UtcNow),
             Amount = createDto.Amount,
-            WalletId = createDto.WalletId,
+            SenderWalletId = senderWallet.WalletId,
+            RecipientWalletId = recipientWallet?.WalletId,
             TransactionType = createDto.TransactionType
         };
+
         await _transactionRepository.AddAsync(transaction);
         await _transactionRepository.SaveChangesAsync();
 
@@ -88,9 +93,9 @@ public class TransactionService : ITransactionService
         {
             TransactionId = transaction.TransactionId,
             TransactionDate = transaction.TransactionDate,
-            PaymentDate = transaction.PaymentDate,
             Amount = transaction.Amount,
-            WalletId = transaction.WalletId,
+            SenderWalletId = transaction.SenderWalletId,
+            RecipientWalletId = transaction.RecipientWalletId,
             TransactionType = transaction.TransactionType
         };
     }
@@ -102,7 +107,6 @@ public class TransactionService : ITransactionService
             return false;
 
         transaction.TransactionDate = updateDto.TransactionDate;
-        transaction.PaymentDate = updateDto.PaymentDate;
         transaction.Amount = updateDto.Amount;
         _transactionRepository.Update(transaction);
         return await _transactionRepository.SaveChangesAsync();
@@ -126,8 +130,8 @@ public class TransactionService : ITransactionService
             TransactionId = t.TransactionId,
             Amount = t.Amount,
             TransactionDate = t.TransactionDate,
-            PaymentDate = t.PaymentDate,
-            WalletId = t.WalletId,
+            SenderWalletId = t.SenderWalletId,
+            RecipientWalletId = t.RecipientWalletId,
             TransactionType = t.TransactionType
         });
     }

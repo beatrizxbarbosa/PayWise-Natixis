@@ -11,6 +11,10 @@ namespace PayWise.Server.Interfaces
         void Delete(Transaction transaction);
         Task<bool> SaveChangesAsync();
         Task<bool> HasTransactionsForWalletAsync(int walletId);
+        Task<IEnumerable<Transaction>> GetBySenderUserIdAsync(int userId);
+
+        Task<IEnumerable<Transaction>> GetByRecipientUserIdAsync(int userId);
+
         Task<IEnumerable<Transaction>> GetByUserIdAsync(int userId);
     }
 }

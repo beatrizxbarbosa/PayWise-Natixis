@@ -3,6 +3,7 @@ using PayWise.Server.Models;
 using PayWise.Server.Interfaces;
 
 namespace PayWise.Server.Repositories;
+
 public class TransactionRepository : ITransactionRepository
 {
     private readonly PayWiseContext _context;
@@ -46,13 +47,32 @@ public class TransactionRepository : ITransactionRepository
 
     public async Task<bool> HasTransactionsForWalletAsync(int walletId)
     {
-        return await _context.Transactions.AnyAsync(t => t.WalletId == walletId);
+        return await _context.Transactions.AnyAsync(t => t.SenderWalletId == walletId || t.RecipientWalletId == walletId);
     }
-    
+
+    public async Task<IEnumerable<Transaction>> GetBySenderUserIdAsync(int userId)
+    {
+        return await _context.Transactions
+            .Where(t => t.SenderWallet != null && t.SenderWallet.User != null && t.SenderWallet.User.UserId == userId)
+            .ToListAsync();
+    }
+
+    public async Task<IEnumerable<Transaction>> GetByRecipientUserIdAsync(int userId)
+    {
+        return await _context.Transactions
+            .Where(t => t.RecipientWallet != null && t.RecipientWallet.User != null && t.RecipientWallet.User.UserId == userId)
+            .ToListAsync();
+    }
+
     public async Task<IEnumerable<Transaction>> GetByUserIdAsync(int userId)
-        {
-            return await _context.Transactions
-                .Where(t => t.Wallet != null && t.Wallet.User != null && t.Wallet.User.UserId == userId)
-                .ToListAsync();
-        }
+    {
+        return await _context.Transactions
+            .Where(t => t.SenderWallet.UserId == userId || (
+                t.RecipientWallet != null &&
+                t.RecipientWallet.User != null &&
+                t.RecipientWallet.User.UserId == userId
+                )
+            )
+            .ToListAsync();
+    }
 }

@@ -1,5 +1,3 @@
-// Em /Controllers/WalletController.cs
-
 using System.Security.Claims;
 using Microsoft.AspNetCore.Mvc;
 using PayWise.Server.Dtos.Wallet;
@@ -108,7 +106,6 @@ public class WalletController : ControllerBase
 
         return Ok(wallet);
     }
-
 
     [HttpPost("add-funds")]
     public async Task<ActionResult<WalletDto>> AddFundsToMyWallet([FromBody] AddFundsDto fundsDto)

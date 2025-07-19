@@ -59,14 +59,7 @@ const BANK_ICONS: { [key: string]: string } = {
   styleUrls: ['./dashboard.component.scss'],
 })
 export class DashboardComponent implements OnInit, AfterViewInit {
-  displayedColumns: string[] = [
-    'select',
-    'transactionId',
-    'transactionDate',
-    'walletId',
-    'amount',
-    'transactionType',
-  ];
+
   dataSource = new MatTableDataSource<Transaction>([]);
   selection = new SelectionModel<Transaction>(true, []);
   wallet?: Wallet;
