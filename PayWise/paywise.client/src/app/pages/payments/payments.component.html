@@ -1,0 +1,235 @@
+<div class="new-payments-page">
+  <app-header></app-header>
+  <div class="content-wrapper">
+    <app-sidebar></app-sidebar>
+    <main class="main-content">
+      <div class="form-container">
+        <mat-stepper #stepper [linear]="true" class="payment-stepper">
+          <mat-step [stepControl]="firstFormGroup">
+            <form [formGroup]="firstFormGroup">
+              <ng-template matStepLabel>Transfer Details</ng-template>
+              <mat-form-field appearance="fill" class="full-width">
+                <mat-label>Your Wallet ID</mat-label>
+                <input matInput [value]="myWalletId" disabled />
+              </mat-form-field>
+              <div class="transfer-type-selection">
+                <mat-label class="type-label">Type of Transfer</mat-label>
+                <mat-radio-group
+                  aria-label="Select transfer type"
+                  formControlName="transferType"
+                  class="radio-group"
+                >
+                  <mat-radio-button value="another_wallet"
+                    >To Another Wallet</mat-radio-button
+                  >
+                  <mat-radio-button value="bill_payment"
+                    >Bill Payment</mat-radio-button
+                  >
+                  <mat-radio-button value="other">Other</mat-radio-button>
+                </mat-radio-group>
+                <div
+                  *ngIf="
+                    firstFormGroup.controls['transferType'].invalid &&
+                    firstFormGroup.controls['transferType'].touched
+                  "
+                  class="validation-error"
+                >
+                  Transfer type is required.
+                </div>
+              </div>
+              <div class="stepper-actions">
+                <button
+                  mat-raised-button
+                  color="primary"
+                  matStepperNext
+                  [disabled]="firstFormGroup.invalid"
+                >
+                  Next
+                </button>
+              </div>
+            </form>
+          </mat-step>
+          <mat-step [stepControl]="secondFormGroup">
+            <form [formGroup]="secondFormGroup">
+              <ng-template matStepLabel>Recipient & Amount</ng-template>
+
+              <mat-form-field appearance="fill" class="full-width">
+                <mat-label>Recipient's Wallet ID</mat-label>
+                <input
+                  matInput
+                  placeholder="Enter recipient's Wallet ID"
+                  formControlName="walletId"
+                  required
+                />
+                <div
+                  *ngIf="
+                    secondFormGroup.controls['walletId'].invalid &&
+                    secondFormGroup.controls['walletId'].touched
+                  "
+                  class="validation-error"
+                >
+                  Recipient's Wallet ID is required.
+                </div>
+              </mat-form-field>
+
+              <mat-form-field appearance="fill" class="full-width">
+                <mat-label>Amount</mat-label>
+                <input
+                  matInput
+                  placeholder="Enter amount in €"
+                  formControlName="amount"
+                  type="number"
+                  min="0.01"
+                  step="0.01"
+                  required
+                />
+                <div
+                  *ngIf="
+                    secondFormGroup.controls['amount'].invalid &&
+                    secondFormGroup.controls['amount'].touched
+                  "
+                  class="validation-error"
+                >
+                  Amount is required and must be a positive number.
+                </div>
+              </mat-form-field>
+
+              <mat-form-field appearance="fill" class="full-width">
+                <mat-label>Message (Optional)</mat-label>
+                <textarea
+                  matInput
+                  placeholder="Add a message for the recipient"
+                  formControlName="message"
+                  rows="3"
+                ></textarea>
+              </mat-form-field>
+
+              <div class="stepper-actions">
+                <button mat-button matStepperPrevious>Back</button>
+                <button
+                  mat-raised-button
+                  color="primary"
+                  matStepperNext
+                  [disabled]="secondFormGroup.invalid"
+                >
+                  Next
+                </button>
+              </div>
+            </form>
+          </mat-step>
+          <mat-step>
+            <ng-template matStepLabel>Done</ng-template>
+            <div class="summary-section">
+              <h3>Transfer Summary</h3>
+              <mat-form-field appearance="fill" class="full-width">
+                <mat-label>Your Wallet ID</mat-label>
+                <input matInput [value]="myWalletId" disabled />
+              </mat-form-field>
+
+              <mat-form-field appearance="fill" class="full-width">
+                <mat-label>Transfer Type</mat-label>
+                <input
+                  matInput
+                  [value]="
+                    firstFormGroup.get('transferType')?.value | titlecase
+                  "
+                  disabled
+                />
+              </mat-form-field>
+
+              <mat-form-field appearance="fill" class="full-width">
+                <mat-label>Recipient's Wallet ID</mat-label>
+                <input
+                  matInput
+                  [value]="secondFormGroup.get('walletId')?.value"
+                  disabled
+                />
+              </mat-form-field>
+
+              <mat-form-field appearance="fill" class="full-width">
+                <mat-label>Amount</mat-label>
+                <input
+                  matInput
+                  [value]="
+                    secondFormGroup.get('amount')?.value
+                      | currency : 'EUR' : 'symbol' : '1.2-2'
+                  "
+                  disabled
+                />
+              </mat-form-field>
+
+              <mat-form-field
+                appearance="fill"
+                class="full-width"
+                *ngIf="secondFormGroup.get('message')?.value"
+              >
+                <mat-label>Message</mat-label>
+                <textarea
+                  matInput
+                  [value]="secondFormGroup.get('message')?.value"
+                  disabled
+                  rows="3"
+                ></textarea>
+              </mat-form-field>
+            </div>
+
+            <div class="stepper-actions">
+              <button mat-button matStepperPrevious>Back</button>
+              <button
+                mat-raised-button
+                color="primary"
+                (click)="sendTransfer()"
+                [disabled]="sendingTransfer"
+              >
+                {{ sendingTransfer ? "Sending..." : "Send Transfer" }}
+              </button>
+            </div>
+          </mat-step>
+        </mat-stepper>
+
+        <svg
+          class="checkmark-svg"
+          [class.visible]="transferComplete"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 100 100"
+          width="50"
+          height="50"
+        >
+          <g id="checkmark" transform="translate(0 0)">
+            <path
+              d="M30 50 L45 65 L70 35"
+              fill="none"
+              stroke="#22c55e"
+              stroke-width="5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-dasharray="100"
+              stroke-dashoffset="100"
+            >
+              <animate
+                attributeName="stroke-dashoffset"
+                from="100"
+                to="0"
+                dur="0.8s"
+                fill="freeze"
+              />
+            </path>
+
+            <animateTransform
+              attributeName="transform"
+              attributeType="XML"
+              type="translate"
+              values="0 0; 0 -10; 0 0"
+              keyTimes="0; 0.85; 1"
+              dur="0.5s"
+              begin="0.8s"
+              repeatCount="1"
+              fill="freeze"
+            />
+          </g>
+        </svg>
+      </div>
+    </main>
+  </div>
+</div>
+<app-language-switcher />
