@@ -1,4 +1,3 @@
-// Em /Interfaces/ITransactionService.cs
 using PayWise.Server.Dtos.Transaction;
 
 namespace PayWise.Server.Interfaces
@@ -10,5 +9,6 @@ namespace PayWise.Server.Interfaces
         Task<TransactionDto?> CreateTransactionAsync(CreateTransactionDto createDto);
         Task<bool> UpdateTransactionAsync(int id, UpdateTransactionDto updateDto);
         Task<bool> DeleteTransactionAsync(int id);
+        Task<IEnumerable<TransactionDto>> GetTransactionsByUserIdAsync(int userId);
     }
 }

@@ -1,0 +1,167 @@
+<div class="wallet">
+  <ng-container *ngIf="!isForbidden; else forbiddenBlock">
+    <app-header></app-header>
+    <div class="wallet-content">
+      <app-sidebar></app-sidebar>
+      <main class="main-content">
+        <div class="top-cards-container">
+          <div class="card top-card">
+            <div class="card-header-gradient">
+              <div class="header-details">
+                <span class="name">{{
+                  userBanks.length > 0 ? userBanks[0].bankName : "Loading..."
+                }}</span>
+                <span class="number">***** **** 7492</span>
+              </div>
+            </div>
+            <div class="card-content-white">
+              <div class="balance-info">
+                <span class="label">{{ "WALLET.BALANCE" | translate }}</span>
+                <span class="amount">€ 8,756.40</span>
+              </div>
+              <div class="card-logo">
+                <svg
+                  width="30"
+                  height="20"
+                  viewBox="0 0 30 20"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <circle cx="10" cy="10" r="10" fill="#EA001B" />
+                  <circle cx="20" cy="10" r="10" fill="#FF5F00" opacity="0.8" />
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="card top-card">
+            <div class="card-header-gradient">
+              <div class="header-details">
+                <span class="name">{{
+                  userBanks.length > 1 ? userBanks[1].bankName : "Loading..."
+                }}</span>
+                <span class="number">***** **** 7376</span>
+              </div>
+            </div>
+            <div class="card-content-white">
+              <div class="balance-info">
+                <span class="label">{{ "WALLET.BALANCE" | translate }}</span>
+                <span class="amount">€ 1,546</span>
+              </div>
+              <div class="card-logo">
+                <svg
+                  width="30"
+                  height="20"
+                  viewBox="0 0 30 20"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <circle cx="10" cy="10" r="10" fill="#EA001B" />
+                  <circle cx="20" cy="10" r="10" fill="#FF5F00" opacity="0.8" />
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="card top-card">
+            <div class="card-header-gradient">
+              <div class="header-details">
+                <span class="name">{{
+                  userBanks.length > 2 ? userBanks[2].bankName : "Loading..."
+                }}</span>
+                <span class="number">***** **** 7256</span>
+              </div>
+            </div>
+            <div class="card-content-white">
+              <div class="balance-info">
+                <span class="label">{{ "WALLET.BALANCE" | translate }}</span>
+                <span class="amount">€ 2,546</span>
+              </div>
+              <div class="card-logo">
+                <svg
+                  width="30"
+                  height="20"
+                  viewBox="0 0 30 20"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <circle cx="10" cy="10" r="10" fill="#EA001B" />
+                  <circle cx="20" cy="10" r="10" fill="#FF5F00" opacity="0.8" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="bottom-cards-container">
+          <div class="card bottom-long-card card-details">
+            <div class="card-header">
+              <h2 class="card-title">{{ "WALLET.DETAILS" | translate }}</h2>
+              <mat-icon class="more-icon">more_horiz</mat-icon>
+            </div>
+            <div class="card-content-table">
+              <div class="table-header">
+                <span>{{ "WALLET.NUMBER" | translate }}</span>
+                <span>{{ "WALLET.NAME" | translate }}</span>
+                <span>{{ "WALLET.BALANCE_M" | translate }}</span>
+                <span>{{ "WALLET.STATUS" | translate }}</span>
+              </div>
+              <div class="table-row">
+                <span>{{ wallet?.walletId }}</span>
+                <span>{{ profile?.firstName }} {{ profile?.lastName }}</span>
+                <span>{{ wallet?.balance }} €</span>
+                <span class="status active">{{
+                  "WALLET.ACTIVE" | translate
+                }}</span>
+              </div>
+            </div>
+          </div>
+          <div class="card bottom-long-card card-limit">
+            <div class="card-header">
+              <h2 class="card-title">{{ "WALLET.LIMIT" | translate }}</h2>
+              <div class="hide-balance" (click)="toggleVisibility()">
+                <span>
+                  {{
+                    isBalanceHidden
+                      ? ("DASHBOARD.SHOW_BALANCE" | translate)
+                      : ("DASHBOARD.HIDE_BALANCE" | translate)
+                  }}
+                </span>
+                <mat-icon>{{
+                  isBalanceHidden ? "visibility_off" : "visibility"
+                }}</mat-icon>
+              </div>
+            </div>
+            <div class="card-content-limit">
+              <span
+                class="limit-amount"
+                [ngClass]="{ 'balance-blurred': isBalanceHidden }"
+                >€ 14,567.90</span
+              >
+              <span class="used-from"
+                >{{ "WALLET.USED_FROM" | translate }}
+                <span [ngClass]="{ 'balance-blurred': isBalanceHidden }"
+                  >{{ wallet?.balance }} €</span
+                ></span
+              >
+              <div class="progress-bar-container">
+                <div class="progress-segment red-segment"></div>
+                <div class="progress-segment blue-segment"></div>
+                <div class="progress-segment green-segment"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </ng-container>
+  <ng-template #forbiddenBlock>
+    <main class="main-content">
+      <section class="access-denied-card card">
+        <h2>{{ "WALLET.ACCESS_DENIED" | translate }}</h2>
+        <p>
+          {{ "WALLET.ACCESS_DENIED_DESC" | translate }}
+          <a href="/login">{{ "REGISTER.LOGIN" | translate }}</a>
+        </p>
+      </section>
+    </main>
+  </ng-template>
+</div>
+<app-language-switcher />

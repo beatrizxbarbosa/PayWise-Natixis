@@ -19,6 +19,23 @@ import { TranslateModule } from '@ngx-translate/core';
 import { TranslateService } from '@ngx-translate/core';
 import { UserService } from '../../services/user.service';
 import { UserProfile } from '../../models/userprofile';
+import { BankService, UserBankDetailsDto } from '../../services/bank.service';
+import { TransactionsTableComponent } from '../../shared/transactions-table/transactions-table.component';
+import { WalletService } from '../../services/wallet.service';
+import { Wallet } from '../../models/wallet';
+
+interface BankDisplay extends UserBankDetailsDto {
+  icon: string;
+}
+
+const BANK_ICONS: { [key: string]: string } = {
+  'CITIZENS NATIONAL BANK': 'account_balance',
+  'Banco de Investimento Global SA, Sucursal en España': 'currency_exchange',
+  'REGIONS BANK': 'credit_card',
+  'Magyar Export-Import Bank Zártkörűen Működő Rt.': 'apartment',
+  MoneyTree: 'savings',
+  NatBank: 'home',
+};
 
 @Component({
   selector: 'app-dashboard',
@@ -36,6 +53,7 @@ import { UserProfile } from '../../models/userprofile';
     MatCheckboxModule,
     TranslateModule,
     LanguageSwitcherComponent,
+    TransactionsTableComponent,
   ],
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.scss'],
@@ -51,25 +69,43 @@ export class DashboardComponent implements OnInit, AfterViewInit {
   ];
   dataSource = new MatTableDataSource<Transaction>([]);
   selection = new SelectionModel<Transaction>(true, []);
+  wallet?: Wallet;
   profile?: UserProfile;
-
+  banks: BankDisplay[] = [];
   isBalanceHidden = false;
+
+  transactionsDataSource = new MatTableDataSource<Transaction>([]);
 
   constructor(
     private transactionService: TransactionService,
+    private walletService: WalletService,
     private userService: UserService,
-    private translate: TranslateService
+    private translate: TranslateService,
+    private bankService: BankService
   ) {}
 
   ngOnInit() {
+    this.fetchWallet();
     this.fetchUser();
     this.fetchTransactions();
+  }
+
+  fetchWallet() {
+    this.walletService.getMyWallet().subscribe({
+      next: (data) => {
+        this.wallet = data;
+      },
+      error: (err) => {
+        console.error('Error fetching wallet:', err);
+      },
+    });
   }
 
   fetchUser() {
     this.userService.getUserProfile().subscribe({
       next: (data) => {
         this.profile = data;
+        this.fetchBanks();
       },
       error: (err) => {
         console.error('Error fetching user profile:', err);
@@ -85,6 +121,24 @@ export class DashboardComponent implements OnInit, AfterViewInit {
       error: (err) => {
         console.error('Error fetching transactions:', err);
       },
+    });
+  }
+
+  fetchBanks() {
+    if (!this.profile) {
+      console.error('No user profile loaded yet.');
+      return;
+    }
+
+    const userId = this.profile.userId;
+    this.bankService.getUserBankDetails(userId).subscribe({
+      next: (data: UserBankDetailsDto[]) => {
+        this.banks = data.map((bankDto) => ({
+          ...bankDto,
+          icon: BANK_ICONS[bankDto.bankName] || 'account_balance',
+        }));
+      },
+      error: (err) => console.error('Error fetching banks:', err),
     });
   }
 

@@ -71,5 +71,17 @@
     "PROFILE": "Profile",
     "INBOX": "Inbox",
     "SETTINGS": "Settings"
+  },
+
+  "WALLET": {
+    "BALANCE": "Balance",
+    "DETAILS": "Wallet Details",
+    "NUMBER": "NUMBER",
+    "NAME": "NAME",
+    "BALANCE_M": "BALANCE",
+    "STATUS": "STATUS",
+    "ACTIVE": "ACTIVE",
+    "LIMIT": "Wallet Limit",
+    "USED_FROM": "Used from"
   }
 }

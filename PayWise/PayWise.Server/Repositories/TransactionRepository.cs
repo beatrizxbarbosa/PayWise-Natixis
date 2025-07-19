@@ -1,11 +1,8 @@
-// Em /Repositories/TransactionRepository.cs
 using Microsoft.EntityFrameworkCore;
 using PayWise.Server.Models;
 using PayWise.Server.Interfaces;
 
-
 namespace PayWise.Server.Repositories;
-
 public class TransactionRepository : ITransactionRepository
 {
     private readonly PayWiseContext _context;
@@ -46,9 +43,16 @@ public class TransactionRepository : ITransactionRepository
     {
         return await _context.SaveChangesAsync() > 0;
     }
-    
+
     public async Task<bool> HasTransactionsForWalletAsync(int walletId)
     {
         return await _context.Transactions.AnyAsync(t => t.WalletId == walletId);
     }
+    
+    public async Task<IEnumerable<Transaction>> GetByUserIdAsync(int userId)
+        {
+            return await _context.Transactions
+                .Where(t => t.Wallet != null && t.Wallet.User != null && t.Wallet.User.UserId == userId)
+                .ToListAsync();
+        }
 }
