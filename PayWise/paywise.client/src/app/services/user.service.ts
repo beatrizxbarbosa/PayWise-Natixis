@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable, of } from 'rxjs';
 import { filter, map, tap } from 'rxjs/operators';
 import { UserProfile } from '../models/userprofile';
+import { User } from '../auth/components/register/model/user';
 
 @Injectable({
   providedIn: 'root',
@@ -34,5 +35,14 @@ export class UserService {
     } else {
       return this.getUserProfile().pipe(map((profile) => profile.userId));
     }
+  }
+
+  getUsers(): Observable<User[]> {
+    return this.http.get<User[]>(`${this.apiUrl}/`)
+      .pipe(
+        tap((users) => {
+          return users;
+        })
+      );
   }
 }

@@ -63,6 +63,30 @@
     "BANK_ACCOUNTS": "Bank Accounts"
   },
 
+  "USERS": {
+    "EMAIL": "Email",
+    "USERNAME": "Username",
+    "USERID": "User ID",
+    "FIRST_NAME": "First Name",
+    "LAST_NAME": "Last Name",
+    "DATE_OF_BIRTH": "Date of Birth",
+    "PHONE": "Phone",
+    "TIN": "TIN",
+    "ROLE": "Role",
+    "STATUS": "Status",
+    "ACTIVE": "Active",
+    "INACTIVE": "Inactive",
+    "BLOCKED": "Blocked",
+    "UNKNOWN": "Unknown",
+    "ADMIN": "Admin",
+    "USER": "User",
+    "EDIT": "Edit",
+    "DELETE": "Delete",
+    "ADD_USER": "Add User",
+    "ADD_USER_DESCRIPTION": "Fill in the details below to create a new user.",
+    "SAVE": "Save"
+  },
+
   "SIDEBAR": {
     "DASHBOARD": "Dashboard",
     "WALLET": "Wallet",
@@ -72,7 +96,8 @@
     "SETTINGS_TITLE": "Settings",
     "PROFILE": "Profile",
     "INBOX": "Inbox",
-    "SETTINGS": "Settings"
+    "SETTINGS": "Settings",
+    "USERS": "Users"
   },
 
   "WALLET": {

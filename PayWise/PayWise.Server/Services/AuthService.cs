@@ -8,15 +8,31 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
+using Microsoft.AspNetCore.Http;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Http.HttpResults;
 
 namespace PayWise.Server.Services
 {
-    public class AuthService(PayWiseContext context, IConfiguration configuration) : IAuthService
+    public class AuthService : IAuthService
     {
+
+        private readonly PayWiseContext context;
+        private readonly IConfiguration configuration;
+        private readonly IHttpContextAccessor httpContextAccessor;
+
+        public AuthService(PayWiseContext context, IConfiguration configuration, IHttpContextAccessor httpContextAccessor)
+        {
+            this.context = context;
+            this.configuration = configuration;
+            this.httpContextAccessor = httpContextAccessor;
+        }
+
         public async Task<string?> LoginAsync(UserLoginDto request)
         {
             var user = await context.Users.FirstOrDefaultAsync(u => u.Email == request.Email);
-            if (user is null) {
+            if (user is null)
+            {
                 return null;
             }
             if (new PasswordHasher<User>().VerifyHashedPassword(user, user.PasswordHash, request.Password)
@@ -30,12 +46,13 @@ namespace PayWise.Server.Services
 
         public async Task<UserProfileDto?> RegisterAsync(UserDto request)
         {
-            if (await context.Users.AnyAsync(u => u.Email == request.Email)) {
+            if (await context.Users.AnyAsync(u => u.Email == request.Email))
+            {
                 return null;
             }
 
             if (string.IsNullOrWhiteSpace(request.Nif))
-        request.Nif = null;
+                request.Nif = null;
 
             var user = new User();
             var hashedPassword = new PasswordHasher<User>()
@@ -47,10 +64,20 @@ namespace PayWise.Server.Services
             user.LastName = request.LastName;
             user.DateOfBirth = request.DateOfBirth;
             user.Nif = request.Nif;
-            user.UserName = $"{request.FirstName} {request.LastName}";
-            user.UserRole = request.UserRole;
-            context.Users.Add(user);
+            user.UserName = "";
 
+            var currentUser = httpContextAccessor.HttpContext?.User;
+
+            if (currentUser?.Identity != null && currentUser.Identity.IsAuthenticated && currentUser.IsInRole("Admin"))
+            {
+                user.UserRole = request.UserRole;
+            }
+            else
+            {
+                user.UserRole = UserRole.User;
+            }
+
+            context.Users.Add(user);
             await context.SaveChangesAsync();
 
             return new UserProfileDto

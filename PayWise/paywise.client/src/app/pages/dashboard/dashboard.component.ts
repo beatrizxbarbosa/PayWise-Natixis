@@ -6,7 +6,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatCardModule } from '@angular/material/card';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatIconModule } from '@angular/material/icon';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { HeaderComponent } from '../../shared/header/header.component';
 import { SidebarComponent } from '../../shared/sidebar/sidebar.component';
@@ -23,6 +23,7 @@ import { BankService, UserBankDetailsDto } from '../../services/bank.service';
 import { TransactionsTableComponent } from '../../shared/transactions-table/transactions-table.component';
 import { WalletService } from '../../services/wallet.service';
 import { Wallet } from '../../models/wallet';
+import { AuthService } from '../../services/auth-service';
 
 interface BankDisplay extends UserBankDetailsDto {
   icon: string;
@@ -66,6 +67,7 @@ export class DashboardComponent implements OnInit, AfterViewInit {
   profile?: UserProfile;
   banks: BankDisplay[] = [];
   isBalanceHidden = false;
+  isAdmin: boolean = false;
 
   transactionsDataSource = new MatTableDataSource<Transaction>([]);
 
@@ -74,10 +76,18 @@ export class DashboardComponent implements OnInit, AfterViewInit {
     private walletService: WalletService,
     private userService: UserService,
     private translate: TranslateService,
-    private bankService: BankService
+    private bankService: BankService,
+    private authService: AuthService,
+    private router: Router
   ) {}
 
   ngOnInit() {
+    this.isAdmin = this.authService.isAdmin();
+  
+    if(this.isAdmin){
+      this.router.navigate(['/admin']);
+    }
+
     this.fetchWallet();
     this.fetchUser();
     this.fetchTransactions();

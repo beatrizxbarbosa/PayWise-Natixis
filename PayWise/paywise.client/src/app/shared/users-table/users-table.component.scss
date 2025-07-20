@@ -1,0 +1,65 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.table-container {
+  overflow-y: auto;
+  padding: 0 2rem 1.5rem 2rem;
+  overflow-x: auto;
+  flex: 1 1 auto;
+  min-width: 0;
+
+  table {
+    width: 100%;
+    background-color: transparent;
+    border-collapse: collapse;
+
+    ::ng-deep .mat-mdc-header-cell {
+      color: #cbd5e1 !important;
+      font-weight: bold;
+    }
+
+    ::ng-deep .mat-mdc-cell {
+      color: #cbd5e1;
+    }
+
+    .mat-header-cell {
+      color: #cbd5e1;
+      font-weight: bold;
+      padding: 1rem 0;
+      border-bottom: none;
+      text-align: left;
+    }
+
+    .mat-cell {
+      color: #cbd5e1;
+      font-weight: normal;
+      padding: 1rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: left;
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      .table-container table {
+        table-layout: fixed;
+      }
+    }
+
+    .amount-negative {
+      color: #ef4444;
+    }
+
+    .amount-positive {
+      color: #22c55e;
+    }
+
+    .mat-elevation-z0 {
+      box-shadow: none;
+    }
+  }
+}
