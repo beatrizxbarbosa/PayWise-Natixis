@@ -1,6 +1,6 @@
 export interface Wallet {
-  "walletId": string,
-  "balance": string,
-  "userId": string,
-  "userName": string
+  walletId?: number;
+  balance: number;
+  userId: number;
+  userName: string;
 }

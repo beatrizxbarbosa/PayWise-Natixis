@@ -23,7 +23,7 @@ import { BankService, UserBankDetailsDto } from '../../services/bank.service';
 import { WalletService } from '../../services/wallet.service';
 import { Wallet } from '../../models/wallet';
 import { UsersTableComponent } from '../../shared/users-table/users-table.component';
-import { User } from '../../auth/components/register/model/user';
+import { UpdateUserRequest } from '../../auth/components/register/model/user';
 import { AuthService } from '../../services/auth-service';
 
 interface BankDisplay extends UserBankDetailsDto {
@@ -57,14 +57,15 @@ const BANK_ICONS: { [key: string]: string } = {
     RouterModule,
     LanguageSwitcherComponent,
     UsersTableComponent,
+    
   ],
   templateUrl: './admin.component.html',
   styleUrls: ['./admin.component.scss'],
 })
 export class AdminComponent implements OnInit, AfterViewInit {
 
-  dataSource = new MatTableDataSource<User>([]);
-  selection = new SelectionModel<User>(true, []);
+  dataSource = new MatTableDataSource<UserProfile>([]);
+  selection = new SelectionModel<UserProfile>(true, []);
   wallet?: Wallet;
   profile?: UserProfile;
   banks: BankDisplay[] = [];
@@ -75,7 +76,8 @@ export class AdminComponent implements OnInit, AfterViewInit {
 
   constructor(
     private authService: AuthService,
-    private router: Router
+    private router: Router,
+    private userService: UserService,
   ) {}
 
   ngOnInit() {
@@ -190,4 +192,5 @@ export class AdminComponent implements OnInit, AfterViewInit {
       options: options as any,
     });
   }
+
 }

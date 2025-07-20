@@ -14,10 +14,24 @@ public class UserService : IUserService
         _httpContextAccessor = httpContextAccessor;
     }
 
-    private int GetCurrentUserId()
+    public int GetCurrentUserId()
     {
         var userIdStr = _httpContextAccessor.HttpContext?.User?.FindFirst(ClaimTypes.NameIdentifier)?.Value;
         return int.TryParse(userIdStr, out int userId) ? userId : 0;
+    }
+
+    public bool UserIsAdmin()
+    {
+        var currentUser = _httpContextAccessor.HttpContext?.User;
+
+        if (currentUser?.Identity != null && currentUser.Identity.IsAuthenticated && currentUser.IsInRole("Admin"))
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
     }
 
     public async Task<UserProfileDto?> GetUserProfileAsync()
@@ -28,7 +42,7 @@ public class UserService : IUserService
 
         return new UserProfileDto
         {
-            UserId = user.UserId,           
+            UserId = user.UserId,
             UserName = user.UserName,
             Email = user.Email,
             Phone = user.Phone,
@@ -36,26 +50,31 @@ public class UserService : IUserService
             LastName = user.LastName,
             Nif = user.Nif,
             DateOfBirth = user.DateOfBirth,
-            UserRole = user.UserRole
+            UserRole = user.UserRole,
+            UserStatus = user.UserStatus
         };
     }
 
-    public async Task<bool> UpdateUserProfileAsync(UpdateUserDto dto)
+    public async Task<bool> UpdateUserProfileAsync(int userId, UpdateUserDto dto)
     {
-        var user = await _userRepository.GetByIdAsync(GetCurrentUserId());
+        var user = await _userRepository.GetByIdAsync(userId);
         if (user == null)
             return false;
 
-        user.Email = dto.Email;
-        user.UserName = dto.UserName;
-        user.Phone = dto.Phone;
+        user.Email = string.IsNullOrWhiteSpace(dto.Email) ? user.Email : dto.Email;
+        user.UserName = string.IsNullOrWhiteSpace(dto.UserName) ? user.UserName : dto.UserName;
+        user.Phone = string.IsNullOrWhiteSpace(dto.Phone) ? user.Phone : dto.Phone;
+        user.Nif = string.IsNullOrWhiteSpace(dto.Nif) ? user.Nif : dto.Nif;
+        user.UserRole = dto.UserRole == null ? user.UserRole : (UserRole)dto.UserRole;
+        user.UserStatus = dto.UserStatus == null ? user.UserStatus : (UserStatus)dto.UserStatus;
+
         _userRepository.Update(user);
         return await _userRepository.SaveChangesAsync();
     }
 
-    public async Task<bool> SetUserStatusAsync(UserStatusUpdateDto dto)
+    public async Task<bool> SetUserStatusAsync(int userId, UserStatusUpdateDto dto)
     {
-        var user = await _userRepository.GetByIdAsync(GetCurrentUserId());
+        var user = await _userRepository.GetByIdAsync(userId);
         if (user == null)
             return false;
 

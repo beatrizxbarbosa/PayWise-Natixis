@@ -69,8 +69,6 @@ export class DashboardComponent implements OnInit, AfterViewInit {
   isBalanceHidden = false;
   isAdmin: boolean = false;
 
-  transactionsDataSource = new MatTableDataSource<Transaction>([]);
-
   constructor(
     private transactionService: TransactionService,
     private walletService: WalletService,
@@ -90,7 +88,7 @@ export class DashboardComponent implements OnInit, AfterViewInit {
 
     this.fetchWallet();
     this.fetchUser();
-    this.fetchTransactions();
+    //this.fetchTransactions();
   }
 
   fetchWallet() {
@@ -112,17 +110,6 @@ export class DashboardComponent implements OnInit, AfterViewInit {
       },
       error: (err) => {
         console.error('Error fetching user profile:', err);
-      },
-    });
-  }
-
-  fetchTransactions() {
-    this.transactionService.getTransactions().subscribe({
-      next: (data) => {
-        this.dataSource.data = data;
-      },
-      error: (err) => {
-        console.error('Error fetching transactions:', err);
       },
     });
   }
@@ -157,20 +144,6 @@ export class DashboardComponent implements OnInit, AfterViewInit {
   get isForbidden(): boolean {
     const token = localStorage.getItem('token');
     return !token;
-  }
-
-  isAllRowsSelected() {
-    const numSelected = this.selection.selected.length;
-    const numRows = this.dataSource.data.length;
-    return numSelected === numRows;
-  }
-
-  toggleAllRows() {
-    if (this.isAllRowsSelected()) {
-      this.selection.clear();
-    } else {
-      this.selection.select(...this.dataSource.data);
-    }
   }
 
   ngAfterViewInit(): void {

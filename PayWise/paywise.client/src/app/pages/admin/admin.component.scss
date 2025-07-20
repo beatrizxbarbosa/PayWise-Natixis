@@ -15,7 +15,6 @@
       app-sidebar {
         width: 190px;
         flex-shrink: 0;
-        padding: 1rem;
       }
   
       .main-content {
@@ -23,7 +22,6 @@
         grid-template-columns: 2fr 1fr;
         grid-template-rows: auto auto;
         gap: 2rem;
-        padding: 0.5rem 1rem 1rem 1rem;
         flex: 1;
   
         .greeting-card {

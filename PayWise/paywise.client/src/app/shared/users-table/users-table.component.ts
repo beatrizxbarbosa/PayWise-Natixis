@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatTableModule, MatTableDataSource } from '@angular/material/table';
 import { MatCheckboxModule } from '@angular/material/checkbox';
@@ -6,26 +6,48 @@ import { SelectionModel } from '@angular/cdk/collections';
 import { TranslateModule } from '@ngx-translate/core';
 import { TranslateService } from '@ngx-translate/core';
 import { UserService } from '../../services/user.service';
-import { User } from '../../auth/components/register/model/user';
+import { UpdateUserRequest } from '../../auth/components/register/model/user';
 import { MatIconModule } from '@angular/material/icon';
+import { UserProfile } from '../../models/userprofile';
+import { MatIconButton } from '@angular/material/button';
+import { MatTooltip, MatTooltipModule } from '@angular/material/tooltip';
+import { UserRole } from '../../auth/components/register/enum/user-role.enum';
+import { UserStatus } from '../../auth/components/register/enum/user-status.enum';
+import { MatToolbarModule } from '@angular/material/toolbar';
 @Component({
   selector: 'users-table',
   standalone: true,
-  imports: [CommonModule, MatTableModule, MatCheckboxModule, TranslateModule, MatIconModule],
+  imports: [
+    CommonModule,
+    MatTableModule, 
+    MatCheckboxModule, 
+    TranslateModule, 
+    MatIconModule, 
+    MatIconButton,
+    MatTooltipModule,
+    MatToolbarModule
+  ],
   templateUrl: './users-table.component.html',
   styleUrls: ['./users-table.component.scss'],
 })
 export class UsersTableComponent {
-  @Input() dataSource: MatTableDataSource<User> =
-    new MatTableDataSource<User>();
+  @Input() dataSource: MatTableDataSource<UserProfile> =
+    new MatTableDataSource<UserProfile>();
   @Input() enableSelection: boolean = false;
 
-  selection = new SelectionModel<User>(true, []);
+  @Input() showAdminActions: boolean = false;
+
+  @Output() upgradeToAdmin = new EventEmitter<UserProfile>(); // <--- Emit UserProfile
+  @Output() toggleUserStatus = new EventEmitter<UserProfile>(); // <--- Emit UserProfile
+  @Output() blockUser = new EventEmitter<UserProfile>(); // <--- Emit UserProfile
+
+  
+  selection = new SelectionModel<UserProfile>(true, []);
   displayedColumns: string[] = [];
 
   constructor(
     private translate: TranslateService,
-    private usersService: UserService
+    private userService: UserService
   ) {}
 
   ngOnInit() {
@@ -46,6 +68,7 @@ export class UsersTableComponent {
       this.displayedColumns.unshift('select');
     }
 
+    this.displayedColumns.push('actions');
 
     this.fetchUsers();
   }
@@ -59,7 +82,7 @@ export class UsersTableComponent {
   }
 
   fetchUsers() {
-    this.usersService.getUsers().subscribe({
+    this.userService.getUsers().subscribe({
       next: (data) => {
         this.dataSource.data = data;
       },
@@ -69,6 +92,7 @@ export class UsersTableComponent {
     });
   }
 
+  
   isAllRowsSelected() {
     const numSelected = this.selection.selected.length;
     const numRows = this.dataSource.data.length;
@@ -78,28 +102,60 @@ export class UsersTableComponent {
   toggleAllRows() {
     if (this.isAllRowsSelected()) {
       this.selection.clear();
-      return;
+    } else {
+      this.selection.select(...this.dataSource.data);
     }
-    this.selection.select(...this.dataSource.data);
   }
 
-  blockUser(userId: string) {
-    // Logic to block the user.
-    // Example: this.userService.blockUser(userId).subscribe(...);
-    console.log(`Blocking user with ID: ${userId}`);
+  getUserRoleString(roleNumber: number): string {
+    return roleNumber === 0 ? 'Admin' : 'User';
+  }
+
+  onUpgradeToAdmin(user: UserProfile): void { 
+    if (confirm(`Are you sure you want to upgrade ${user.userName} to Admin?`)) {
+
+      this.userService.updateUserRole(user.userId, UserRole.Admin).subscribe({
+        next: () => {
+          console.log(`User ${user.userName} upgraded to admin.`);
+          this.fetchUsers();
+        },
+        error: (err) => {
+          console.error(`Error upgrading ${user.userName} to admin:`, err);
+        },
+      });
+    }
+  }
+
+  onToggleUserStatus(user: UserProfile): void { 
+
+    const newStatus = user.userStatus === UserStatus.Active ? UserStatus.Disabled : UserStatus.Active;
+
+    if (confirm(`Are you sure you want to change ${user.userName}'s status to ${newStatus}?`)) {
+      this.userService.updateUserStatus(user.userId, newStatus).subscribe({ // <--- Pass userId (number)
+        next: () => {
+          console.log(`User ${user.userName} status changed to ${newStatus}.`);
+          this.fetchUsers();
+        },
+        error: (err) => {
+          console.error(`Error changing ${user.userName}'s status:`, err);
+        },
+      });
+    }
+  }
+
+  onBlockUser(user: UserProfile): void { 
+
+    if (confirm(`Are you sure you want to block ${user.userName}? This action cannot be easily undone.`)) {
+      this.userService.updateUserStatus(user.userId, UserStatus.Blocked).subscribe({ 
+        next: () => {
+          console.log(`User ${user.userName} blocked.`);
+          this.fetchUsers();
+        },
+        error: (err) => {
+          console.error(`Error blocking ${user.userName}:`, err);
+        },
+      });
+    }
   }
   
-  toggleActiveStatus(userId: string, currentStatus: number) {
-    // Logic to toggle the user's active/inactive status.
-    const newStatus = currentStatus === 0 ? 1 : 0; // 0 for active, 1 for inactive
-    // Example: this.userService.updateUserStatus(userId, newStatus).subscribe(...);
-    console.log(`Toggling status for user ${userId} to ${newStatus}`);
-  }
-  
-  switchUserRole(userId: string, currentRole: number) {
-    // Logic to switch the user's role between admin and user.
-    const newRole = currentRole === 0 ? 1 : 0; // 0 for admin, 1 for user
-    // Example: this.userService.updateUserRole(userId, newRole).subscribe(...);
-    console.log(`Switching role for user ${userId} to ${newRole}`);
-  }
 }

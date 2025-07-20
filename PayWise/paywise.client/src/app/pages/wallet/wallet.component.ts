@@ -110,7 +110,7 @@ export class WalletComponent implements OnInit {
   }
 
   fetchTransactions() {
-    this.transactionService.getTransactions().subscribe({
+    this.transactionService.getMyTransactions().subscribe({
       next: (data) => {
         this.dataSource.data = data;
       },

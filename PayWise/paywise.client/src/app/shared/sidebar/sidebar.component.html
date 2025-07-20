@@ -1,4 +1,4 @@
-<mat-card class="sidebar-card">
+<mat-card class="sidebar-card" [ngClass]="{'admin-sidebar-override': isAdmin}">
   
   <ng-container *ngIf="!isAdmin; else adminBlock">
     
@@ -61,6 +61,10 @@
       <mat-list-item routerLink="/admin" routerLinkActive="active">
         <mat-icon class="sidebar-icon">admin_panel_settings</mat-icon>
         <span class="sidebar-title">{{ 'SIDEBAR.USERS' | translate }}</span>
+      </mat-list-item>
+      <mat-list-item routerLink="/admin/transactions" routerLinkActive="active">
+        <mat-icon class="sidebar-icon">admin_panel_settings</mat-icon>
+        <span class="sidebar-title">{{ 'SIDEBAR.TRANSACTIONS' | translate }}</span>
       </mat-list-item>
     </mat-nav-list>
   </ng-template>
