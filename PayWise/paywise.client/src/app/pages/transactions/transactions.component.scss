@@ -1,5 +1,3 @@
-/* transactions-page.scss */
-
 html,
 body {
   margin: 0;
@@ -40,37 +38,33 @@ body {
 }
 
 .content-wrapper .main-content {
-  flex-grow: 1; /* Allows main-content to fill available vertical space */
+  flex-grow: 1;
   justify-content: flex-start;
   align-items: flex-start;
-  flex-direction: column; /* Stack children vertically */
+  flex-direction: column;
 
   padding-left: calc(25px + 190px + 2rem);
   padding-right: 2rem;
   padding-top: 1rem;
   padding-bottom: 1rem;
 
-  overflow-y: auto; /* This will make the main-content scroll if its children overflow */
-  overflow-x: hidden; /* Prevent horizontal scroll on the main content area */
+  overflow-y: auto;
+  overflow-x: hidden;
   background: transparent;
 }
-
-/* NEW: Styles for the main transactions page card (using the renamed class) */
 .content-wrapper .main-content .transactions-page-card {
   background-color: #314f79;
   border-radius: 20px;
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
     0 2px 4px -1px rgba(0, 0, 0, 0.06);
 
-  flex-grow: 1; /* IMPORTANT: Allows this card to take all available space in main-content */
-  display: flex; /* Make it a flex container */
-  flex-direction: column; /* Stack toolbar and app-transactions-table vertically */
-  padding: 0; /* No padding on the card itself, padding is handled by table-container */
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
   box-sizing: border-box;
-  /* REMOVED: height: 100%; and overflow: hidden; from here */
 }
 
-/* Adjust selectors for the toolbar to target the new card class */
 .transactions-page-card .transactions-toolbar {
   background-color: transparent;
   color: #cbd5e1;
@@ -78,7 +72,7 @@ body {
   padding: 1.5rem 2rem 0.5rem 2rem;
   border-top-left-radius: 20px;
   border-top-right-radius: 20px;
-  flex: 0 0 auto; /* Toolbar takes its natural height, doesn't grow/shrink */
+  flex: 0 0 auto;
 }
 
 .transactions-page-card .transactions-toolbar h2.transactions-title {
@@ -89,22 +83,9 @@ body {
   color: #cbd5e1 !important;
 }
 
-/* Ensure app-transactions-table can grow within its parent card */
 app-transactions-table {
   display: flex;
   flex-direction: column;
-  flex: 1 1 auto; /* IMPORTANT: Allows app-transactions-table to fill remaining space in transactions-page-card */
-  min-height: 0; /* Prevents flex item from overflowing its container */
+  flex: 1 1 auto;
+  min-height: 0;
 }
-
-/* No changes needed in transaction-table shared component's own SCSS.
-   It already has:
-   .table-container {
-     overflow-y: auto;
-     padding: 0 2rem 1.5rem 2rem;
-     overflow-x: auto;
-     flex: 1 1 auto;
-     min-width: 0;
-   }
-   This is where the actual table scroll will happen.
-*/

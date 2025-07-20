@@ -3,84 +3,79 @@
   flex-direction: column;
   flex: 1 1 auto;
   min-height: 0;
-  margin: 0; /* Adjust this if the table is directly a grid item */
+  margin: 0;
 }
 
-/* New: Mimic dashboard card styling */
 .table-card {
-  background-color: #1e293b; /* Dashboard card background color */
-  border-radius: 20px; /* Consistent border-radius */
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), /* Dashboard box-shadow */
+  background-color: #1e293b;
+  border-radius: 20px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
     0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  display: flex; /* Allow flex layout for toolbar and table container */
+  display: flex;
   flex-direction: column;
-  height: 100%; /* Ensure it fills its container */
-  box-sizing: border-box; /* Include padding/border in height */
+  height: 100%;
+  box-sizing: border-box;
 }
 
-/* New: Style for the table toolbar, similar to transactions-toolbar */
 .table-toolbar {
   background-color: transparent;
   color: #cbd5e1;
   height: auto;
-  padding: 1.5rem 2rem 0.5rem 2rem; 
+  padding: 1.5rem 2rem 0.5rem 2rem;
   border-top-left-radius: 20px;
   border-top-right-radius: 20px;
-  flex: 0 0 auto; /* Prevent toolbar from shrinking */
+  flex: 0 0 auto;
 }
 
 .table-title {
   margin: 0;
-  font-size: 0.9rem; /* Smaller font for title, consistent with dashboard */
+  font-size: 0.9rem;
   opacity: 0.7;
   font-weight: 500;
   color: #cbd5e1 !important;
 }
 
 .table-container {
-  overflow-y: auto; /* Keeps scroll behavior */
-  padding: 0 1rem 1.5rem 2rem; /* Consistent padding with dashboard tables */
+  overflow-y: auto;
+  padding: 0 1rem 1.5rem 2rem;
   overflow-x: auto;
-  flex: 1 1 auto; /* Allows table to fill remaining space and scroll */
+  flex: 1 1 auto;
   min-width: 0;
 }
 
 table {
   width: 100%;
-  background-color: transparent; /* Keep background transparent to show card background */
+  background-color: transparent;
   border-collapse: collapse;
 
-  /* Global styles for Material table headers and cells */
   ::ng-deep .mat-mdc-header-row {
-    color: #f8fafc !important; /* STRONGER/MORE WHITE HEADER COLOR */
+    color: #f8fafc !important;
     font-weight: bold;
     font-size: 0.85rem;
-    opacity: 1; /* Full opacity for stronger white */
+    opacity: 1;
     padding: 1rem 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.15); /* Slightly stronger separator */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
     text-align: left;
   }
 
-  /* Ensure the Actions header matches other headers */
   th.mat-header-cell {
-    color: #f8fafc !important; /* Apply the same strong white color */
+    color: #f8fafc !important;
   }
 
 
   ::ng-deep .mat-mdc-cell {
-    color: #cbd5e1; /* Lighter body text */
+    color: #cbd5e1;
     font-weight: normal;
     padding: 1rem 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08); /* Fainter separator */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     text-align: left;
   }
 
-  /* Specific styles for .mat-header-cell and .mat-cell to ensure override */
   .mat-header-cell {
-    color: #f8fafc; /* STRONGER/MORE WHITE HEADER COLOR */
+    color: #f8fafc;
     font-weight: bold;
     padding: 1rem 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.15); /* Match ::ng-deep */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
     text-align: left;
   }
 
@@ -88,58 +83,54 @@ table {
     color: #cbd5e1;
     font-weight: normal;
     padding: 1rem 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08); /* Match ::ng-deep */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     text-align: left;
   }
 
-  /* Remove bottom border for the last cell in a row */
   .mat-row:last-child .mat-cell {
     border-bottom: none;
   }
 
-  /* Apply subtle hover effect to rows, similar to bank accounts list */
   .mat-row {
     transition: background-color 0.2s ease;
-    cursor: pointer; /* Indicate interactivity */
+    cursor: pointer;
   }
 
   .mat-row:hover {
-    background-color: rgba(255, 255, 255, 0.05); /* Faint highlight on hover */
+    background-color: rgba(255, 255, 255, 0.05);
   }
 
-  /* Make userId and userName bold */
   .mat-column-userId,
   .mat-column-userName {
     font-weight: bold;
-    color: #e2e8f0; /* Slightly whiter to emphasize boldness */
+    color: #e2e8f0;
   }
 
-  /* Status pill styles */
   .status-pill {
-    display: inline-flex; /* Use inline-flex to allow content to dictate width */
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.3rem 0.7rem; /* Adjust padding for desired pill size */
-    border-radius: 9999px; /* Large border-radius for pill shape */
-    font-size: 0.8rem; /* Smaller font for status */
-    font-weight: 600; /* Slightly bolder text */
-    white-space: nowrap; /* Prevent text wrapping */
-    text-transform: uppercase; /* Optional: Make status text uppercase */
+    padding: 0.3rem 0.7rem;
+    border-radius: 9999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+    text-transform: uppercase;
   }
 
   .status-active {
-    background-color: rgba(34, 197, 94, 0.2); /* Green with some transparency */
-    color: #22c55e; /* Green text */
+    background-color: rgba(34, 197, 94, 0.2);
+    color: #22c55e;
   }
 
   .status-blocked {
-    background-color: rgba(239, 68, 68, 0.2); /* Red with some transparency */
-    color: #ef4444; /* Red text */
+    background-color: rgba(239, 68, 68, 0.2);
+    color: #ef4444;
   }
 
   .status-disabled {
-    background-color: rgba(100, 116, 139, 0.2); /* Gray/blue-gray with some transparency */
-    color: #94a3b8; /* Gray/blue-gray text */
+    background-color: rgba(100, 116, 139, 0.2);
+    color: #94a3b8;
   }
 
 
@@ -152,48 +143,42 @@ table {
   }
 
   .mat-elevation-z0 {
-    box-shadow: none; /* Keep this to remove default Material shadow */
+    box-shadow: none;
   }
 
-  /* Style for action buttons */
   .action-buttons {
     display: flex;
-    gap: 0.5rem; /* Space between buttons */
+    gap: 0.5rem;
   }
 
   .action-buttons button mat-icon {
-    color: #aebed6; /* Softer icon color */
-    font-size: 1.25rem; /* Slightly larger for better visibility */
+    color: #aebed6;
+    font-size: 1.25rem;
   }
 
-  /* Adjust primary/warn/accent colors for icons if needed to match dashboard palette */
-  /* These should probably be adjusted at a global theme level if possible */
   [color="primary"] {
-    color: #9e9eda !important; /* Dashboard accent color for primary */
+    color: #9e9eda !important;
   }
   [color="warn"] {
-    color: #ef4444 !important; /* Keep your existing warn color */
+    color: #ef4444 !important;
   }
   [color="accent"] {
-    color: #22c55e !important; /* Keep your existing positive color */
+    color: #22c55e !important;
   }
 }
 
-/* Adjust checkbox styles to fit the dark theme */
-/* These styles might already be in your global theme or a shared stylesheet. */
-/* If not, include them here: */
 ::ng-deep .mat-mdc-checkbox.mat-primary .mat-mdc-checkbox-background {
-  background-color: #cbd5e1; /* Light background for checkbox when unchecked */
+  background-color: #cbd5e1;
 }
 
 ::ng-deep .mat-mdc-checkbox.mat-primary .mat-mdc-checkbox-checkmark {
-  color: #314f79; /* Darker checkmark color */
+  color: #314f79;
 }
 
 ::ng-deep .mat-mdc-checkbox.mat-primary.mat-mdc-checkbox-checked .mat-mdc-checkbox-background {
-  background-color: #9e9eda; /* Accent color for checked checkbox */
+  background-color: #9e9eda;
 }
 
 ::ng-deep .mat-mdc-checkbox.mat-primary.mat-mdc-checkbox-indeterminate .mat-mdc-checkbox-background {
-    background-color: #9e9eda; /* Accent color for indeterminate checkbox */
+    background-color: #9e9eda;
 }

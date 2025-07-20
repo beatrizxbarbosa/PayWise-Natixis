@@ -17,7 +17,6 @@ export const routes: Routes = [
   { path: 'transactions', component: TransactionsComponent },
   { path: 'wallet', component: WalletComponent },
   { path: 'payments', component: PaymentsComponent },
-  { path: 'profile', component: ProfileComponent },
   { path: 'admin', component: AdminComponent, canActivate: [AdminGuard] },
   {
     path: 'admin/transactions',
