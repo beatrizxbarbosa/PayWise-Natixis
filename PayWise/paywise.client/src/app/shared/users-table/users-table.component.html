@@ -1,0 +1,115 @@
+<div class="table-container">
+  <table mat-table [dataSource]="dataSource" class="mat-elevation-z0">
+    <ng-container matColumnDef="select" *ngIf="enableSelection">
+      <th mat-header-cell *matHeaderCellDef>
+        <mat-checkbox
+          (change)="$event ? toggleAllRows() : null"
+          [checked]="selection.hasValue() && isAllRowsSelected()"
+          [indeterminate]="selection.hasValue() && !isAllRowsSelected()"
+          aria-label="Select all rows"
+        ></mat-checkbox>
+      </th>
+      <td mat-cell *matCellDef="let row">
+        <mat-checkbox
+          (click)="$event.stopPropagation()"
+          (change)="$event ? selection.toggle(row) : null"
+          [checked]="selection.isSelected(row)"
+          aria-label="Select row {{ row.transactionId }}"
+        ></mat-checkbox>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="userId">
+      <th mat-header-cell *matHeaderCellDef>
+        {{ "USERS.USERID" | translate }}
+      </th>
+      <td mat-cell *matCellDef="let element">{{ element.userId }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="userName">
+      <th mat-header-cell *matHeaderCellDef>
+        {{ "USERS.USERNAME" | translate }}
+      </th>
+      <td mat-cell *matCellDef="let element">{{ element.userName }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="email">
+      <th mat-header-cell *matHeaderCellDef>
+        {{ "USERS.EMAIL" | translate }}
+      </th>
+      <td mat-cell *matCellDef="let element">{{ element.email }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="phone">
+      <th mat-header-cell *matHeaderCellDef>
+        {{ "USERS.PHONE" | translate }}
+      </th>
+      <td mat-cell *matCellDef="let element">{{ element.phone }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="userRole">
+      <th mat-header-cell *matHeaderCellDef>
+        {{ "USERS.ROLE" | translate }}
+      </th>
+      <td mat-cell *matCellDef="let element">
+        {{
+          (element.userRole === 0
+            ? "USERS.ADMIN"
+            : element.userRole === 1
+            ? "USERS.USER"
+            : ("USERS.UNKNOWN" | translate)
+          ) | translate
+        }}
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="userStatus">
+      <th mat-header-cell *matHeaderCellDef>
+        {{ "USERS.STATUS" | translate }}
+      </th>
+      <td mat-cell *matCellDef="let element">
+        {{
+          (element.userStatus === 0
+            ? "USERS.ACTIVE"
+            : element.userStatus === 1
+            ? "USERS.INACTIVE"
+            : element.userStatus === 2
+            ? "USERS.BLOCKED"
+            : ("USERS.UNKNOWN" | translate)
+          ) | translate
+        }}
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="firstName">
+      <th mat-header-cell *matHeaderCellDef>
+        {{ "USERS.FIRST_NAME" | translate }}
+      </th>
+      <td mat-cell *matCellDef="let element">{{ element.firstName }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="lastName">
+      <th mat-header-cell *matHeaderCellDef>
+        {{ "USERS.LAST_NAME" | translate }}
+      </th>
+      <td mat-cell *matCellDef="let element">{{ element.lastName }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="dateOfBirth">
+      <th mat-header-cell *matHeaderCellDef>
+        {{ "USERS.DATE_OF_BIRTH" | translate }}
+      </th>
+      <td mat-cell *matCellDef="let element">{{ element.dateOfBirth }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="nif">
+      <th mat-header-cell *matHeaderCellDef>
+        {{ "USERS.TIN" | translate }}
+      </th>
+      <td mat-cell *matCellDef="let element">{{ element.nif }}</td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+  </table>
+</div>

@@ -8,6 +8,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Registra todos os repositórios e serviços de uma só vez
 // Se houver serviço novo, colcoar dentro dessa funcao
 builder.Services.AddAppServices();
+builder.Services.AddHttpContextAccessor();
 // Configura o DbContext para usar a connection string do appsettings.json.
 builder.Services.AddDatabase(builder.Configuration);
 // Configura a autenticação JWT.

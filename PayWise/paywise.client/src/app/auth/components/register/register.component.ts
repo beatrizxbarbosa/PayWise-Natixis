@@ -23,6 +23,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { TranslateService } from '@ngx-translate/core';
 import { LanguageSwitcherComponent } from '../../../shared/language-switcher/language-switcher.component';
 import { formatDate } from '@angular/common';
+import { AuthService } from '../../../services/auth-service';
 
 @Component({
   selector: 'app-register',
@@ -51,7 +52,8 @@ export class RegisterComponent {
     private fb: FormBuilder,
     private http: HttpClient,
     private router: Router,
-    private translate: TranslateService
+    private translate: TranslateService,
+    private authService: AuthService
   ) {
     this.registerForm = this.fb.group({
       firstName: [
@@ -88,6 +90,14 @@ export class RegisterComponent {
       ],
     });
   }
+
+  ngOnInit(): void {
+    const token = this.authService.getToken();
+    if (token) {
+      this.router.navigate(['/dashboard']);
+    }
+  }
+    
 
   lettersOnlyValidator(): ValidatorFn {
     return (control: AbstractControl): ValidationErrors | null => {

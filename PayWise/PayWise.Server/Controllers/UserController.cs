@@ -1,8 +1,10 @@
 // Controllers/UserController.cs
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using PayWise.Server.Dtos.User;
 using PayWise.Server.Interfaces;
+using PayWise.Server.Models;
 
 
 [ApiController]
@@ -11,10 +13,21 @@ using PayWise.Server.Interfaces;
 public class UserController : ControllerBase
 {
     private readonly IUserService _userService;
+    private readonly PayWiseContext _context;
 
-    public UserController(IUserService userService)
+    public UserController(IUserService userService, PayWiseContext context)
     {
         _userService = userService;
+        _context = context;
+    }
+
+    [HttpGet("")]
+    [Authorize(Roles = "Admin")]
+    public async Task<IActionResult> GetAllUsers()
+    {
+        var users = await _context.Users.ToListAsync();
+
+        return Ok(users);
     }
 
     [HttpGet("profile")]

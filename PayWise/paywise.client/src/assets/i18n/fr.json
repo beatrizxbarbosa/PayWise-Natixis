@@ -62,6 +62,31 @@
     "TYPE": "Type",
     "BANK_ACCOUNTS": "Comptes bancaires"
   },
+
+  "USERS": {
+    "EMAIL": "E-mail",
+    "USERNAME": "Nom d'utilisateur",
+    "USERID": "ID utilisateur",
+    "FIRST_NAME": "Prénom",
+    "LAST_NAME": "Nom de famille",
+    "DATE_OF_BIRTH": "Date de naissance",
+    "PHONE": "Téléphone",
+    "TIN": "Numéro Fiscal",
+    "ROLE": "Rôle",
+    "STATUS": "Statut",
+    "ACTIVE": "Actif",
+    "INACTIVE": "Inactif",
+    "BLOCKED": "Bloqué",
+    "UNKNOWN": "Inconnu",
+    "ADMIN": "Administrateur",
+    "USER": "Utilisateur",
+    "EDIT": "Modifier",
+    "DELETE": "Supprimer",
+    "ADD_USER": "Ajouter un utilisateur",
+    "ADD_USER_DESCRIPTION": "Remplissez les détails ci-dessous pour créer un nouvel utilisateur.",
+    "SAVE": "Sauvegarder"
+  },
+
   "SIDEBAR": {
     "DASHBOARD": "Tableau",
     "WALLET": "Portefeuille",
@@ -71,7 +96,8 @@
     "SETTINGS_TITLE": "Paramètres",
     "PROFILE": "Profil",
     "INBOX": "Boîte",
-    "SETTINGS": "Paramètres"
+    "SETTINGS": "Paramètres",
+    "USERS": "Utilisateurs"
   },
   "WALLET": {
     "BALANCE": "Solde",

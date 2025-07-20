@@ -65,7 +65,9 @@
             </h2>
           </mat-toolbar>
 
-          <app-transactions-table [dataSource]="transactionsDataSource"></app-transactions-table>
+          <app-transactions-table
+            [dataSource]="transactionsDataSource"
+          ></app-transactions-table>
         </section>
 
         <section class="bank-accounts-card card">
@@ -82,16 +84,17 @@
   </ng-container>
 
   <ng-template #forbiddenBlock>
-    <main class="main-content">
-      <section class="greeting-card card">
-        <h2>{{ "DASHBOARD.ACCESS_DENIED" | translate }}</h2>
-        <p>
-          {{ "DASHBOARD.ACCESS_DENIED_DESC" | translate }}
-          <a href="/login">{{ "REGISTER.LOGIN" | translate }}</a
-          >
-        </p>
-      </section>
-    </main>
+    <div class="dashboard-content">
+      <main class="main-content">
+        <section class="greeting-card card access-denied-card">
+          <h2>{{ "DASHBOARD.ACCESS_DENIED" | translate }}</h2>
+          <p>
+            {{ "DASHBOARD.ACCESS_DENIED_DESC" | translate }}
+            <a href="/login">{{ "REGISTER.LOGIN" | translate }}</a>
+          </p>
+        </section>
+      </main>
+    </div>
   </ng-template>
 </div>
 <app-language-switcher />
