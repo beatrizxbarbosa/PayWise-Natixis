@@ -45,6 +45,10 @@ export class AuthService {
     this.jwtToken = localStorage.getItem('token');
   }
 
+  ngOnInit() {
+    this.jwtToken = localStorage.getItem('token');  
+  }
+
   login(loginData: LoginRequestDto): Observable<LoginResponseDto> {
     return this.http.post<LoginResponseDto>(`${this.apiUrl}/login`, loginData);
   }

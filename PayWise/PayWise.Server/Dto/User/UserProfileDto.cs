@@ -11,4 +11,7 @@ public class UserProfileDto
     public string? Nif { get; set; }
     public DateOnly DateOfBirth { get; set; }
     public UserRole UserRole { get; set; }
+
+    public UserStatus UserStatus { get; set; }
+
 }

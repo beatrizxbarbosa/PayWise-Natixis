@@ -8,4 +8,5 @@ export interface UserProfile {
   nif: string;
   dateOfBirth: string;
   userRole: number;
+  userStatus: number;
 }

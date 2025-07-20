@@ -64,9 +64,10 @@
   },
 
   "USERS": {
+    "USER_MANAGEMENT": "Users Management",
     "EMAIL": "Email",
     "USERNAME": "Username",
-    "USERID": "User ID",
+    "USERID": "ID",
     "FIRST_NAME": "First Name",
     "LAST_NAME": "Last Name",
     "DATE_OF_BIRTH": "Date of Birth",
@@ -75,7 +76,7 @@
     "ROLE": "Role",
     "STATUS": "Status",
     "ACTIVE": "Active",
-    "INACTIVE": "Inactive",
+    "DISABLED": "Disabled",
     "BLOCKED": "Blocked",
     "UNKNOWN": "Unknown",
     "ADMIN": "Admin",

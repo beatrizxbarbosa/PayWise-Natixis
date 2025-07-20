@@ -32,8 +32,12 @@ export class TransactionService {
 
   constructor(private http: HttpClient) {}
 
-  getTransactions(): Observable<Transaction[]> {
+  getMyTransactions(): Observable<Transaction[]> {
     return this.http.get<Transaction[]>(this.apiUrl + '/my');
+  }
+
+  getAllTransactions(): Observable<Transaction[]> {
+    return this.http.get<Transaction[]>(this.apiUrl + '/');
   }
 
   sendTransaction(

@@ -54,6 +54,10 @@
       color: #ef4444;
     }
 
+    .amount-negative::before {
+      content: "-";
+    }
+
     .amount-positive {
       color: #22c55e;
     }

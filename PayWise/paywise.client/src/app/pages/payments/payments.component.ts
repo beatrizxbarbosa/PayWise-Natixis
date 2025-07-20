@@ -46,7 +46,7 @@ import { TranslateModule } from '@ngx-translate/core';
     MatButtonModule,
     MatRadioModule,
     LanguageSwitcherComponent,
-    TranslateModule
+    TranslateModule,
   ],
   templateUrl: './payments.component.html',
   styleUrl: './payments.component.scss',
@@ -90,7 +90,7 @@ export class PaymentsComponent implements OnInit {
   fetchWallet() {
     this.walletService.getMyWallet().subscribe({
       next: (data) => {
-        this.myWalletId = data.walletId;
+        this.myWalletId = data.walletId ? `${data.walletId}` : 'Unknown';
       },
       error: (err) => {
         console.error('Error fetching wallet:', err);

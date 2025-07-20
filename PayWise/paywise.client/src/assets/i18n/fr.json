@@ -64,6 +64,7 @@
   },
 
   "USERS": {
+    "USER_MANAGEMENT": "Gestion des Utilisateurs",
     "EMAIL": "E-mail",
     "USERNAME": "Nom d'utilisateur",
     "USERID": "ID utilisateur",
@@ -75,7 +76,7 @@
     "ROLE": "Rôle",
     "STATUS": "Statut",
     "ACTIVE": "Actif",
-    "INACTIVE": "Inactif",
+    "DISABLED": "Désactivé",
     "BLOCKED": "Bloqué",
     "UNKNOWN": "Inconnu",
     "ADMIN": "Administrateur",
