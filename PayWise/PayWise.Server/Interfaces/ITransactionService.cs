@@ -1,13 +1,14 @@
-// Em /Interfaces/ITransactionService.cs
 using PayWise.Server.Dtos.Transaction;
 
-namespace PayWise.Server.Repositories;
-
-public interface ITransactionService
+namespace PayWise.Server.Interfaces
 {
-    Task<IEnumerable<TransactionDto>> GetAllTransactionsAsync();
-    Task<TransactionDto?> GetTransactionByIdAsync(int id);
-    Task<TransactionDto> CreateTransactionAsync(CreateTransactionDto createDto);
-    Task<bool> UpdateTransactionAsync(int id, UpdateTransactionDto updateDto);
-    Task<bool> DeleteTransactionAsync(int id);
+    public interface ITransactionService
+    {
+        Task<IEnumerable<TransactionDto>> GetAllTransactionsAsync();
+        Task<TransactionDto?> GetTransactionByIdAsync(int id);
+        Task<TransactionDto?> CreateTransactionAsync(CreateTransactionDto createDto, int senderWallerId);
+        Task<bool> UpdateTransactionAsync(int id, UpdateTransactionDto updateDto);
+        Task<bool> DeleteTransactionAsync(int id);
+        Task<IEnumerable<TransactionDto>> GetTransactionsByUserIdAsync(int userId);
+    }
 }

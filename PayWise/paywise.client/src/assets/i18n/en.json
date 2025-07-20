@@ -25,15 +25,116 @@
     "PASSWORD_MODERATE": "Moderate",
     "PASSWORD_STRONG": "Strong"
   },
-    "LOGIN": {
-      "EMAIL": "Email",
-      "EMAIL_REQUIRED": "Email is required",
-      "EMAIL_INVALID": "Email is not valid",
-      "PASSWORD": "Password",
-      "PASSWORD_REQUIRED": "Password is required",
-      "LOGIN_BUTTON": "Login",
-      "NO_ACCOUNT": "Don't have an account?",
-      "REGISTER": "Register"
-    }
+  "LOGIN": {
+    "EMAIL": "Email",
+    "EMAIL_REQUIRED": "Email is required",
+    "EMAIL_INVALID": "Email is not valid",
+    "PASSWORD": "Password",
+    "PASSWORD_REQUIRED": "Password is required",
+    "LOGIN_BUTTON": "Login",
+    "NO_ACCOUNT": "Don't have an account?",
+    "REGISTER": "Register"
+  },
+
+  "HEADER": {
+    "LOGOUT": "Logout"
+  },
+
+  "DASHBOARD": {
+    "ACCESS_DENIED": "Access Denied",
+    "ACCESS_DENIED_DESC": "You do not have permission to view this dashboard. Please ",
+    "GREETING": {
+      "HELLO": "Hello",
+      "WELCOME": "Welcome to PayWise"
+    },
+    "HIDE_BALANCE": "Hide Balance",
+    "SHOW_BALANCE": "Show Balance",
+    "TOTAL_BALANCE": "Total Balance",
+    "SAVINGS_GOAL": "Savings Goal",
+    "EXPENSES_ANALYSIS": "Expenses Analysis",
+    "LATEST_TRANSACTIONS": "Latest Transactions",
+    "TRANSACTION": "Transaction",
+    "DATE": "Date",
+    "FROM": "From",
+    "TO": "To",
+    "WALLET": "Wallet",
+    "AMOUNT": "Amount",
+    "TYPE": "Type",
+    "BANK_ACCOUNTS": "Bank Accounts"
+  },
+
+  "USERS": {
+    "USER_MANAGEMENT": "Users Management",
+    "EMAIL": "Email",
+    "USERNAME": "Username",
+    "USERID": "ID",
+    "FIRST_NAME": "First Name",
+    "LAST_NAME": "Last Name",
+    "DATE_OF_BIRTH": "Date of Birth",
+    "PHONE": "Phone",
+    "TIN": "TIN",
+    "ROLE": "Role",
+    "STATUS": "Status",
+    "ACTIVE": "Active",
+    "DISABLED": "Disabled",
+    "BLOCKED": "Blocked",
+    "UNKNOWN": "Unknown",
+    "ADMIN": "Admin",
+    "USER": "User",
+    "EDIT": "Edit",
+    "DELETE": "Delete",
+    "ADD_USER": "Add User",
+    "ADD_USER_DESCRIPTION": "Fill in the details below to create a new user.",
+    "SAVE": "Save"
+  },
+
+  "SIDEBAR": {
+    "DASHBOARD": "Dashboard",
+    "WALLET": "Wallet",
+    "TRANSACTIONS": "Transactions",
+    "PAYMENTS": "Payments",
+    "ANALYTICS": "Analytics",
+    "SETTINGS_TITLE": "Settings",
+    "PROFILE": "Profile",
+    "INBOX": "Inbox",
+    "SETTINGS": "Settings",
+    "USERS": "Users"
+  },
+
+  "WALLET": {
+    "BALANCE": "Balance",
+    "DETAILS": "Wallet Details",
+    "NUMBER": "NUMBER",
+    "NAME": "NAME",
+    "BALANCE_M": "BALANCE",
+    "STATUS": "STATUS",
+    "ACTIVE": "ACTIVE",
+    "LIMIT": "Wallet Limit",
+    "USED_FROM": "Used from"
+  },
+
+  "PAYMENTS": {
+    "TRANSFER_DETAILS": "Transfer Details",
+    "YOUR_WALLET_ID": "Your Wallet ID",
+    "TYPE_OF_TRANSFER": "Type of Transfer",
+    "ANOTHER_WALLET": "To Another Wallet",
+    "BILL_PAYMENT": "Bill Payment",
+    "REFUND": "Refund",
+    "TYPE_REQUIRED": "Transfer type is required",
+    "NEXT": "Next",
+    "RECIPIENT_AMOUNT": "Recipient & Amount",
+    "RECIPIENT_WALLETID": "Recipient's Wallet ID",
+    "ENTER_RECIPIENT_WALLETID": "Enter recipient's Wallet ID",
+    "RECIPIENT_WALLETID_REQ": "Recipient's Wallet ID is required",
+    "AMOUNT": "Amount",
+    "AMOUNT_EUR": "Enter amount in €",
+    "AMOUNT_VALID": "Amount is required and must be a positive number",
+    "MESSAGE": "Message (Optional)",
+    "ADD_MESSAGE": "Add a message for the recipient",
+    "BACK": "Back",
+    "DONE": "Done",
+    "TRANSFER_SUMMARY": "Transfer Summary",
+    "SENDING": "Sending...",
+    "SEND_TRANSFER": "Send Transfer"
+  }
 }
-  

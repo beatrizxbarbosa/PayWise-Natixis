@@ -12,7 +12,7 @@ using PayWise.Server.Models;
 namespace PayWise.Server.Migrations
 {
     [DbContext(typeof(PayWiseContext))]
-    [Migration("20250710195527_Initial")]
+    [Migration("20250715083204_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -85,7 +85,7 @@ namespace PayWise.Server.Migrations
 
                     b.Property<int>("NotificationType")
                         .HasColumnType("int")
-                        .HasColumnName("notificationTypeId");
+                        .HasColumnName("notificationType");
 
                     b.Property<int?>("UserId")
                         .HasColumnType("int")
@@ -122,7 +122,7 @@ namespace PayWise.Server.Migrations
 
                     b.Property<int>("TransactionType")
                         .HasColumnType("int")
-                        .HasColumnName("transactionTypeId");
+                        .HasColumnName("transactionType");
 
                     b.Property<int?>("WalletId")
                         .HasColumnType("int")

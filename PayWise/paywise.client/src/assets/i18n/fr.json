@@ -30,9 +30,109 @@
     "EMAIL_REQUIRED": "L'adresse électronique est obligatoire",
     "EMAIL_INVALID": "L'adresse électronique n'est pas valide",
     "PASSWORD": "Password",
-    "PASSWORD_REQUIRED": "Le password est obligatoire",     
+    "PASSWORD_REQUIRED": "Le password est obligatoire",
     "LOGIN_BUTTON": "Se connecter",
     "NO_ACCOUNT": "Vous n'avez pas de compte ?",
     "REGISTER": "S'inscrire"
+  },
+
+  "HEADER": {
+    "LOGOUT": "Déconnexion"
+  },
+
+  "DASHBOARD": {
+    "ACCESS_DENIED": "Accès refusé",
+    "ACCESS_DENIED_DESC": "Vous n'avez pas la permission de voir ce tableau de bord. Veuillez ",
+    "GREETING": {
+      "HELLO": "Bonjour",
+      "WELCOME": "Bienvenue chez PayWise"
+    },
+    "HIDE_BALANCE": "Masquer le solde",
+    "SHOW_BALANCE": "Voir solde",
+    "TOTAL_BALANCE": "Solde total",
+    "SAVINGS_GOAL": "Objectif d'épargne",
+    "EXPENSES_ANALYSIS": "Analyse des dépenses",
+    "LATEST_TRANSACTIONS": "Dernières transactions",
+    "TRANSACTION": "Transaction",
+    "DATE": "Date",
+    "FROM": "Source",
+    "TO": "Destinataire",
+    "WALLET": "Portefeuille",
+    "AMOUNT": "Montant",
+    "TYPE": "Type",
+    "BANK_ACCOUNTS": "Comptes bancaires"
+  },
+
+  "USERS": {
+    "USER_MANAGEMENT": "Gestion des Utilisateurs",
+    "EMAIL": "E-mail",
+    "USERNAME": "Nom d'utilisateur",
+    "USERID": "ID utilisateur",
+    "FIRST_NAME": "Prénom",
+    "LAST_NAME": "Nom de famille",
+    "DATE_OF_BIRTH": "Date de naissance",
+    "PHONE": "Téléphone",
+    "TIN": "Numéro Fiscal",
+    "ROLE": "Rôle",
+    "STATUS": "Statut",
+    "ACTIVE": "Actif",
+    "DISABLED": "Désactivé",
+    "BLOCKED": "Bloqué",
+    "UNKNOWN": "Inconnu",
+    "ADMIN": "Administrateur",
+    "USER": "Utilisateur",
+    "EDIT": "Modifier",
+    "DELETE": "Supprimer",
+    "ADD_USER": "Ajouter un utilisateur",
+    "ADD_USER_DESCRIPTION": "Remplissez les détails ci-dessous pour créer un nouvel utilisateur.",
+    "SAVE": "Sauvegarder"
+  },
+
+  "SIDEBAR": {
+    "DASHBOARD": "Tableau",
+    "WALLET": "Portefeuille",
+    "TRANSACTIONS": "Transactions",
+    "PAYMENTS": "Paiements",
+    "ANALYTICS": "Analytiques",
+    "SETTINGS_TITLE": "Paramètres",
+    "PROFILE": "Profil",
+    "INBOX": "Boîte",
+    "SETTINGS": "Paramètres",
+    "USERS": "Utilisateurs"
+  },
+  "WALLET": {
+    "BALANCE": "Solde",
+    "DETAILS": "Détails du portefeuille",
+    "NUMBER": "NUMÉRO",
+    "NAME": "NOM",
+    "BALANCE_M": "SOLDE",
+    "STATUS": "STATUT",
+    "ACTIVE": "ACTIF",
+    "LIMIT": "Limite du portefeuille",
+    "USED_FROM": "Utilisé à partir de"
+  },
+  "PAYMENTS": {
+    "TRANSFER_DETAILS": "Détails du transfert",
+    "YOUR_WALLET_ID": "ID de votre portefeuille",
+    "TYPE_OF_TRANSFER": "Type de transfert",
+    "ANOTHER_WALLET": "Vers un autre portefeuille",
+    "BILL_PAYMENT": "Paiement de facture",
+    "REFUND": "Remboursement",
+    "TYPE_REQUIRED": "Le type de transfert est obligatoire",
+    "NEXT": "Suivant",
+    "RECIPIENT_AMOUNT": "Destinataire et montant",
+    "RECIPIENT_WALLETID": "ID du portefeuille du destinataire",
+    "ENTER_RECIPIENT_WALLETID": "Entrez l'ID du portefeuille du destinataire",
+    "RECIPIENT_WALLETID_REQ": "L'ID du portefeuille du destinataire est obligatoire",
+    "AMOUNT": "Montant",
+    "AMOUNT_EUR": "Entrez le montant en €",
+    "AMOUNT_VALID": "Le montant est obligatoire et doit être un nombre positif",
+    "MESSAGE": "Message (facultatif)",
+    "ADD_MESSAGE": "Ajoutez un message pour le destinataire",
+    "BACK": "Retour",
+    "DONE": "Terminé",
+    "TRANSFER_SUMMARY": "Résumé du transfert",
+    "SENDING": "Envoi...",
+    "SEND_TRANSFER": "Envoyer le transfert"
   }
 }

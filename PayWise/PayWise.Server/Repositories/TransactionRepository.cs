@@ -1,6 +1,6 @@
-// Em /Repositories/TransactionRepository.cs
 using Microsoft.EntityFrameworkCore;
 using PayWise.Server.Models;
+using PayWise.Server.Interfaces;
 
 namespace PayWise.Server.Repositories;
 
@@ -15,20 +15,15 @@ public class TransactionRepository : ITransactionRepository
 
     public async Task<IEnumerable<Transaction>> GetAllAsync()
     {
-        // Usar Include para carregar os dados relacionados
-        return await _context.Transactions
-                             .Include(t => t.TransactionType) 
-                             .ToListAsync();
+        return await _context.Transactions.ToListAsync();
     }
 
     public async Task<Transaction?> GetByIdAsync(int id)
     {
-        // Usar Include para carregar os dados relacionados
         return await _context.Transactions
-                             .Include(t => t.TransactionType)
                              .FirstOrDefaultAsync(t => t.TransactionId == id);
     }
-    
+
     public async Task<Transaction> AddAsync(Transaction transaction)
     {
         await _context.Transactions.AddAsync(transaction);
@@ -48,5 +43,36 @@ public class TransactionRepository : ITransactionRepository
     public async Task<bool> SaveChangesAsync()
     {
         return await _context.SaveChangesAsync() > 0;
+    }
+
+    public async Task<bool> HasTransactionsForWalletAsync(int walletId)
+    {
+        return await _context.Transactions.AnyAsync(t => t.SenderWalletId == walletId || t.RecipientWalletId == walletId);
+    }
+
+    public async Task<IEnumerable<Transaction>> GetBySenderUserIdAsync(int userId)
+    {
+        return await _context.Transactions
+            .Where(t => t.SenderWallet != null && t.SenderWallet.User != null && t.SenderWallet.User.UserId == userId)
+            .ToListAsync();
+    }
+
+    public async Task<IEnumerable<Transaction>> GetByRecipientUserIdAsync(int userId)
+    {
+        return await _context.Transactions
+            .Where(t => t.RecipientWallet != null && t.RecipientWallet.User != null && t.RecipientWallet.User.UserId == userId)
+            .ToListAsync();
+    }
+
+    public async Task<IEnumerable<Transaction>> GetByUserIdAsync(int userId)
+    {
+        return await _context.Transactions
+            .Where(t => t.SenderWallet.UserId == userId || (
+                t.RecipientWallet != null &&
+                t.RecipientWallet.User != null &&
+                t.RecipientWallet.User.UserId == userId
+                )
+            )
+            .ToListAsync();
     }
 }

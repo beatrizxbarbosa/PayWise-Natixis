@@ -1,0 +1,12 @@
+<div class="admin">
+    <app-header></app-header>
+      <div class="admin-content">
+        <app-sidebar></app-sidebar>
+        <main class="main-content">
+        <users-table
+        [dataSource]="dataSource"
+        [enableSelection]="true"
+        />
+      </main>
+  <app-language-switcher />
+  

@@ -2,6 +2,7 @@
 
 using Microsoft.EntityFrameworkCore;
 using PayWise.Server.Models;
+using PayWise.Server.Interfaces;
 
 namespace PayWise.Server.Repositories
 {
@@ -26,7 +27,6 @@ namespace PayWise.Server.Repositories
 
         public async Task<IEnumerable<Notification>> GetByUserIdAsync(int userId)
         {
-            // Retorna notificações para um utilizador específico, ordenadas pela mais recente
             return await _context.Notifications
                                  .Where(n => n.UserId == userId)
                                  .OrderByDescending(n => n.NotificationDate)

@@ -1,5 +1,6 @@
 using PayWise.Server.Dtos.Notification;
 using PayWise.Server.Models;
+using PayWise.Server.Interfaces;
 using PayWise.Server.Repositories;
 
 namespace PayWise.Server.Services
@@ -37,14 +38,12 @@ namespace PayWise.Server.Services
                 NotificationMessage = notificationDto.NotificationMessage,
                 UserId = notificationDto.UserId,
                 NotificationType = notificationDto.NotificationType,
-                // Lógica de Negócio: Definir valores padrão ao criar
                 NotificationDate = DateOnly.FromDateTime(DateTime.UtcNow),
-                NotificationStatus = false // false = não lida
+                NotificationStatus = false
             };
 
             await _notificationRepository.AddAsync(notification);
             await _context.SaveChangesAsync();
-
             return notification;
         }
 
@@ -53,12 +52,10 @@ namespace PayWise.Server.Services
             var notification = await _notificationRepository.GetByIdAsync(notificationId);
             if (notification == null)
             {
-                throw new KeyNotFoundException("Notificação não encontrada.");
+                throw new KeyNotFoundException("Notification not found.");
             }
 
-            // Lógica de Negócio: Apenas altera o status
             notification.NotificationStatus = true;
-
             _notificationRepository.Update(notification);
             await _context.SaveChangesAsync();
         }

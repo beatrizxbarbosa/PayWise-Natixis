@@ -1,0 +1,86 @@
+.mat-toolbar.navbar {
+  background: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 70px;
+  padding: 0 1rem 0 1rem;
+}
+
+.logo img {
+  height: 90px;
+}
+
+.search-bar {
+  background-color: #314f79;
+  border-radius: 50px;
+  padding: 0 0.5rem;
+  display: flex;
+  align-items: center;
+  height: 45px;
+  min-width: 790px;
+
+  mat-icon {
+    color: #fff;
+    margin-right: 0.5rem;
+  }
+
+  input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fff;
+    width: 100%;
+    font-size: 16px;
+
+    &::placeholder {
+      color: rgba(255, 255, 255, 0.7);
+    }
+  }
+}
+
+.datetime {
+  background-color: #314f79;
+  border-radius: 50px;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  height: 45px;
+  color: #fff;
+  font-size: 16px;
+  margin-right: 4rem;
+}
+
+.nav-icons {
+  display: flex;
+  align-items: end;
+  gap: 1rem;
+}
+
+.icon-circle {
+  background-color: #314f79;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+
+  mat-icon {
+    color: #fff;
+    font-size: 24px;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+}
+
+.icon-circle:hover {
+  filter: brightness(1.1);
+  cursor: pointer;
+}

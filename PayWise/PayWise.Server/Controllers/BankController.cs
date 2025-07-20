@@ -1,11 +1,7 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using PayWise.Server.Models;
+using PayWise.Server.Dtos.UserBank;
 
 namespace PayWise.Server.Controllers
 {
@@ -20,14 +16,33 @@ namespace PayWise.Server.Controllers
             _context = context;
         }
 
-        // GET: api/Bank
+        [HttpGet("user/{userId}/details")]
+        public async Task<ActionResult<IEnumerable<UserBankDetailsDto>>> GetUserBankDetails(int userId)
+        {
+            var userBankDetails = await _context.UserBanks
+                                                .Where(ub => ub.UserId == userId)
+                                                .Include(ub => ub.Bank)
+                                                .Select(ub => new UserBankDetailsDto
+                                                {
+                                                    BankId = ub.BankId,
+                                                    BankName = ub.Bank.BankName,
+                                                    IsMainAccount = ub.IsMainAccount ?? false 
+                                                })
+                                                .ToListAsync();
+
+            if (!userBankDetails.Any())
+            {
+                return Ok(new List<UserBankDetailsDto>());
+            }
+            return Ok(userBankDetails);
+        }
+
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Bank>>> GetBanks()
         {
             return await _context.Banks.ToListAsync();
         }
 
-        // GET: api/Bank/5
         [HttpGet("{id}")]
         public async Task<ActionResult<Bank>> GetBank(int id)
         {
@@ -41,8 +56,6 @@ namespace PayWise.Server.Controllers
             return bank;
         }
 
-        // PUT: api/Bank/5
-        // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPut("{id}")]
         public async Task<IActionResult> PutBank(int id, Bank bank)
         {
@@ -72,8 +85,6 @@ namespace PayWise.Server.Controllers
             return NoContent();
         }
 
-        // POST: api/Bank
-        // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPost]
         public async Task<ActionResult<Bank>> PostBank(Bank bank)
         {
@@ -83,7 +94,6 @@ namespace PayWise.Server.Controllers
             return CreatedAtAction("GetBank", new { id = bank.BankId }, bank);
         }
 
-        // DELETE: api/Bank/5
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteBank(int id)
         {

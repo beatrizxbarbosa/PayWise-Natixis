@@ -1,0 +1,86 @@
+.sidebar-card {
+  background: #314f79;
+  color: white;
+  width: 190px;
+  border-radius: 30px;
+  padding: 2rem 1rem;
+  position: fixed;
+  top: 5rem;
+  left: 25px;
+  height: calc(100vh - 85px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  .settings-title {
+    margin: 1rem 0 0.5rem 0;
+    font-size: 0.9rem;
+    opacity: 0.7;
+    color: #cbd5e1;
+  }
+
+  .sidebar-title {
+    font-size: 1rem;
+    font-weight: 400;
+    color: white;
+  }
+
+  ::ng-deep .mat-list-item,
+  ::ng-deep a.mat-list-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 48px;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+    }
+  }
+
+  .sidebar-icon {
+    font-size: 20px;
+    line-height: 1;
+    color: white !important;
+    align-items: center;
+    vertical-align: middle;
+  }
+
+  ::ng-deep .mat-list-item span[matBadge] {
+    display: inline-block;
+    position: relative;
+  }
+
+  ::ng-deep .mat-list-item span[matBadge] .mat-badge-content {
+    transform: translate(70%, -50%);
+  }
+
+  .theme-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2rem;
+
+    mat-icon {
+      font-size: 20px;
+      align-self: center;
+    }
+
+    mat-slide-toggle {
+      margin: 0 0.5rem;
+    }
+  }
+
+  .footer {
+    text-align: center;
+    font-size: 0.8rem;
+    margin-top: 1rem;
+    opacity: 0.8;
+  }
+}
+
+
+.sidebar-card.admin-sidebar-override {
+  width: 150px;
+
+}

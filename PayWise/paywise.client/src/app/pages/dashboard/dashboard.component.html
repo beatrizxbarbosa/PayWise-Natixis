@@ -1,0 +1,100 @@
+<div class="dashboard">
+  <ng-container *ngIf="!isForbidden; else forbiddenBlock">
+    <app-header></app-header>
+    <div class="dashboard-content">
+      <app-sidebar></app-sidebar>
+      <main class="main-content">
+        <section class="greeting-card">
+          <div class="top-section">
+            <div class="greeting-text">
+              <h1>
+                {{ ("DASHBOARD.GREETING.HELLO" | translate) + (profile?.firstName ? `, ${profile?.firstName} !` : '') }}
+              </h1>
+              <p>{{ "DASHBOARD.GREETING.WELCOME" | translate }}</p>
+            </div>
+            <div class="hide-balance" (click)="toggleVisibility()">
+              <span>
+                {{
+                  isBalanceHidden
+                    ? ("DASHBOARD.SHOW_BALANCE" | translate)
+                    : ("DASHBOARD.HIDE_BALANCE" | translate)
+                }}
+              </span>
+              <mat-icon>{{
+                isBalanceHidden ? "visibility_off" : "visibility"
+              }}</mat-icon>
+            </div>
+          </div>
+
+          <div class="bottom-section">
+            <div class="balance-card">
+              <div class="icon">
+                <mat-icon>account_balance</mat-icon>
+              </div>
+              <div class="balance-info">
+                <p>{{ "DASHBOARD.TOTAL_BALANCE" | translate }}</p>
+                <h2 class="balance-amount">{{ wallet?.balance }} €</h2>
+              </div>
+            </div>
+
+            <div class="goal-card">
+              <div class="icon">
+                <mat-icon>track_changes</mat-icon>
+              </div>
+              <div class="goal-info">
+                <p>{{ "DASHBOARD.SAVINGS_GOAL" | translate }}</p>
+                <h2>67%</h2>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="expenses-card card">
+          <h2 class="expenses-title">
+            {{ "DASHBOARD.EXPENSES_ANALYSIS" | translate }}
+          </h2>
+          <div class="chart-container">
+            <canvas id="expensesPieChart"></canvas>
+          </div>
+        </section>
+
+        <section class="transactions-card card">
+          <mat-toolbar class="transactions-toolbar">
+            <h2 class="transactions-title">
+              {{ "DASHBOARD.LATEST_TRANSACTIONS" | translate }}
+            </h2>
+          </mat-toolbar>
+
+          <app-transactions-table
+            [dataSource]="dataSource"
+          ></app-transactions-table>
+        </section>
+
+        <section class="bank-accounts-card card">
+          <h2>{{ "DASHBOARD.BANK_ACCOUNTS" | translate }}</h2>
+          <ul>
+            <li *ngFor="let bank of banks">
+              <mat-icon class="bank-icon">{{ bank.icon }}</mat-icon>
+              <span class="bank-name">{{ bank.bankName }}</span>
+            </li>
+          </ul>
+        </section>
+      </main>
+    </div>
+  </ng-container>
+
+  <ng-template #forbiddenBlock>
+    <div class="dashboard-content">
+      <main class="main-content">
+        <section class="greeting-card card access-denied-card">
+          <h2>{{ "DASHBOARD.ACCESS_DENIED" | translate }}</h2>
+          <p>
+            {{ "DASHBOARD.ACCESS_DENIED_DESC" | translate }}
+            <a href="/login">{{ "REGISTER.LOGIN" | translate }}</a>
+          </p>
+        </section>
+      </main>
+    </div>
+  </ng-template>
+</div>
+<app-language-switcher />
